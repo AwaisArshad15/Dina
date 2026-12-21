@@ -23,7 +23,7 @@ defTopic({
       n: 1, think: "place", skill: "who-and-when",
       lesson: [
         { say: "You are in France, in a cave called Lascaux. It is about 17,000 years ago. People here are painting animals on the walls.", svg: caveSVG("wall", "Painted animals") },
-        { say: "The people who lived then were early humans like us. The oldest fossils of our species, Homo sapiens, were found in Morocco and are about 300,000 years old.", svg: chainSVG(["About 300,000 years ago: Homo sapiens", "About 17,000 years ago: Lascaux", "Today"]),
+        { say: "The people who lived then were early humans like us. The oldest fossils of our species, Homo sapiens, were found in Morocco and are about 300,000 years old.", svg: humansTimeSVG(),
           predict: P("About how old are the oldest known Homo sapiens fossils?", ["About 300,000 years", "About 300 years", "About 66 million years"], 0, "The Jebel Irhoud fossils are about 300,000 years old.") },
         { say: "Here is the ribbon of time. Lascaux is far, far back. Slide to it and see how far Giza is from today.", draw: function (el) { return drawRibbon(el, { from: -16000, to: 2026, ids: ["lascaux", "giza", "today"], focus: "lascaux", ppy: 0.1 }); } },
         { say: "Early humans did not live with dinosaurs. The last non-bird dinosaurs died out about 66 million years ago, many millions of years before the first humans.", svg: gapSVG("A gap of millions of years"),
@@ -52,8 +52,8 @@ defTopic({
     {
       n: 2, think: "apply", skill: "hunter-gatherers",
       lesson: [
-        { say: "Early humans were hunter-gatherers. They hunted animals and gathered wild food such as berries and nuts.", svg: caveSVG("fire", "Hunter-gatherers") },
-        { say: "They moved from place to place, in small groups. Some used caves for shelter some of the time. Others sheltered elsewhere. They wore animal skins as clothes.", svg: caveSVG("fire", "Shelter and fire"),
+        { say: "Early humans were hunter-gatherers. They hunted animals and gathered wild food such as berries and nuts.", svg: huntGatherSVG("both", "Hunter-gatherers") },
+        { say: "They moved from place to place, in small groups. Some used caves for shelter some of the time. Others sheltered elsewhere. They wore animal skins as clothes.", svg: shelterSVG("Shelter and fire"),
           predict: P("What does hunter-gatherer mean?", ["Hunting animals and gathering wild food", "Growing crops in fields", "Buying food in shops"], 0, "Hunter-gatherers hunted wild animals and gathered wild food.") },
         { say: "They made tools from stone, often flint. A hand axe was probably used to skin animals and to strip branches.", svg: toolsSVG("Stone tools"),
           predict: P("What was flint used for?", ["Making stone tools", "Painting walls", "Making clothes from cotton"], 0, "Hunter-gatherers needed flint to make tools.") }
@@ -76,12 +76,12 @@ defTopic({
           predict: P("Which animal is painted most at Lascaux?", ["Horses", "Elephants", "Dolphins"], 0, "Horses are the most numerous animals in the cave.") },
         { say: "How did the artists make paint? They used minerals. Red, yellow, black, brown and violet came from rocks and earth.", svg: caveSVG("pigments", "Paint from minerals"),
           predict: P("What were the paints made from?", ["Minerals ground up", "Plastic", "Felt-tip pens"], 0, "The pigments came from readily available minerals.") },
-        { say: "Why did they paint? Nobody knows for certain. That is part of the mystery.", svg: caveSVG("wall", "A mystery") }
+        { say: "Why did they paint? Nobody knows for certain. That is part of the mystery.", svg: wonderSVG("A mystery") }
       ],
       do: { engine: "predict", cfg: { title: "Predict the painting", beats: [
         { say: "An artist wants red paint. Which would they grind?", svg: caveSVG("pigments", "Red paint"), reveal: caveSVG("pigments", "Red mineral earth"), predict: P("Where does the red come from?", ["A red mineral", "A red crayon", "A red marker"], 0, "Paints came from minerals.") },
-        { say: "The wall is high on the ceiling. How might the artist reach it?", svg: caveSVG("wall", "A high ceiling"), reveal: caveSVG("wall", "Probably scaffolding"), predict: P("What did the artists probably use?", ["Some kind of scaffolding", "A helicopter", "A ladder from a shop"], 0, "The artists probably used scaffolding to paint near the ceiling.") },
-        { say: "Someone asks what the paintings mean.", svg: caveSVG("wall", "What do they mean?"), reveal: caveSVG("wall", "No one knows"), predict: P("What can historians say?", ["No one knows for sure", "They were advertising", "They were shop signs"], 0, "No one knows what Lascaux's paintings mean.") }
+        { say: "The wall is high on the ceiling. How might the artist reach it?", svg: wonderSVG("A high ceiling", false), reveal: wonderSVG("Probably scaffolding", true), predict: P("What did the artists probably use?", ["Some kind of scaffolding", "A helicopter", "A ladder from a shop"], 0, "The artists probably used scaffolding to paint near the ceiling.") },
+        { say: "Someone asks what the paintings mean.", svg: wonderSVG("What do they mean?"), reveal: wonderSVG("No one knows"), predict: P("What can historians say?", ["No one knows for sure", "They were advertising", "They were shop signs"], 0, "No one knows what Lascaux's paintings mean.") }
       ] } },
       quiz: [
         Q("What was most Lascaux art about?", "Animals", [["Kings", "use-guess"], ["Boats", "use-guess"]], "Most paintings show animals.", "MET-LASCAUX"),
@@ -94,9 +94,9 @@ defTopic({
     {
       n: 4, think: "evidence", skill: "fix-the-claim",
       lesson: [
-        { say: "Time to check claims. People say early humans were cavemen. But some used caves only some of the time. Most early people did not live in caves.", svg: caveSVG("fire", "Caves or forests") },
+        { say: "Time to check claims. People say early humans were cavemen. But some used caves only some of the time. Most early people did not live in caves.", svg: shelterSVG("Caves or forests") },
         { say: "Someone says humans and dinosaurs lived together. The evidence says no. Non-bird dinosaurs died out about 66 million years ago.", svg: gapSVG("A very big gap") },
-        { say: "Someone says we know exactly why people painted the walls. We do not. A good historian says what the evidence shows, and what it does not.", svg: caveSVG("wall", "What do we know?") }
+        { say: "Someone says we know exactly why people painted the walls. We do not. A good historian says what the evidence shows, and what it does not.", svg: wonderSVG("What do we know?") }
       ],
       do: { engine: "claim", cfg: { title: "Check the claim", questions: [
         CL("Sam says: Early humans only ever lived in caves.", "Is Sam right?", "No. Some used caves some of the time", [["Yes. Only caves", "overclaim"], ["Yes. They had houses", "time-direction"]], "Some used caves some of the time. Others sheltered elsewhere.", "EH-CAVES"),

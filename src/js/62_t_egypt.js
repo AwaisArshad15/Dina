@@ -74,17 +74,6 @@ function twoLandsSVG() {
     '</svg>';
 }
 
-function chainSVG(rows) {
-  rows = rows || ["The Nile floods in summer", "The flood leaves black silt", "The silt helps crops grow", "People settle beside the river"];
-  let out = '<svg viewBox="0 0 400 210" role="img" aria-label="A chain: the Nile floods, the flood leaves silt, silt helps crops grow, people settle beside the river.">';
-  rows.forEach(function (r, i) {
-    const y = 6 + i * 52;
-    out += '<rect x="60" y="' + y + '" width="280" height="38" rx="10" fill="#fbfbf4" stroke="#17856b" stroke-width="3"/>' +
-      '<text class="svgt" x="200" y="' + (y + 26) + '" text-anchor="middle" style="font-size:' + Math.max(13, Math.min(17, Math.floor(290 / (r.length * 0.5)))) + 'px">' + esc(r) + "</text>";
-    if (i < rows.length - 1) out += '<path d="M200 ' + (y + 40) + "V" + (y + 50) + '" stroke="#1d2b3a" stroke-width="3"/><path d="M193 ' + (y + 44) + "L200 " + (y + 51) + "L207 " + (y + 44) + '" stroke="#1d2b3a" stroke-width="3" fill="none"/>';
-  });
-  return out + "</svg>";
-}
 
 function seasonsSVG(hi) {
   const ink = "#1d2b3a";

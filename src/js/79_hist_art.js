@@ -39,25 +39,7 @@ function caveSVG(mode, cap) {
   return o + kCap(cap);
 }
 
-function toolsSVG(cap) {
-  const g = kid();
-  return '<svg viewBox="0 0 400 210" role="img" aria-label="' + esc(cap) + '"><defs>' + kGrad(g, [[0, "#d8c9a4"], [1, "#b8a57e"]]) + '</defs><rect width="400" height="210" rx="8" fill="url(#' + g + ')"/>' +
-    '<g opacity="0.18">' + [20, 90, 170, 250, 330, 60, 210, 300].map(function (x, i) { return '<circle cx="' + x + '" cy="' + (60 + ((i * 41) % 130)) + '" r="' + (2 + (i % 3)) + '" fill="#5a4630"/>'; }).join("") + "</g>" +
-    '<g transform="translate(58,62)"><path d="M10 68Q-2 38 26 10Q52 -8 70 30Q80 62 46 82Q18 90 10 68Z" fill="#8a9097" stroke="#1d2b3a" stroke-width="2.4"/><path d="M26 10L40 40L70 30M40 40L46 82M40 40L10 68" stroke="#5f656c" stroke-width="2" fill="none"/><path d="M26 10Q52 -8 70 30L40 40Z" fill="#aab0b6"/></g>' +
-    '<text class="svgt" x="104" y="170" text-anchor="middle" style="font-size:14px">Hand axe</text>' +
-    '<g transform="translate(212,34)"><path d="M48 0Q74 40 60 104L36 104Q22 40 48 0Z" fill="#8f959c" stroke="#1d2b3a" stroke-width="2.4"/><path d="M48 6V100" stroke="#5f656c" stroke-width="1.8"/><path d="M40 30L48 38L56 30M38 56L48 64L58 56M38 80L48 88L58 80" stroke="#5f656c" stroke-width="1.5" fill="none"/><path d="M42 104H54V150H42Z" fill="#7a5a3a" stroke="#1d2b3a" stroke-width="2"/><path d="M40 118L56 124M40 130L56 136" stroke="#d8c9a4" stroke-width="2.6"/></g>' +
-    '<text class="svgt" x="260" y="198" text-anchor="middle" style="font-size:14px">Flint spear tip</text>' +
-    '<g transform="translate(330,70)"><path d="M0 70L50 0" stroke="#efe6d0" stroke-width="5" stroke-linecap="round"/><path d="M0 70L50 0" stroke="#1d2b3a" stroke-width="1.2"/><ellipse cx="46" cy="5" rx="2.2" ry="4" transform="rotate(35 46 5)" fill="#1d2b3a"/></g>' +
-    '<text class="svgt" x="352" y="170" text-anchor="middle" style="font-size:14px">Bone needle</text>' + kCap(cap);
-}
 
-function gapSVG(cap) {
-  return svgOpen(cap, "#fbfbf4") +
-    '<rect x="20" y="56" width="270" height="26" rx="6" fill="#c8432f" stroke="' + INK + '" stroke-width="2"/>' + txt(155, 74, "Non-bird dinosaurs", 14, "middle", ";fill:#fbfbf4") +
-    '<rect x="372" y="132" width="8" height="26" fill="#2f5fd0" stroke="' + INK + '" stroke-width="2"/>' + txt(330, 150, "Humans", 14, "end") +
-    '<path d="M290 69H372V132" fill="none" stroke="' + INK + '" stroke-width="2" stroke-dasharray="6 6"/>' +
-    txt(300, 112, "over 65 million years", 14, "end") + txt(200, 198, "Not to scale", 13) + svgTitle(cap);
-}
 
 function romeGlyph(i, x, y, on) {
   const f = on ? "#fbfbf4" : "#8a8470";

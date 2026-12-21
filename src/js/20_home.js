@@ -43,12 +43,14 @@ function renderHome() {
     const t = nextTopic(s.id);
     const done = subjectDoneToday(s.id);
     const lv = t ? levelsDone(t) : 0;
+    const stop = s.id === "social" ? pickStop() : null;
+    const thumb = s.id === "social" ? (stop ? stopThumb(stop.id) : "") : (t ? topicThumb(t.id) : "");
     return '<section class="card' + (done ? " done" : "") + '" style="--c:' + s.color + ';--tint:' + tints[s.id] + '" data-subject="' + s.id + '">' +
       '<span class="tape"></span>' +
-      '<div class="scene">' + sceneSVG(s.id) + (done ? '<div class="stamp">Done</div>' : "") + "</div>" +
+      '<div class="scene">' + (thumb || sceneSVG(s.id)) + (done ? '<div class="stamp">Done</div>' : "") + "</div>" +
       '<div class="tab">' + esc(s.name) + "</div>" +
       '<div class="cbody">' +
-      '<p class="today">' + (t ? "Today: <b>" + esc(t.title) + "</b>" : s.id === "social" ? "Today: <b>Time travel</b>" : "Missions are on the way") + "</p>" +
+      '<p class="today">' + (s.id === "social" && stop ? "Today: <b>" + esc(stop.title) + "</b><br><small>" + esc(stop.agoText) + "</small>" : t ? "Today: <b>" + esc(t.title) + "</b>" : s.id === "social" && stop ? "Today: <b>" + esc(stop.title) + "</b><br><small>" + esc(stop.agoText) + "</small>" : "Missions are on the way") + "</p>" +
       '<div class="pips" role="img" aria-label="' + (t ? "Level " + Math.min(5, lv + 1) + " of 5" : "No levels yet") + '">' + (t ? pipsHTML(lv) : "") + "</div>" +
       '<div class="row"><span class="time">' + esc(s.minutes) + "</span>" +
       '<button class="btn' + (done ? " plain" : "") + '" data-start="' + s.id + '"' + (done ? " disabled" : "") + ">" +
