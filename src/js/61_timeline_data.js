@@ -45,6 +45,27 @@ const TIMELINE = [
     ]
   },
   {
+    id: "lascaux", y: -15000, label: "Lascaux cave paintings", sub: "Early humans", calendar: "about 15,000 BC", color: "#8a4a9e",
+    icon: '<path d="M6 84V40Q50 6 94 40V84Z" fill="#6b5f55"/><path d="M26 66Q32 50 48 54L62 48L66 66Z" fill="#c8761f"/>',
+    sources: [
+      { id: "MENTAL-LASCAUX", text: "Mental Floss, 12 facts about the Lascaux cave paintings: they date from roughly 17,000 years ago (secondary source; checked 21 Dec 2026).", url: "https://www.mentalfloss.com/art/lascaux-cave-paintings-facts" }
+    ]
+  },
+  {
+    id: "rome", y: 80, label: "The Colosseum opens, Rome", sub: "Ancient Rome", calendar: "AD 80", color: "#c8761f",
+    icon: '<rect x="8" y="40" width="84" height="44" fill="#d8c9a4"/><path d="M18 84V62Q28 48 38 62V84M42 84V62Q52 48 62 62V84M66 84V62Q76 48 86 62V84" fill="#6b5f55"/>',
+    sources: [
+      { id: "WHE-ROME-TL", text: "World History Encyclopedia, Rome timeline: the Colosseum was officially opened by Titus in 80 CE (checked 21 Dec 2026).", url: "https://www.worldhistory.org/timeline/Rome/" }
+    ]
+  },
+  {
+    id: "machu", y: 1450, label: "Machu Picchu built", sub: "The Incas", calendar: "about AD 1450", color: "#17856b",
+    icon: '<path d="M6 84L26 64H46L60 46H78L94 30V84Z" fill="#8b8372"/><path d="M12 76H40M30 58H58M52 42H80" stroke="#8fbf6a" stroke-width="6"/>',
+    sources: [
+      { id: "NG-KIDS-INCA", text: "National Geographic Kids, Inca civilization: Machu Picchu was ordered built around 1450 (checked 21 Dec 2026).", url: "https://kids.nationalgeographic.com/history/article/inca-civilization" }
+    ]
+  },
+  {
     id: "today", y: 2026, label: "Today", sub: "You are here", calendar: "2026", color: "#2f5fd0",
     icon: '<rect x="34" y="12" width="32" height="76" rx="7" fill="#1d2b3a"/><rect x="38" y="20" width="24" height="56" rx="2" fill="#8ec9e8"/><circle cx="50" cy="82" r="3" fill="#fbfbf4"/>',
     sources: []

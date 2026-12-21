@@ -110,8 +110,8 @@ const { newApp, check, summary, drive } = require("./helpers");
     const app = await newApp();
     app.d.querySelector('[data-start="social"]').click();
     const pk = app.d.getElementById("pick");
-    check("social: the pod lists every stop with lessons as choices", app.d.querySelectorAll("#tma .dest").length === 5);
-    check("social: the first stop is marked as the chosen destination", /Ancient Egypt/.test(app.d.querySelector("#tma .dest.on").textContent));
+    check("social: the pod lists every stop with lessons as choices", app.d.querySelectorAll("#tma .dest").length === 8);
+    check("social: the first stop is marked as the chosen destination", /Early humans/.test(app.d.querySelector("#tma .dest.on").textContent));
     app.d.querySelector('#tma [data-go="maya"]').click();
     check("social: choosing the Maya sets the pod destination", /The Maya/.test(app.d.querySelector(".tm-guide").textContent) && /The Maya/.test(app.d.querySelector("#tma .dest.on").textContent));
     check("social: picker: no script errors", app.errors.length === 0, app.errors.join(" | "));
@@ -120,6 +120,7 @@ const { newApp, check, summary, drive } = require("./helpers");
     // Social studies opens with the time machine, then lands on the stop.
     const app = await newApp();
     const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+    ["his-early", "his-rome", "his-inca"].forEach((id) => { app.dl.S().topics[id] = { lvl: 6, verify: null, plays: 0, hist: [] }; });
     app.d.querySelector('[data-start="social"]').click();
     check("social: opens the time machine pod with a lever", !!app.d.getElementById("pod") && !!app.d.getElementById("lever"));
     check("social: the pod shows the stop to travel to", /Ancient Egypt/.test(app.d.querySelector(".tm-guide").textContent));
@@ -160,12 +161,16 @@ const { newApp, check, summary, drive } = require("./helpers");
       { id: "his-indus", title: "The Indus Valley", month: "04", gates: (n) => n[2].sortDone && n[3].lessonBeats >= 5 && n[4].claimQs === 3 && n[5].explainDone },
       { id: "his-sumer", title: "Ancient Sumer", month: "05", gates: (n) => n[2].sortDone && n[3].lessonBeats >= 4 && n[4].claimQs === 3 && n[5].explainDone },
       { id: "his-shang", title: "Shang China", month: "06", gates: (n) => n[2].sortDone && n[3].lessonBeats >= 4 && n[4].claimQs === 3 && n[5].explainDone },
-      { id: "his-maya", title: "The Maya", month: "07", gates: (n) => n[2].sortDone && n[3].lessonBeats >= 6 && n[4].claimQs === 3 && n[5].explainDone }
+      { id: "his-maya", title: "The Maya", month: "07", gates: (n) => n[2].sortDone && n[3].lessonBeats >= 6 && n[4].claimQs === 3 && n[5].explainDone },
+      { id: "his-early", title: "Early humans", month: "09", reset: true, gates: (n) => n[2].sortDone && n[3].lessonBeats >= 3 && n[4].claimQs === 3 && n[5].explainDone },
+      { id: "his-rome", title: "Ancient Rome", month: "10", reset: true, gates: (n) => n[2].sortDone && n[3].lessonBeats >= 3 && n[4].claimQs === 3 && n[5].explainDone },
+      { id: "his-inca", title: "The Incas", month: "11", reset: true, gates: (n) => n[2].sortDone && n[3].lessonBeats >= 3 && n[4].claimQs === 3 && n[5].explainDone }
     ];
     let expectStars = 15;
     for (const r of rest) {
       const tp = app.dl.TOPICS.filter((x) => x.id === r.id)[0];
       const seen = {};
+      if (r.reset) app.dl.S().topics[r.id] = { lvl: 1, verify: null, plays: 0, hist: [] };
       for (let day = 1; day <= 6; day++) {
         app.dl.setToday("2099-" + r.month + "-0" + day);
         app.dl.home();

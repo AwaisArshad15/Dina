@@ -2,6 +2,15 @@
 // Every fact on a stop carries a source. Lessons for each stop are still to be written.
 const STOPS = [
   {
+    id: "lascaux", topic: "his-early", title: "Early humans", place: "Lascaux, France", lat: 45.05, lon: 1.17,
+    ago: 17000, calendar: "about 15,000 BC", agoText: "about 17,000 years ago",
+    arrive: "You have arrived at the Lascaux cave in France. It is about 17,000 years ago, and early humans are painting animals on the walls.",
+    sources: [
+      { id: "WHE-LASCAUX", text: "World History Encyclopedia, Lascaux Cave: a Palaeolithic cave in the Dordogne, France, with close to 600 paintings, mostly of animals (checked 21 Dec 2026).", url: "https://www.worldhistory.org/Lascaux_Cave/" },
+      { id: "MENTAL-LASCAUX", text: "Mental Floss, 12 facts about the Lascaux cave paintings: they date from roughly 17,000 years ago (secondary source; checked 21 Dec 2026).", url: "https://www.mentalfloss.com/art/lascaux-cave-paintings-facts" }
+    ]
+  },
+  {
     id: "egypt", topic: "his-egypt", title: "Ancient Egypt", place: "Giza, Egypt", lat: 29.98, lon: 31.13,
     ago: 4500, calendar: "about 2500 BC", agoText: "about 4,500 years ago",
     arrive: "You have arrived in Giza, in Egypt. It is about 4,500 years ago, and the great pyramids are being built.",
@@ -38,12 +47,30 @@ const STOPS = [
     ]
   },
   {
+    id: "rome", topic: "his-rome", title: "Ancient Rome", place: "Rome, Italy", lat: 41.89, lon: 12.49,
+    ago: 1950, calendar: "about AD 80", agoText: "about 1,950 years ago",
+    arrive: "You have arrived in Rome, in Italy. It is about 1,950 years ago, and the great Colosseum has just opened.",
+    sources: [
+      { id: "WHE-ROME-TL", text: "World History Encyclopedia, Rome timeline: the Colosseum was officially opened by Titus in 80 CE (checked 21 Dec 2026).", url: "https://www.worldhistory.org/timeline/Rome/" },
+      { id: "NC-KS2-HIS", text: "National Curriculum in England, history, key stage 2: the Roman Empire and its impact on Britain (checked 21 Dec 2026).", url: "https://www.gov.uk/government/publications/national-curriculum-in-england-history-programmes-of-study/national-curriculum-in-england-history-programmes-of-study" }
+    ]
+  },
+  {
     id: "maya", topic: "his-maya", title: "The Maya", place: "Chichén Itzá, Mexico", lat: 20.68, lon: -88.57,
     ago: 1100, calendar: "about AD 900", agoText: "about 1,100 years ago",
     arrive: "You have arrived at Chichén Itzá, in Mexico. It is about 1,100 years ago, and this is one of the great Maya cities.",
     sources: [
       { id: "NC-Y56-HIS", text: "National Curriculum in England, history: Mayan civilisation c. AD 900 is one of three non-European society options (checked 21 Dec 2026).", url: "https://www.gov.uk/government/publications/national-curriculum-in-england-history-programmes-of-study/national-curriculum-in-england-history-programmes-of-study" },
       { id: "UNESCO-483", text: "UNESCO World Heritage Centre: Chichén Itzá was one of the greatest Mayan centres of the Yucatán peninsula (checked 21 Dec 2026).", url: "https://whc.unesco.org/en/list/483/" }
+    ]
+  },
+  {
+    id: "inca", topic: "his-inca", title: "The Incas", place: "Machu Picchu, Peru", lat: -13.16, lon: -72.55,
+    ago: 575, calendar: "about AD 1450", agoText: "about 575 years ago",
+    arrive: "You have arrived at Machu Picchu, in Peru. It is about 575 years ago, and the Inca are building a city in the clouds.",
+    sources: [
+      { id: "NG-KIDS-INCA", text: "National Geographic Kids, Inca civilization: Machu Picchu was ordered built around 1450 (checked 21 Dec 2026).", url: "https://kids.nationalgeographic.com/history/article/inca-civilization" },
+      { id: "WHE-INCA", text: "World History Encyclopedia, Inca Civilization: the Inca civilisation flourished in ancient Peru between about 1400 and 1533 CE (checked 21 Dec 2026).", url: "https://www.worldhistory.org/Inca" }
     ]
   }
 ];
