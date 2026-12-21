@@ -16,6 +16,27 @@ const TIMELINE = [
     ]
   },
   {
+    id: "mohenjo", y: -2500, label: "Mohenjo-daro", sub: "Indus Valley", calendar: "about 2500 BC", color: "#2f5fd0",
+    icon: '<rect x="10" y="60" width="80" height="24" fill="#c8895a"/><rect x="24" y="36" width="52" height="24" fill="#b5553a"/><rect x="36" y="46" width="28" height="12" fill="#5fb3e6"/>',
+    sources: [
+      { id: "UNESCO-138", text: "UNESCO World Heritage Centre, Moenjodaro: the Indus civilisation flourished between 2,500 and 1,500 BC in the Indus valley (checked 21 Dec 2026).", url: "https://whc.unesco.org/en/list/138" }
+    ]
+  },
+  {
+    id: "ur", y: -2100, label: "Ziggurat of Ur", sub: "Ancient Sumer", calendar: "about 2100 BC", color: "#c8761f",
+    icon: '<rect x="10" y="68" width="80" height="16" fill="#c8995a"/><rect x="22" y="52" width="56" height="16" fill="#b8854a"/><rect x="34" y="36" width="32" height="16" fill="#a8753a"/><rect x="42" y="22" width="16" height="14" fill="#5b7f9a"/>',
+    sources: [
+      { id: "MET-UR", text: "Metropolitan Museum of Art, Ur: the Ziggurat: around 2100 BC Ur-Nammu of Ur built many temples including ziggurats (checked 21 Dec 2026).", url: "https://www.metmuseum.org/essays/ur-the-ziggurat" }
+    ]
+  },
+  {
+    id: "anyang", y: -1200, label: "Anyang, Shang capital", sub: "Shang China", calendar: "about 1200 BC", color: "#8a4a9e",
+    icon: '<ellipse cx="50" cy="52" rx="38" ry="28" fill="#b8a46a"/><path d="M50 28L58 46L48 58L57 76" fill="none" stroke="#1d2b3a" stroke-width="3"/>',
+    sources: [
+      { id: "HIST-SHANG", text: "History.com, Everyday objects of the Shang dynasty: Anyang was the Shang capital and the Shang civilisation was some 3,200 years old at its peak (checked 21 Dec 2026).", url: "https://www.history.com/articles/everyday-objects-shang-dynasty" }
+    ]
+  },
+  {
     id: "chichen", y: 900, label: "Chichén Itzá, Maya city", sub: "The Maya", calendar: "about AD 900", color: "#c8761f",
     icon: '<rect x="12" y="68" width="76" height="16" fill="#c9c2b2"/><rect x="24" y="52" width="52" height="16" fill="#b9b2a2"/><rect x="36" y="36" width="28" height="16" fill="#a9a292"/><rect x="42" y="22" width="16" height="14" fill="#8f8878"/>',
     sources: [

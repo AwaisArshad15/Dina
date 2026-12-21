@@ -56,6 +56,16 @@ function itemIcon(key) {
     n5: mayaGlyph(5, 30, 24),
     n7: mayaGlyph(7, 30, 14),
     n10: mayaGlyph(10, 30, 18),
+    tablet: '<rect x="10" y="14" width="40" height="32" rx="6" fill="#c9774a" stroke="' + ink + '" stroke-width="2.5"/><path d="M18 24l5 4-5 4M28 24l5 4-5 4M38 24l5 4-5 4M18 36l5 3-5 3M28 36l5 3-5 3" fill="none" stroke="' + ink + '" stroke-width="2"/>',
+    stylus: '<path d="M10 48L46 12" stroke="#6b8f3a" stroke-width="7" stroke-linecap="round"/><path d="M10 48l4-4" stroke="' + ink + '" stroke-width="3"/>',
+    paper: '<path d="M16 8H38L46 16V52H16Z" fill="#fbfbf4" stroke="' + ink + '" stroke-width="2.5"/><path d="M22 26H40M22 34H40M22 42H34" stroke="#9aa0a6" stroke-width="2"/>',
+    pen: '<path d="M12 48L40 12L48 18L20 52Z" fill="#2f5fd0" stroke="' + ink + '" stroke-width="2.5" stroke-linejoin="round"/><path d="M12 48L16 56L22 50Z" fill="#1d2b3a"/>',
+    turtle: '<ellipse cx="30" cy="32" rx="22" ry="16" fill="#b8a46a" stroke="' + ink + '" stroke-width="2.5"/><path d="M14 32H46M30 18V46M18 22L42 42M42 22L18 42" stroke="' + ink + '" stroke-width="1.8" opacity=".6"/>',
+    bone: '<path d="M14 40Q8 34 14 28Q20 32 24 28L40 16Q44 10 50 14Q54 20 48 24Q42 22 38 26L24 40Q20 46 14 40Z" fill="#efe6cf" stroke="' + ink + '" stroke-width="2.5"/>',
+    bath: '<rect x="8" y="16" width="44" height="32" fill="#b5553a" stroke="' + ink + '" stroke-width="2.5"/><rect x="16" y="24" width="28" height="16" fill="#5fb3e6" stroke="' + ink + '" stroke-width="2"/>',
+    home: '<rect x="12" y="28" width="36" height="24" fill="#c8895a" stroke="' + ink + '" stroke-width="2.5"/><path d="M8 30L30 12L52 30Z" fill="#8a5a3a" stroke="' + ink + '" stroke-width="2.5" stroke-linejoin="round"/>',
+    hall: '<rect x="8" y="26" width="44" height="26" fill="#d8c8a0" stroke="' + ink + '" stroke-width="2.5"/><path d="M14 26V52M22 26V52M30 26V52M38 26V52M46 26V52" stroke="' + ink + '" stroke-width="2"/><path d="M6 26L30 12L54 26Z" fill="#b8a46a" stroke="' + ink + '" stroke-width="2.5" stroke-linejoin="round"/>',
+    beads: '<circle cx="14" cy="34" r="6" fill="#c9774a" stroke="' + ink + '" stroke-width="2"/><circle cx="26" cy="26" r="6" fill="#2f5fd0" stroke="' + ink + '" stroke-width="2"/><circle cx="38" cy="26" r="6" fill="#c9774a" stroke="' + ink + '" stroke-width="2"/><circle cx="48" cy="34" r="6" fill="#2f5fd0" stroke="' + ink + '" stroke-width="2"/>',
     helium: '<ellipse cx="30" cy="26" rx="16" ry="20" fill="#f0b429" stroke="' + ink + '" stroke-width="2"/><polygon points="26,46 34,46 30,51" fill="#f0b429" stroke="' + ink + '" stroke-width="1.5"/><path d="M30 51C26 55 34 56 30 59" fill="none" stroke="' + ink + '" stroke-width="1.5"/>'
   };
   return open + (icons[key] || "") + "</svg>";

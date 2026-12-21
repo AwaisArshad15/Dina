@@ -11,6 +11,33 @@ const STOPS = [
     ]
   },
   {
+    id: "indus", topic: "his-indus", title: "The Indus Valley", place: "Mohenjo-daro, Pakistan", lat: 27.33, lon: 68.14,
+    ago: 4500, calendar: "about 2500 BC", agoText: "about 4,500 years ago",
+    arrive: "You have arrived at Mohenjo-daro, in Pakistan. It is about 4,500 years ago, and this is one of the first great cities of the Indus Valley.",
+    sources: [
+      { id: "UNESCO-138", text: "UNESCO World Heritage Centre, Moenjodaro: the Indus civilisation flourished between 2,500 and 1,500 BC in the Indus valley (checked 21 Dec 2026).", url: "https://whc.unesco.org/en/list/138" },
+      { id: "NG-INDUS", text: "National Geographic Education, Life in ancient cities: the Indus civilisation lay in what is now Pakistan and northwest India (checked 21 Dec 2026).", url: "https://www.nationalgeographic.org/article/life-ancient-cities/7th-grade" }
+    ]
+  },
+  {
+    id: "sumer", topic: "his-sumer", title: "Ancient Sumer", place: "Ur, Iraq", lat: 30.96, lon: 46.1,
+    ago: 4100, calendar: "about 2100 BC", agoText: "about 4,100 years ago",
+    arrive: "You have arrived at Ur, in Iraq. It is about 4,100 years ago, and the great ziggurat is being built.",
+    sources: [
+      { id: "MET-UR", text: "Metropolitan Museum of Art, Ur: the Ziggurat: around 2100 BC Ur-Nammu of Ur built many temples including ziggurats (checked 21 Dec 2026).", url: "https://www.metmuseum.org/essays/ur-the-ziggurat" },
+      { id: "NG-SUMER", text: "National Geographic, The invention of Sumer: Sumer lay between the Tigris and Euphrates rivers some 5,000 years ago (checked 21 Dec 2026).", url: "https://www.nationalgeographic.com/premium/article/invention-sumer-cradle-civilization-tigris-euphrates" }
+    ]
+  },
+  {
+    id: "shang", topic: "his-shang", title: "Shang China", place: "Anyang, China", lat: 36.12, lon: 114.34,
+    ago: 3200, calendar: "about 1200 BC", agoText: "about 3,200 years ago",
+    arrive: "You have arrived at Anyang, in China. It is about 3,200 years ago, and the Shang kings rule beside the Yellow River.",
+    sources: [
+      { id: "HIST-SHANG", text: "History.com, Everyday objects of the Shang dynasty: Anyang was the Shang capital and the Shang civilisation was some 3,200 years old at its peak (checked 21 Dec 2026).", url: "https://www.history.com/articles/everyday-objects-shang-dynasty" },
+      { id: "SPICE-SHANG", text: "Stanford SPICE, The Shang Dynasty 1600 to 1050 BCE: the Shang core lay in northern Henan (checked 21 Dec 2026).", url: "https://fsi.stanford.edu/docs/the_shang_dynasty_1600_to_1050_bce" }
+    ]
+  },
+  {
     id: "maya", topic: "his-maya", title: "The Maya", place: "Chichén Itzá, Mexico", lat: 20.68, lon: -88.57,
     ago: 1100, calendar: "about AD 900", agoText: "about 1,100 years ago",
     arrive: "You have arrived at Chichén Itzá, in Mexico. It is about 1,100 years ago, and this is one of the great Maya cities.",
