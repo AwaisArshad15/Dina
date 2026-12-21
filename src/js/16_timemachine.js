@@ -104,11 +104,19 @@ function runTimeTravel(stop, done) {
     phase = "ready";
     shell();
     const stage = document.getElementById("tms");
-    stage.innerHTML = '<div class="tm-ready"><div class="tm-guide"><div class="bubble sm">Today we travel to <b>' + esc(stop.title) + '</b>. Pull the lever!</div><div class="guide mid">' + guideSVG() + "</div></div>" + podSVG(String(nowYear)) + "</div>";
-    document.getElementById("tmc").textContent = "Drag the red lever down.";
-    document.getElementById("tma").innerHTML = '<button class="btn plain sm" id="pick">Pick another place</button>';
-    document.getElementById("pick").addEventListener("click", function () { cleanup(); renderDestinations(stop.id); });
-    speak("Today we travel to " + stop.title + ". Pull the lever to start the time machine.");
+    stage.innerHTML = '<div class="tm-ready"><div class="tm-guide"><div class="bubble sm">Destination: <b>' + esc(stop.title) + '</b>. Pick any place below, then pull the lever!</div><div class="guide mid">' + guideSVG() + "</div></div>" + podSVG(String(nowYear)) + "</div>";
+    document.getElementById("tmc").textContent = "Choose where to go. Then drag the red lever down.";
+    const suggested = pickStop();
+    document.getElementById("tma").innerHTML = '<div class="dests">' + STOPS.filter(function (x) { return !!stopTopic(x); }).map(function (x) {
+      const t = stopTopic(x), ts = topicState(t);
+      const open = ts.verify || levelOf(t, ts.lvl);
+      const note = !open ? "All levels done" : ts.plays === 0 ? "New" : "Level " + Math.min(ts.lvl, t.levels.length) + " next";
+      return '<button class="btn dest' + (x.id === stop.id ? " on" : " plain") + '" data-go="' + x.id + '"><b>' + esc(x.title) + "</b><br><small>" + esc(x.agoText) + " · " + note + (x.id === suggested.id ? " · suggested" : "") + "</small></button>";
+    }).join("") + "</div>";
+    Array.prototype.forEach.call(document.querySelectorAll("#tma [data-go]"), function (b) {
+      b.addEventListener("click", function () { const id = b.getAttribute("data-go"); cleanup(); startJourney(id); });
+    });
+    speak("Where shall we go? Tap a place, then pull the lever to start the time machine. You are going to " + stop.title + ".");
     const lever = document.getElementById("lever");
     const svg = document.getElementById("pod");
     let angle = -30, dragging = false, moved = false;

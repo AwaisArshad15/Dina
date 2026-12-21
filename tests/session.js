@@ -110,12 +110,10 @@ const { newApp, check, summary, drive } = require("./helpers");
     const app = await newApp();
     app.d.querySelector('[data-start="social"]').click();
     const pk = app.d.getElementById("pick");
-    check("social: the pod offers Pick another place", !!pk);
-    pk.click();
-    const dests = app.d.querySelectorAll(".dest");
-    check("social: the picker lists every stop with lessons", dests.length === 5, String(dests.length));
-    app.d.querySelector('[data-go="maya"]').click();
-    check("social: choosing the Maya sets the pod destination", /The Maya/.test(app.d.querySelector(".tm-guide").textContent));
+    check("social: the pod lists every stop with lessons as choices", app.d.querySelectorAll("#tma .dest").length === 5);
+    check("social: the first stop is marked as the chosen destination", /Ancient Egypt/.test(app.d.querySelector("#tma .dest.on").textContent));
+    app.d.querySelector('#tma [data-go="maya"]').click();
+    check("social: choosing the Maya sets the pod destination", /The Maya/.test(app.d.querySelector(".tm-guide").textContent) && /The Maya/.test(app.d.querySelector("#tma .dest.on").textContent));
     check("social: picker: no script errors", app.errors.length === 0, app.errors.join(" | "));
   }
   {

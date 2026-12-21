@@ -131,3 +131,5 @@ h1,h2{font-family:var(--font-hand);font-weight:400;margin:0}
 .sliderwrap{display:flex;align-items:center;gap:12px;margin:10px 4px;font:600 16px var(--font-body)}
 .sliderwrap input{flex:1;height:40px;accent-color:var(--c)}
 .scene{width:100%}
+.dest.on{background:var(--c);color:#fff}.tm .dests{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}.tm .dest{padding:8px 10px}
+.dest{border-radius:14px!important;padding:10px 14px!important}
