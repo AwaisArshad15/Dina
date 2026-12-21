@@ -56,27 +56,68 @@ const sfx = {
   star: function () { [784, 988, 1175].forEach(function (f, i) { tone(f, i * 0.13, 0.28, "sine", 0.09); }); }
 };
 
-function pickVoice() {
+const BAD_VOICES = /albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|fred|junior|kathy|ralph|princess|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley/i;
+
+function voiceScore(v) {
+  let sc = 0;
+  const id = (v.name || "") + " " + (v.voiceURI || "");
+  if (v.lang === "en-GB" || v.lang === "en_GB") sc += 50; else if (/^en[-_]/i.test(v.lang)) sc += 10; else return -1;
+  if (/premium/i.test(id)) sc += 40;
+  if (/enhanced/i.test(id)) sc += 30;
+  if (/siri|natural|neural|online/i.test(id)) sc += 25;
+  if (/compact/i.test(id)) sc -= 15;
+  if (/daniel|serena|kate|martha|oliver|stephanie|arthur/i.test(id)) sc += 6;
+  if (BAD_VOICES.test(v.name || "")) sc -= 100;
+  return sc;
+}
+
+function rankedVoices() {
   try {
-    const vs = window.speechSynthesis.getVoices() || [];
-    return vs.filter(function (v) { return v.lang === "en-GB"; })[0] ||
-      vs.filter(function (v) { return /^en/.test(v.lang); })[0] || null;
-  } catch (e) { return null; }
+    return (window.speechSynthesis.getVoices() || []).map(function (v) { return { v: v, s: voiceScore(v) }; })
+      .filter(function (x) { return x.s > 0; }).sort(function (a, b) { return b.s - a.s; }).map(function (x) { return x.v; });
+  } catch (e) { return []; }
+}
+
+function pickVoice() {
+  const vs = rankedVoices();
+  const want = S && S.settings && S.settings.voiceName;
+  return (want && vs.filter(function (v) { return v.name === want; })[0]) || vs[0] || null;
 }
 
 function stopSpeech() {
+  speechToken += 1;
   try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) { /* ignore */ }
+}
+
+let speechToken = 0;
+
+function splitSentences(text) {
+  const parts = String(text).replace(/\s+/g, " ").match(/[^.!?]+[.!?]*/g) || [text];
+  return parts.map(function (t) { return t.trim(); }).filter(Boolean);
 }
 
 function speak(text) {
   stopSpeech();
   if (!S || !S.settings.voice || !window.speechSynthesis || !window.SpeechSynthesisUtterance) return;
   try {
-    const u = new window.SpeechSynthesisUtterance(text);
-    u.lang = "en-GB";
-    u.rate = 0.95;
     const v = pickVoice();
-    if (v) u.voice = v;
-    window.speechSynthesis.speak(u);
+    const token = speechToken;
+    splitSentences(text).forEach(function (part) {
+      if (token !== speechToken) return;
+      const u = new window.SpeechSynthesisUtterance(part);
+      u.lang = (v && v.lang) || "en-GB";
+      u.rate = 0.92;
+      u.pitch = 1.05;
+      if (v) u.voice = v;
+      window.speechSynthesis.speak(u);
+    });
   } catch (e) { /* ignore */ }
+}
+
+function nextVoiceName() {
+  const vs = rankedVoices().slice(0, 6);
+  if (!vs.length) return null;
+  const cur = pickVoice();
+  const idx = vs.findIndex(function (v) { return cur && v.name === cur.name; });
+  return vs[(idx + 1) % vs.length].name;
 }

@@ -31,44 +31,6 @@ function nileMapSVG(towns) {
 
 // One year at the river, drawn from a few numbers so it can be animated or shown still.
 // p: { L: water level (top of the water, 116 high flood to 168 low), s: silt thickness, c: crop height 0..1, label, cap }
-function floodSVG(p) {
-  const FY = 130;
-  let crops = "";
-  if (p.c > 0) {
-    [100, 116, 132, 148, 252, 268, 284, 300].forEach(function (x) {
-      const h = Math.round(30 * p.c);
-      crops += '<path d="M' + x + " " + (FY - p.s) + "V" + (FY - p.s - h) + '" stroke="#4f9a3a" stroke-width="3" stroke-linecap="round"/>' +
-        '<ellipse cx="' + x + '" cy="' + (FY - p.s - h) + '" rx="' + Math.round(5 * p.c + 1) + '" ry="' + Math.round(8 * p.c + 1) + '" fill="#d8b23a" stroke="#1d2b3a" stroke-width="1.5"/>';
-    });
-  }
-  const houseAt = function (x, y) {
-    return '<g transform="translate(' + x + "," + y + ')"><rect x="-10" y="-13" width="20" height="13" fill="#e8dcc4" stroke="#1d2b3a" stroke-width="2"/><path d="M-13 -13L0 -24L13 -13Z" fill="#b5553a" stroke="#1d2b3a" stroke-width="2" stroke-linejoin="round"/></g>';
-  };
-  const houses = p.houses ? houseAt(76, 128) + houseAt(356, 126) + houseAt(330, 129) : "";
-  const over = p.L < 118 && p.houses
-    ? '<rect x="0" y="' + p.L + '" width="400" height="' + (210 - p.L) + '" fill="#5fb3e6" opacity=".9"/>'
-    : p.L < FY ? '<rect x="90" y="' + p.L + '" width="220" height="' + (FY - p.L) + '" fill="#5fb3e6" opacity=".9"/>' : "";
-  const silt = p.s > 0
-    ? '<rect x="90" y="' + (FY - p.s) + '" width="70" height="' + p.s + '" fill="#2b211c"/><rect x="240" y="' + (FY - p.s) + '" width="70" height="' + p.s + '" fill="#2b211c"/>'
-    : "";
-  const lab = p.label
-    ? '<text class="svgt" x="125" y="168" text-anchor="middle" style="font-size:16px;fill:#fbfbf4">Black silt</text>' +
-      '<path d="M125 150V' + (FY - p.s + 4) + '" stroke="#fbfbf4" stroke-width="2.5"/><path d="M119 ' + (FY - p.s + 10) + "L125 " + (FY - p.s + 4) + "L131 " + (FY - p.s + 10) + '" stroke="#fbfbf4" stroke-width="2.5" fill="none"/>'
-    : "";
-  return '<svg viewBox="0 0 400 210" role="img" aria-label="' + esc(p.cap) + '">' +
-    '<rect x="0" y="0" width="400" height="210" rx="8" fill="#eaf4f8"/>' +
-    '<circle cx="364" cy="74" r="16" fill="#f0b429" stroke="#1d2b3a" stroke-width="2.5"/>' +
-    '<path d="M0 118L96 130V210H0Z" fill="#e0b878"/><path d="M400 118L304 130V210H400Z" fill="#e0b878"/>' +
-    '<path d="M14 124L36 92L58 124Z" fill="#e8c26a" stroke="#1d2b3a" stroke-width="2.5" stroke-linejoin="round"/>' +
-    '<rect x="90" y="' + FY + '" width="70" height="80" fill="#9c7a52"/><rect x="240" y="' + FY + '" width="70" height="80" fill="#9c7a52"/>' +
-    '<rect x="160" y="170" width="80" height="40" fill="#c9b08a"/>' +
-    '<rect x="160" y="' + p.L + '" width="80" height="' + (210 - p.L) + '" fill="#5fb3e6"/>' +
-    houses + over + silt + crops + lab +
-    '<text class="svgt" x="46" y="190" text-anchor="middle" style="font-size:15px;fill:#6b4e1f">Desert</text>' +
-    '<text class="svgt" x="354" y="190" text-anchor="middle" style="font-size:15px;fill:#6b4e1f">Desert</text>' +
-    '<text class="svgt" x="200" y="200" text-anchor="middle" style="font-size:15px">Nile</text>' +
-    '<text class="svgt" x="200" y="24" text-anchor="middle" style="font-size:18px">' + esc(p.cap) + "</text></svg>";
-}
 
 function floodDraw(el) {
   const FINAL = { L: 168, s: 8, c: 1, cap: "4. Farmers plant. The crops grow" };
@@ -118,7 +80,7 @@ function chainSVG(rows) {
   rows.forEach(function (r, i) {
     const y = 6 + i * 52;
     out += '<rect x="60" y="' + y + '" width="280" height="38" rx="10" fill="#fbfbf4" stroke="#17856b" stroke-width="3"/>' +
-      '<text class="svgt" x="200" y="' + (y + 26) + '" text-anchor="middle" style="font-size:17px">' + esc(r) + "</text>";
+      '<text class="svgt" x="200" y="' + (y + 26) + '" text-anchor="middle" style="font-size:' + Math.max(13, Math.min(17, Math.floor(290 / (r.length * 0.5)))) + 'px">' + esc(r) + "</text>";
     if (i < rows.length - 1) out += '<path d="M200 ' + (y + 40) + "V" + (y + 50) + '" stroke="#1d2b3a" stroke-width="3"/><path d="M193 ' + (y + 44) + "L200 " + (y + 51) + "L207 " + (y + 44) + '" stroke="#1d2b3a" stroke-width="3" fill="none"/>';
   });
   return out + "</svg>";
@@ -173,29 +135,7 @@ function nilometerSVG(frac, cap) {
     '<text class="svgt" x="200" y="22" text-anchor="middle" style="font-size:18px">' + esc(cap) + "</text></svg>";
 }
 
-function personSVG(x, y, lean) {
-  const ink = "#1d2b3a";
-  return '<g transform="translate(' + x + "," + y + ') rotate(' + (lean || 0) + ')">' +
-    '<path d="M-4 0V16M4 0V16" stroke="#8a5a36" stroke-width="3.5" stroke-linecap="round"/>' +
-    '<path d="M-7 -12H7L9 2H-9Z" fill="#fbfbf4" stroke="' + ink + '" stroke-width="1.8" stroke-linejoin="round"/>' +
-    '<rect x="-6" y="-22" width="12" height="11" rx="3" fill="#b8764a" stroke="' + ink + '" stroke-width="1.8"/>' +
-    '<circle cx="0" cy="-29" r="6.5" fill="#b8764a" stroke="' + ink + '" stroke-width="1.8"/>' +
-    '<path d="M-6.5 -31Q0 -40 6.5 -31Z" fill="#1d2b3a"/></g>';
-}
 
-function workersSVG(cap) {
-  const ink = "#1d2b3a";
-  return '<svg viewBox="0 0 400 210" role="img" aria-label="' + esc(cap) + '">' +
-    '<rect width="400" height="210" rx="8" fill="#f6ecd0"/><circle cx="352" cy="38" r="16" fill="#f0b429" stroke="' + ink + '" stroke-width="2.5"/>' +
-    '<path d="M0 170H400V210H0Z" fill="#e0b878"/>' +
-    '<path d="M150 170L270 36L400 170Z" fill="#e8c26a" stroke="' + ink + '" stroke-width="3" stroke-linejoin="round"/>' +
-    '<path d="M270 36L330 170" stroke="' + ink + '" stroke-width="2" opacity=".35"/>' +
-    '<path d="M20 170L170 140" stroke="#a2793f" stroke-width="6" stroke-linecap="round"/>' +
-    '<rect x="62" y="130" width="46" height="26" fill="#c9a46b" stroke="' + ink + '" stroke-width="2.5" transform="rotate(-9 85 143)"/>' +
-    '<path d="M110 150L134 146" stroke="' + ink + '" stroke-width="2.5"/>' +
-    personSVG(48, 150, -9) + personSVG(130, 142, 8) + personSVG(152, 138, 8) + personSVG(176, 134, 8) +
-    '<text class="svgt" x="200" y="196" text-anchor="middle" style="font-size:16px">' + esc(cap) + "</text></svg>";
-}
 
 function evidenceSVG() {
   const ink = "#1d2b3a";

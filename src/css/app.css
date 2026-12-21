@@ -133,3 +133,14 @@ h1,h2{font-family:var(--font-hand);font-weight:400;margin:0}
 .scene{width:100%}
 .dest.on{background:var(--c);color:#fff}.tm .dests{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}.tm .dest{padding:8px 10px}
 .dest{border-radius:14px!important;padding:10px 14px!important}
+
+/* Gentle movement in history pictures */
+@keyframes kdrift{from{transform:translateX(-10px)}to{transform:translateX(18px)}}
+@keyframes kflame{0%{transform:scale(1,1) skewX(0)}50%{transform:scale(.92,1.1) skewX(3deg)}100%{transform:scale(1.05,.95) skewX(-3deg)}}
+@keyframes kshim{0%,100%{opacity:.25;transform:translateX(0)}50%{opacity:.7;transform:translateX(4px)}}
+@keyframes kglow{0%,100%{opacity:.8}50%{opacity:1}}
+.kdrift{animation:kdrift 14s ease-in-out infinite alternate}
+.kflame{transform-box:fill-box;transform-origin:50% 100%;animation:kflame .5s ease-in-out infinite alternate}
+.kshim{animation:kshim 3s ease-in-out infinite}
+.kglow{animation:kglow 4s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.kdrift,.kflame,.kshim,.kglow{animation:none}}

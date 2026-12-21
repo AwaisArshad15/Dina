@@ -20,7 +20,7 @@ function runLesson(topic, level, done, opts) {
     show(
       '<div class="lesson" style="--c:' + sub.color + '">' +
       '<header class="lh"><button class="btn plain sm" id="lx">Leave</button><h2>' + esc(opts.title || topic.title) + '</h2>' +
-      '<button class="btn plain sm" id="lv">Voice ' + (S.settings.voice ? "on" : "off") + '</button></header>' +
+      '<button class="btn plain sm" id="lvn">Change voice</button><button class="btn plain sm" id="lv">Voice ' + (S.settings.voice ? "on" : "off") + '</button></header>' +
       '<div class="dots" aria-hidden="true">' + dots + '</div>' +
       '<div class="stage" id="stage"></div>' +
       '<p class="cap" id="cap">' + esc(b.say) + '</p>' +
@@ -44,6 +44,15 @@ function runLesson(topic, level, done, opts) {
     speak(b.say + (b.predict && !answered[i] ? " " + b.predict.q : ""));
 
     document.getElementById("lx").addEventListener("click", function () { leaveBeat(); renderHome(); });
+    document.getElementById("lvn").addEventListener("click", function () {
+      const n = nextVoiceName();
+      if (!n) return;
+      S.settings.voiceName = n;
+      S.settings.voice = true;
+      saveState();
+      document.getElementById("lv").textContent = "Voice on";
+      speak("Hello, I am your guide. Shall we explore?");
+    });
     document.getElementById("lv").addEventListener("click", function () {
       S.settings.voice = !S.settings.voice;
       saveState();

@@ -46,27 +46,6 @@ function mayaCalendarSVG() {
     '<text class="svgt" x="200" y="190" text-anchor="middle" style="font-size:15px">The Maya also had a 260-day sacred year</text></svg>';
 }
 
-function castilloSVG(state, cap) {
-  const ink = "#1d2b3a";
-  const low = state !== "noon";
-  let out = '<svg viewBox="0 0 400 210" role="img" aria-label="' + esc(cap) + '">' +
-    '<rect width="400" height="210" rx="8" fill="' + (low ? "#f5dfc4" : "#eaf4f8") + '"/>' +
-    '<circle cx="' + (low ? 352 : 330) + '" cy="' + (low ? 138 : 40) + '" r="14" fill="#f0b429" stroke="' + ink + '" stroke-width="2.5"/>' +
-    '<rect x="0" y="172" width="400" height="38" fill="#8fb56a"/>';
-  for (let k = 0; k < 4; k++) {
-    const w = 260 - k * 40;
-    out += '<rect x="' + (200 - w / 2) + '" y="' + (172 - (k + 1) * 26) + '" width="' + w + '" height="26" fill="#d4ccb6" stroke="' + ink + '" stroke-width="2"/>';
-  }
-  out += '<rect x="170" y="44" width="60" height="24" fill="#c9c1ab" stroke="' + ink + '" stroke-width="2"/><rect x="192" y="52" width="16" height="16" fill="#3a2f2a"/>' +
-    '<rect x="180" y="68" width="40" height="104" fill="#bdb59f" stroke="' + ink + '" stroke-width="2"/>';
-  for (let y = 78; y < 172; y += 10) out += '<path d="M180 ' + y + "H220" + '" stroke="' + ink + '" stroke-width="1" opacity=".4"/>';
-  out += '<ellipse cx="172" cy="164" rx="11" ry="7" fill="#5b7f4a" stroke="' + ink + '" stroke-width="2"/><circle cx="168" cy="162" r="1.8" fill="' + ink + '"/>';
-  if (state === "snake") {
-    for (let y = 70; y < 160; y += 15) out += '<polygon points="200,' + y + " 220," + (y + 7) + " 200," + (y + 14) + '" fill="#1d2b3a" opacity=".7"/>';
-  }
-  if (low) out += '<rect width="400" height="172" rx="8" fill="#e8a33a" opacity=".12"/>';
-  return out + '<text class="svgt" x="200" y="24" text-anchor="middle" style="font-size:17px">' + esc(cap) + "</text></svg>";
-}
 
 function cenoteSVG(rain, cap) {
   const ink = "#1d2b3a";
@@ -90,19 +69,6 @@ function cenoteSVG(rain, cap) {
   return out + '<text class="svgt" x="200" y="22" text-anchor="middle" style="font-size:17px">' + esc(cap) + "</text></svg>";
 }
 
-function maizeFieldSVG(cap) {
-  const ink = "#1d2b3a";
-  let out = '<svg viewBox="0 0 400 210" role="img" aria-label="' + esc(cap) + '"><rect width="400" height="210" rx="8" fill="#eaf4f8"/>' +
-    '<circle cx="360" cy="38" r="15" fill="#f0b429" stroke="' + ink + '" stroke-width="2.5"/><rect x="0" y="166" width="400" height="44" fill="#9c7a52"/>';
-  [120, 160, 200, 240, 280, 320, 360].forEach(function (x, i) {
-    const h = 70 + (i % 3) * 8;
-    out += '<path d="M' + x + " 166V" + (166 - h) + '" stroke="#4f9a3a" stroke-width="4"/>' +
-      '<path d="M' + x + " " + (166 - h * 0.5) + "Q" + (x - 22) + " " + (166 - h * 0.7) + " " + (x - 26) + " " + (166 - h * 0.5 + 16) + 'Q' + (x - 10) + " " + (166 - h * 0.5 + 4) + " " + x + " " + (166 - h * 0.5) + 'Z" fill="#6aa84f" stroke="' + ink + '" stroke-width="1.5"/>' +
-      '<ellipse cx="' + (x + 7) + '" cy="' + (166 - h * 0.62) + '" rx="5" ry="12" fill="#e5c24a" stroke="' + ink + '" stroke-width="1.8"/>';
-  });
-  out += personSVG(52, 150, 0);
-  return out + '<text class="svgt" x="200" y="24" text-anchor="middle" style="font-size:17px">' + esc(cap) + "</text></svg>";
-}
 
 function mayaPeriodsSVG(hi) {
   const ink = "#1d2b3a";
