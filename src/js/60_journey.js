@@ -2,7 +2,7 @@
 // Every fact on a stop carries a source. Lessons for each stop are still to be written.
 const STOPS = [
   {
-    id: "egypt", title: "Ancient Egypt", place: "Giza, Egypt", lat: 29.98, lon: 31.13,
+    id: "egypt", topic: "his-egypt", title: "Ancient Egypt", place: "Giza, Egypt", lat: 29.98, lon: 31.13,
     ago: 4500, calendar: "about 2500 BC", agoText: "about 4,500 years ago",
     arrive: "You have arrived in Giza, in Egypt. It is about 4,500 years ago, and the great pyramids are being built.",
     sources: [
@@ -21,9 +21,27 @@ const STOPS = [
   }
 ];
 
+function stopTopic(stop) {
+  return stop.topic ? TOPICS.filter(function (t) { return t.id === stop.topic; })[0] || null : null;
+}
+
+// Today's stop: the first one that still has something to play.
+function pickStop() {
+  for (let i = 0; i < STOPS.length; i++) {
+    const t = stopTopic(STOPS[i]);
+    if (!t) continue;
+    const ts = topicState(t);
+    if (ts.verify || levelOf(t, ts.lvl)) return STOPS[i];
+  }
+  return STOPS[0];
+}
+
 function startJourney(stopId) {
-  const stop = STOPS.filter(function (s) { return s.id === stopId; })[0] || STOPS[0];
-  runTimeTravel(stop, function () { renderStopHere(stop); });
+  const stop = stopId ? STOPS.filter(function (s) { return s.id === stopId; })[0] : pickStop();
+  runTimeTravel(stop || STOPS[0], function () {
+    const t = stopTopic(stop || STOPS[0]);
+    if (t) startTopic(t); else renderStopHere(stop || STOPS[0]);
+  });
 }
 
 function renderStopHere(stop) {

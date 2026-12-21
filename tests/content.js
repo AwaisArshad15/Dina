@@ -71,6 +71,14 @@ const { newApp, check, summary } = require("./helpers");
     check(tg + "has a time, a label and an arrival line", x.ago > 0 && !!x.calendar && !!x.agoText && !!x.arrive);
     check(tg + "has at least one source with a link", x.sources.length >= 1 && x.sources.every((s) => s.id && s.text && /^https:/.test(s.url)));
   });
+  const tl = app.dl.TIMELINE;
+  check("timeline has events with unique ids", tl.length >= 3 && new Set(tl.map((e) => e.id)).size === tl.length);
+  tl.forEach((e) => {
+    const tg = "timeline " + e.id + ": ";
+    check(tg + "has a year, label, calendar text and icon", Number.isFinite(e.y) && !!e.label && !!e.calendar && !!e.icon);
+    if (e.id !== "today") check(tg + "has a source with a link", e.sources.length >= 1 && e.sources.every((s) => s.id && s.text && /^https:/.test(s.url)));
+  });
+  stops.forEach((x) => { if (x.topic) check("stop " + x.id + ": its lesson topic exists", app.dl.TOPICS.some((t) => t.id === x.topic)); });
   check("no script errors", app.errors.length === 0, app.errors.join(" | "));
   summary();
 })();

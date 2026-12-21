@@ -31,3 +31,15 @@
 @media (max-width:700px){.tm-ready{flex-direction:column;align-items:center}.tm-guide{flex-basis:auto;flex-direction:row}}
 @media (prefers-reduced-motion:reduce){#podbody,#swirl.spin,.pod.shake #podbody{animation:none}}
 @media (max-width:700px){.tm-gauge{bottom:30px}.tm-hud{top:6px}}
+
+/* Time ribbon */
+.stage .rb{display:block}
+.rb-wrap{position:relative}
+.rb-scroll{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;border-radius:8px;background:#fbfbf4;touch-action:pan-x;cursor:grab}
+.stage .rb-scroll svg{display:block;width:auto;max-width:none;max-height:none;height:190px}
+.rb-mid{position:absolute;left:50%;top:0;bottom:0;width:0;border-left:3px dotted rgba(23,133,107,.45);pointer-events:none}
+.rb-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}
+.rb-read{flex:1;text-align:center;font-weight:800;font-size:18px;color:#17856b}
+.rb-info{min-height:28px;margin:8px 4px 0;font-weight:700;font-size:17px}
+.rb-ev:focus{outline:none}.rb-ev:focus circle{stroke-width:6}
+.rb-bar{flex-wrap:wrap}.rb-read{min-width:200px}
