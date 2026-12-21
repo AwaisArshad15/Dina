@@ -21,7 +21,7 @@ defTopic({
         { say: "Greece was not one country. It was split into city-states called poleis. Each had its own government. Athens and Sparta were the two most famous.", svg: greeceMapSVG("City-states", "all"),
           predict: P("What were Greek city-states called?", ["Poleis", "Pyramids", "Quipus"], 0, "City-states were called poleis.") },
         { say: "The Parthenon was built from 447 to 432 BC. Here is the ribbon of time. Slide to Greece and compare it with the pyramids and Rome.", draw: function (el) { return drawRibbon(el, { from: -3000, to: 2026, ids: ["giza", "parthenon", "rome", "today"], focus: "parthenon" }); } },
-        { say: "Greek ideas are still with us. Philosophy, drama, the Olympic Games and democracy all come from Ancient Greece.", svg: greeceMapSVG("Ideas that last", "Olympia"),
+        { say: "Greek ideas are still with us. Philosophy, drama, the Olympic Games and democracy all come from Ancient Greece.", svg: ideasSVG("Ideas that last"),
           predict: P("Which of these came from Ancient Greece?", ["Democracy", "Quipus", "Pyramids"], 0, "The page credits Greece with democracy.") }
       ],
       do: { engine: "explain", cfg: { title: "Where and when?", hint: "Look at the map and the ribbon.", cases: [
@@ -70,13 +70,13 @@ defTopic({
         { say: "In Athens, about 508 BC, a leader called Cleisthenes changed how the city was run. His reforms set up democracy. The word means rule by the people.", svg: assemblySVG("The first democracy", "vote") },
         { say: "Democracy in Athens gave all male citizens over twenty a voice in government. That was not everyone. Women in ancient Greece, outside Sparta, had almost no political power.", svg: assemblySVG("Who could vote?", "who"),
           predict: P("Who could vote in Athens?", ["Male citizens over twenty", "Everyone in Greece", "Only children"], 0, "Democracy gave all male citizens over twenty a voice.") },
-        { say: "The Greeks also held the Olympic Games at Olympia. According to tradition they began in 776 BC. Male athletes came from the whole Greek world.", svg: greeceMapSVG("Olympia", "Olympia"),
+        { say: "The Greeks also held the Olympic Games at Olympia. According to tradition they began in 776 BC. Male athletes came from the whole Greek world.", svg: olympiaSVG("Olympia"),
           predict: P("Where were the ancient Olympic Games held?", ["Olympia", "Cusco", "Giza"], 0, "The Games were held at Olympia.") }
       ],
       do: { engine: "predict", cfg: { title: "Predict the Greek way", beats: [
         { say: "A city needs to decide whether to build a new ship.", svg: assemblySVG("A big decision"), reveal: assemblySVG("Citizens vote", "vote"), predict: P("In Athens, how might it be decided?", ["Male citizens vote", "One king decides in secret", "A computer decides"], 0, "Democracy gave male citizens a voice.") },
         { say: "A woman in Athens wants to speak at the assembly.", svg: assemblySVG("Can she vote?", "who"), reveal: assemblySVG("Not allowed", "who"), predict: P("What does the evidence say?", ["Women had almost no political power", "Women ran the city", "Women led the army"], 0, "Women had almost no political power outside Sparta.") },
-        { say: "Athletes from many city-states travel to a sacred place for a festival.", svg: greeceMapSVG("A festival", "Olympia"), reveal: greeceMapSVG("Olympia", "Olympia"), predict: P("Where do they go?", ["Olympia", "Cusco", "Rome"], 0, "The ancient Games were at Olympia.") }
+        { say: "Athletes from many city-states travel to a sacred place for a festival.", svg: olympiaSVG("A festival"), reveal: olympiaSVG("Olympia"), predict: P("Where do they go?", ["Olympia", "Cusco", "Rome"], 0, "The ancient Games were at Olympia.") }
       ] } },
       quiz: [
         Q("Who set up democracy in Athens about 508 BC?", "Cleisthenes", [["Zeus", "mix-up"], ["Julius Caesar", "name-swap"]], "Cleisthenes' reforms set up democracy.", "WHE-GREECE"),
@@ -89,9 +89,9 @@ defTopic({
     {
       n: 4, think: "evidence", skill: "fix-the-claim",
       lesson: [
-        { say: "Time to check claims. Some people say Greece was one country with one ruler. It was not. It was many city-states, each with its own government.", svg: greeceMapSVG("Many city-states", "all") },
+        { say: "Time to check claims. Some people say Greece was one country with one ruler. It was not. It was many city-states, each with its own government.", svg: polisSVG("Many city-states") },
         { say: "Some people say everyone in Athens could vote. The evidence says only male citizens over twenty. That is why we say Athens was a democracy with limits.", svg: assemblySVG("Not everyone", "who") },
-        { say: "Some people say the Olympic Games began in 1896. That is the first modern Games. The ancient Games began, by tradition, in 776 BC.", svg: greeceMapSVG("Two Olympic dates", "Olympia") }
+        { say: "Some people say the Olympic Games began in 1896. That is the first modern Games. The ancient Games began, by tradition, in 776 BC.", svg: olympicDatesSVG("Two Olympic dates") }
       ],
       do: { engine: "claim", cfg: { title: "Check the claim", questions: [
         CL("Mia says: Ancient Greece was one united country.", "Is Mia right?", "No. It was many city-states", [["Yes. One country", "overclaim"], ["Yes. One city", "overclaim"]], "A united Greece did not exist.", "SCHOLASTIC-GREECE"),
@@ -111,7 +111,7 @@ defTopic({
       lesson: [
         { say: "Join it up. In 490 BC the Greeks beat the Persians at Marathon. In 480 BC 300 Spartans held the Persians for three days at Thermopylae. The same year the Greek fleet won at Salamis.", svg: persianSVG("The Persian Wars") },
         { say: "The Parthenon went up soon after, from 447 to 432 BC. Then the cities fought each other. Sparta won the long war in 404 BC.", svg: templeSVG("A temple, then a war") },
-        { say: "Later Alexander the Great, who lived from 356 to 323 BC, spread Greek culture across the lands he conquered. Greek ideas about philosophy, drama and democracy are still with us.", svg: greeceMapSVG("A lasting legacy", "all") }
+        { say: "Later Alexander the Great, who lived from 356 to 323 BC, spread Greek culture across the lands he conquered. Greek ideas about philosophy, drama and democracy are still with us.", svg: ideasSVG("A lasting legacy") }
       ],
       do: { engine: "explain", cfg: { title: "Join it up", hint: "Think about wars, buildings and ideas.", cases: [
         { story: "The Persian Wars.", slots: [

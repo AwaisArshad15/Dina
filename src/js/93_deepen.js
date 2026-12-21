@@ -393,3 +393,44 @@ deepen("eng4-prefixes", 2, {
 deepen("eng4-prefixes", 3, { fact: { 0: "The prefix re usually means again.", 1: "The prefix de can mean undo." }, words: { 0: [["rewrite", "write again"]], 1: [["defrost", "undo the frost"]] } });
 deepen("eng4-prefixes", 4, { fact: { 1: "Adding a prefix does not alter the root. Dis plus appear is disappear." } });
 deepen("eng4-prefixes", 5, { fact: { 2: "Pick the meaning, add the prefix, and keep the root the same." } });
+
+// ---- Pins added in the finalising pass ----
+function addSpots(topicId, n, map) {
+  const t = TOPICS.filter(function (x) { return x.id === topicId; })[0];
+  Object.keys(map).forEach(function (k) { t.levels[n - 1].lesson[k].spots = map[k]; });
+}
+addSpots("his-maya", 3, {
+  0: [SF(0.5, 0.24, "The temple", "El Castillo was built as a temple to the feathered serpent god Kukulkán."), SF(0.5, 0.5, "The stairway", "There is a stairway up each of the four sides."), SF(0.7, 0.66, "Steps", "El Castillo is a step pyramid.")],
+  1: [SF(0.5, 0.5, "365 steps", "El Castillo has 365 steps, one for each day of the year."), SF(0.28, 0.7, "A step pyramid", "It was built by the Maya between the 8th and 12th centuries AD.")],
+  2: [SF(0.5, 0.5, "The staircase", "At the equinox the setting Sun casts triangular shadows that slither down it."), SF(0.87, 0.3, "The Sun", "The Maya were careful observers of the Sun.")]
+});
+addSpots("his-maya", 1, {
+  3: [SF(0.5, 0.35, "The cenote", "A cenote is a deep hole where the roof of the limestone has fallen in."), SF(0.5, 0.83, "Water underground", "Rain is absorbed into the limestone, so there is little water on the surface.")]
+});
+addSpots("his-rome", 1, { 0: [SF(0.52, 0.44, "Rome", "Rome sits beside the River Tiber."), SF(0.12, 0.5, "Mediterranean Sea", "Italy reaches into the Mediterranean Sea.")] });
+addSpots("his-rome", 2, { 2: [SF(0.45, 0.26, "The upper levels", "The Colosseum was officially opened by Titus in AD 80."), SF(0.45, 0.57, "The arches", "It opened with a 100 day gladiator spectacular."), SF(0.53, 0.92, "The crowds", "The Colosseum was built in the time of the empire.")] });
+addSpots("his-rome", 3, {
+  0: [SF(0.43, 0.62, "The arches", "The Romans are known for roads, bridges, tunnels and aqueducts."), SF(0.46, 0.4, "The water channel", "Aqueducts brought fresh water into cities."), SF(0.16, 0.9, "The river", "Water had to travel from far away.")],
+  2: [SF(0.75, 0.5, "Paving stones", "Roman roads were built in layers of materials."), SF(0.7, 0.6, "Gravel", "The layers are called strata."), SF(0.75, 0.72, "Packed stone", "Strata gave rise to the words strada and street."), SF(0.7, 0.88, "Earth", "The road sat on the ground below.")]
+});
+addSpots("his-rome", 5, {
+  0: [SF(0.1, 0.22, "Britain", "The empire stretched from Britain to Egypt."), SF(0.56, 0.54, "Rome", "Rome was at the centre."), SF(0.84, 0.47, "Syria", "It reached from Spain to Syria."), SF(0.78, 0.66, "Egypt", "Egypt lay at the south-east of the empire.")],
+  1: [SF(0.17, 0.5, "The wall", "In AD 122 Emperor Hadrian ordered a wall built."), SF(0.35, 0.82, "The builders", "It took around 15,000 men about six years."), SF(0.5, 0.64, "The frontier", "It marked the north-west frontier of the empire.")]
+});
+addSpots("his-inca", 1, { 0: [SF(0.32, 0.5, "Terraces", "The Inca cut terraces into the steep hillsides."), SF(0.2, 0.72, "A llama", "The Inca wove cloth from llama and vicuna wool.")] });
+addSpots("his-inca", 2, {
+  1: [SF(0.18, 0.5, "Maize", "Crops included maize."), SF(0.31, 0.58, "Quinoa", "Crops included quinoa."), SF(0.57, 0.5, "Tomatoes", "Crops included tomatoes."), SF(0.8, 0.62, "Peanuts", "Crops included peanuts.")],
+  2: [SF(0.18, 0.55, "Llama", "The Inca ate the meat of llamas and wove cloth from llama wool."), SF(0.42, 0.62, "Vicuna", "The Inca wove cloth from vicuna wool."), SF(0.75, 0.72, "Guinea pig", "The Inca ate guinea pigs."), SF(0.92, 0.75, "Fish", "The Inca also ate fish.")]
+});
+addSpots("his-inca", 3, { 1: [SF(0.25, 0.55, "A bridge", "The roads had tunnels, bridges and storehouses."), SF(0.78, 0.5, "A storehouse", "Storehouses stood along the roads."), SF(0.5, 0.82, "A runner", "Message runners were stationed at intervals along the roads.")] });
+addSpots("his-greece", 1, { 4: [SF(0.12, 0.8, "Philosophy", "Philosophy comes from Ancient Greece."), SF(0.37, 0.8, "Drama", "Drama comes from Ancient Greece."), SF(0.62, 0.8, "Olympics", "The Olympic Games come from Ancient Greece."), SF(0.87, 0.8, "Democracy", "Democracy comes from Ancient Greece.")] });
+addSpots("his-greece", 2, { 0: [SF(0.2, 0.5, "Athens", "Athens looked outwards and sought contact with the world beyond."), SF(0.8, 0.4, "Sparta", "Sparta forbade travel and kept out people from beyond the city.")] });
+addSpots("his-aztec", 2, { 0: [SF(0.5, 0.78, "A canoe", "Large canals crisscrossed the city, so people could move around by water."), SF(0.3, 0.64, "A raised field", "Chinampas were raised and flooded fields."), SF(0.78, 0.5, "More fields", "Chinampas greatly increased how much food the Aztecs could grow.")] });
+addSpots("his-aztec", 3, { 1: [SF(0.18, 0.55, "A conquered town", "Conquered areas had to pay tribute."), SF(0.5, 0.82, "The goods", "Tribute means regular payments of goods."), SF(0.85, 0.45, "Tenochtitlan", "Spoils of war were shared among the three cities.")] });
+addSpots("his-aztec", 5, { 1: [SF(0.2, 0.6, "The Spanish", "Cortes and the Spanish first reached the capital on 8 November 1519."), SF(0.85, 0.35, "The capital", "Moctezuma II ruled from 1502 and died in June 1520.")] });
+addSpots("sci4-states", 1, {
+  0: [SF(0.2, 0.67, "The rock", "A solid keeps its own shape."), SF(0.75, 0.31, "Zoomed in", "Zoom in and the tiny pieces of a solid sit close together in a tidy pattern.")],
+  4: [SF(0.17, 0.56, "Solid", "A solid keeps its shape."), SF(0.5, 0.56, "Liquid", "A liquid takes the shape of its container."), SF(0.83, 0.56, "Gas", "A gas fills its container.")]
+});
+addSpots("sci4-states", 2, { 0: [SF(0.16, 0.45, "Shape test", "Move it to a different container. If it keeps its own shape, it is a solid."), SF(0.5, 0.45, "Pour test", "Tip it. If it pours and settles flat, it is a liquid."), SF(0.82, 0.45, "Open the lid test", "A gas spreads out into the whole space it is in.")] });
+addSpots("sci4-states", 4, { 1: [SF(0.26, 0.5, "Sand", "Each grain of sand is a tiny solid. Sand stays in a heap."), SF(0.82, 0.68, "Water", "Water spreads out flat.")] });

@@ -26,6 +26,8 @@ const waterStateT = (t) => (t <= 0 ? "solid" : t < 100 ? "liquid" : "gas");
       const lt = tag + "level " + l.n + ": ";
       check(lt + "has lesson beats with narration", l.lesson.length >= 3 && l.lesson.every((b) => b.say && (b.svg || b.draw)));
       l.lesson.forEach((b) => {
+        (b.spots || []).forEach((sp) => check(lt + "pin '" + sp.label + "' has valid position and text", !!sp.label && !!sp.text && ((sp.fx >= 0 && sp.fx <= 1 && sp.fy >= 0 && sp.fy <= 1) || (sp.x >= 0 && sp.x <= 400 && sp.y >= 0 && sp.y <= 210))));
+        if (b.fact) check(lt + "key fact is short enough to read", b.fact.length <= 200, b.fact);
         if (b.predict) {
           const p = b.predict;
           check(lt + "prediction has one valid correct option", p.options.length >= 2 && p.correct >= 0 && p.correct < p.options.length && !!p.why);

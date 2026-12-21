@@ -47,10 +47,10 @@ defTopic({
     {
       n: 2, think: "apply", skill: "farming-on-the-lake",
       lesson: [
-        { say: "Tenochtitlan was surrounded by water. Where could farmers grow food? They made chinampas. These were raised and flooded fields.", svg: lakeCitySVG("Chinampas", "chinampa") },
+        { say: "Tenochtitlan was surrounded by water. Where could farmers grow food? They made chinampas. These were raised and flooded fields.", svg: chinampaSVG("Chinampas") },
         { say: "Chinampas greatly increased how much food the Aztecs could grow. Large canals crisscrossed the city, so people could move around by water.", svg: lakeCitySVG("Canals and fields", "all"),
           predict: P("What were chinampas?", ["Raised and flooded fields", "Knotted strings", "Stone temples"], 0, "Chinampas were raised and flooded fields.") },
-        { say: "The Inca farmed on mountains with terraces. The Aztecs farmed on a lake with chinampas. Both found a way to grow food where the land was hard to use.", svg: lakeCitySVG("Two answers", "chinampa"),
+        { say: "The Inca farmed on mountains with terraces. The Aztecs farmed on a lake with chinampas. Both found a way to grow food where the land was hard to use.", svg: chinampaSVG("Two answers"),
           predict: P("Which method did the Aztecs use?", ["Chinampas on the lake", "Terraces on mountains", "Irrigation from the Nile"], 0, "The Aztecs used chinampas.") }
       ],
       do: { engine: "sort", cfg: { title: "Lake or mountain?", prompt: "Tap an item. Then tap where it belongs.", afterPick: "Now tap where it belongs.", afterPick0: "Tap an item first.", hint: "Chinampas and canals belong to the Aztecs. Terraces belong to the Inca.",
@@ -68,15 +68,15 @@ defTopic({
       n: 3, think: "predict", skill: "alliance-and-tribute",
       lesson: [
         { say: "In 1428 a city called Azcapotzalco was defeated. The winners were Texcoco, Tenochtitlan and a few smaller cities. Together with Tlacopan they formed the Triple Alliance.", svg: allianceSVG("The Triple Alliance") },
-        { say: "As the empire grew, it took tribute from conquered areas. Tribute means regular payments of goods. Spoils of war were shared among the three cities.", svg: mesoMapSVG("Tribute flows in"),
+        { say: "As the empire grew, it took tribute from conquered areas. Tribute means regular payments of goods. Spoils of war were shared among the three cities.", svg: tributeSVG("Tribute flows in"),
           predict: P("What is tribute?", ["Regular payments from conquered areas", "A kind of boat", "A type of farm"], 0, "Regular tribute was taken from conquered areas.") },
         { say: "Over time Tenochtitlan came to dominate the alliance. Its ruler became the supreme ruler, a kind of high king.", svg: allianceSVG("One city rises"),
           predict: P("Which city came to dominate?", ["Tenochtitlan", "Texcoco", "Azcapotzalco"], 0, "Tenochtitlan came to dominate the Alliance.") }
       ],
       do: { engine: "predict", cfg: { title: "Predict the Aztec way", beats: [
         { say: "Three cities beat a rival in 1428 and want to work together.", svg: allianceSVG("A new partnership"), reveal: allianceSVG("The Triple Alliance"), predict: P("What do they form?", ["The Triple Alliance", "A railway", "A school"], 0, "They formed the Triple Alliance in 1428.") },
-        { say: "A conquered town must pay the empire every year.", svg: mesoMapSVG("A conquered town"), reveal: mesoMapSVG("Tribute is paid"), predict: P("What does it send?", ["Tribute", "Cheques", "Postcards"], 0, "Regular tribute was extracted from conquered areas.") },
-        { say: "A conquered neighbour watches the empire grow.", svg: mesoMapSVG("A watching neighbour"), reveal: mesoMapSVG("Resentment"), predict: P("How do many conquered peoples feel?", ["They resent it", "They are delighted", "They do not notice"], 0, "There was no shortage of hatred for the Aztecs.") }
+        { say: "A conquered town must pay the empire every year.", svg: tributeSVG("A conquered town"), reveal: tributeSVG("Tribute is paid"), predict: P("What does it send?", ["Tribute", "Cheques", "Postcards"], 0, "Regular tribute was extracted from conquered areas.") },
+        { say: "A conquered neighbour watches the empire grow.", svg: tributeSVG("A watching neighbour"), reveal: tributeSVG("Resentment"), predict: P("How do many conquered peoples feel?", ["They resent it", "They are delighted", "They do not notice"], 0, "There was no shortage of hatred for the Aztecs.") }
       ] } },
       quiz: [
         Q("Which cities formed the Triple Alliance?", "Tenochtitlan, Texcoco and Tlacopan", [["Athens, Sparta and Rome", "name-swap"], ["Cusco, Quito and Lima", "name-swap"]], "The three cities were Tenochtitlan, Texcoco and Tlacopan.", "WHE-AZTEC"),
@@ -91,7 +91,7 @@ defTopic({
       lesson: [
         { say: "Time to check claims. Some people say the Aztecs called themselves Aztecs. They did not. The name was first used by outsiders. They called themselves the Mexica.", svg: mesoMapSVG("The Mexica") },
         { say: "Some people say the Aztecs had no books. They did. They left painted books called codices. Much of what we know comes from them.", svg: codexSVG("Codices") },
-        { say: "Some people say Cortes beat the Aztec Empire alone. Historians point to Spanish weapons and tactics, but also to allies such as the Tlaxcala, and to anger among the peoples the Aztecs ruled.", svg: mesoMapSVG("Many causes") }
+        { say: "Some people say Cortes beat the Aztec Empire alone. Historians point to Spanish weapons and tactics, but also to allies such as the Tlaxcala, and to anger among the peoples the Aztecs ruled.", svg: causesAzSVG("Many causes") }
       ],
       do: { engine: "claim", cfg: { title: "Check the claim", questions: [
         CL("Mia says: The Aztecs always called themselves Aztecs.", "Is Mia right?", "No. They called themselves the Mexica", [["Yes. Always", "overclaim"], ["Yes. Inca", "name-swap"]], "The name Aztec was first used by outsiders.", "NG-AZTEC"),
@@ -110,7 +110,7 @@ defTopic({
       n: 5, think: "explain", skill: "rise-and-fall",
       lesson: [
         { say: "Put the story in order. About 1345 by tradition, Tenochtitlan is founded. In 1428 the Triple Alliance forms. The empire grows and takes tribute.", svg: chainSVG(["Tenochtitlan founded about 1345", "Triple Alliance forms in 1428", "The empire grows and takes tribute", "The Spanish arrive in 1519"]) },
-        { say: "Cortes and the Spanish first reached the capital on 8 November 1519. Moctezuma II, who ruled from 1502, died in June 1520.", svg: mesoMapSVG("Strangers arrive") },
+        { say: "Cortes and the Spanish first reached the capital on 8 November 1519. Moctezuma II, who ruled from 1502, died in June 1520.", svg: arrivalSVG("Strangers arrive") },
         { say: "The Spanish and their allies besieged the city. Tenochtitlan fell on 13 August 1521. Mexico City was later built on the same spot.", svg: lakeCitySVG("The city falls") }
       ],
       do: { engine: "explain", cfg: { title: "Join it up", hint: "Think about the order of events.", cases: [

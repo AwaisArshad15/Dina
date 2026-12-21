@@ -19,20 +19,6 @@ function mayaGlyph(n, cx, top) {
 function mayaGlyphH(n) { return n === 0 ? 22 : (n % 5 ? 17 : 0) + Math.floor(n / 5) * 15; }
 
 // items: [{d:[digits, top to bottom], label}]
-function numberPicSVG(items, cap) {
-  const cw = 400 / items.length;
-  let out = '<svg viewBox="0 0 400 210" role="img" aria-label="' + esc(cap) + '"><rect width="400" height="210" rx="8" fill="#f6ecd0"/>';
-  items.forEach(function (it, i) {
-    const cx = cw * i + cw / 2;
-    let tot = 0;
-    it.d.forEach(function (dg) { tot += mayaGlyphH(dg) + 14; });
-    let y = Math.max(20, (160 - (tot - 14)) / 2);
-    it.d.forEach(function (dg) { out += mayaGlyph(dg, cx, y); y += mayaGlyphH(dg) + 14; });
-    if (it.label) out += '<text class="svgt" x="' + cx + '" y="170" text-anchor="middle" style="font-size:20px">' + esc(it.label) + "</text>";
-    if (it.sub) out += '<text class="svgt" x="' + cx + '" y="190" text-anchor="middle" style="font-size:14px">' + esc(it.sub) + "</text>";
-  });
-  return out + "</svg>";
-}
 
 function mayaCalendarSVG() {
   const ink = "#1d2b3a";

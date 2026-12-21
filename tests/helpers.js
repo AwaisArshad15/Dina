@@ -44,6 +44,7 @@ function drive(app, topic, mode) {
   });
   const seen = { lessonBeats: 0, quizQs: 0, recall: false, sortDone: false, labDone: false, explainDone: false, claimQs: 0, buildDone: false, buildRounds: 0, heatDone: false, cycleDone: false };
   for (let step = 0; step < 600; step++) {
+    if (process.env.DRV && step > 590) console.log(step, d.body.textContent.slice(0, 100).replace(/\s+/g, ' '), '|', (d.getElementById('cap') || {}).textContent, '|', !!d.querySelector('.stage'));
     if (d.querySelector(".soon")) return seen;
     if (d.querySelector(".qq")) {
       const title = d.querySelector(".lh h2").textContent;
@@ -165,7 +166,7 @@ function drive(app, topic, mode) {
     }
     throw new Error("unknown screen: " + d.body.textContent.slice(0, 120));
   }
-  throw new Error("did not finish");
+  throw new Error("did not finish: " + topic.id + " " + d.body.textContent.slice(0, 160));
 }
 
 module.exports = { newApp, check, summary, drive };

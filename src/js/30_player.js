@@ -98,7 +98,7 @@ function runLesson(topic, level, done, opts) {
         if (!ok) btn.classList.add("wrong");
         ok ? sfx.good() : sfx.nope();
         document.getElementById("pfb").innerHTML = '<p class="why">' + (ok ? "Yes. " : "Good try. ") + esc(p.why) + "</p>";
-        if (b.reveal) { if (cleanup) { cleanup(); cleanup = null; } document.getElementById("stage").innerHTML = b.reveal; }
+        if (b.reveal) { if (cleanup) { cleanup(); cleanup = null; } document.getElementById("stage").innerHTML = b.reveal; if (b.spots && b.spots.length) renderExtras(b, document.getElementById("stage"), found[i], function () { curGate(); }); }
         if (curGate) curGate(); else nx.disabled = false;
       });
     });

@@ -50,9 +50,9 @@ defTopic({
       n: 2, think: "apply", skill: "farming-the-mountains",
       lesson: [
         { say: "The Andes are steep. Level ground is rare. So the Inca cut terraces into the hillsides, like giant green stairs.", svg: terraceSVG("Terraces") },
-        { say: "Terrace farms helped the Inca grow about seventy different crops, such as maize, quinoa, tomatoes and peanuts.", svg: terraceSVG("Many crops"),
+        { say: "Terrace farms helped the Inca grow about seventy different crops, such as maize, quinoa, tomatoes and peanuts.", svg: cropsSVG("Many crops"),
           predict: P("What did terraces let the Inca do?", ["Farm on steep mountains", "Fish in the sea", "Dig for dinosaurs"], 0, "Terraced farms let them use the mountain land.") },
-        { say: "They also ate fish, guinea pigs and the meat of llamas. They wove cloth from llama and vicuna wool.", svg: terraceSVG("Animals and wool"),
+        { say: "They also ate fish, guinea pigs and the meat of llamas. They wove cloth from llama and vicuna wool.", svg: animalsSVG("Animals and wool"),
           predict: P("What was cloth woven from?", ["Llama and vicuna wool", "Plastic", "Paper"], 0, "Textiles were woven from llama and vicuna wool.") }
       ],
       do: { engine: "sort", cfg: { title: "Crop or animal?", prompt: "Tap an item. Then tap where it belongs.", afterPick: "Now tap where it belongs.", afterPick0: "Tap an item first.", hint: "Plants are crops. Llamas and guinea pigs are animals.",
@@ -70,15 +70,15 @@ defTopic({
       n: 3, think: "predict", skill: "roads-and-runners",
       lesson: [
         { say: "The empire was huge. How could news and orders travel? By road. Two main highways ran along the coast and the Andes.", svg: incaMapSVG("Two highways") },
-        { say: "The roads had tunnels, bridges and storehouses. They were for official business. Runners were stationed along them.", svg: incaMapSVG("Roads and runners"),
+        { say: "The roads had tunnels, bridges and storehouses. They were for official business. Runners were stationed along them.", svg: roadRunnerSVG("Roads and runners"),
           predict: P("Who carried messages along the roads?", ["Runners", "Aeroplanes", "Trains"], 0, "Message runners were stationed at regular intervals.") },
         { say: "The Inca did not write on paper. Their messages and records were in knotted strings called quipu.", svg: quipuSVG("A quipu"),
           predict: P("What is a quipu?", ["Knotted strings that keep records", "A kind of llama", "A mountain"], 0, "A quipu is a knotted string used to record information.") }
       ],
       do: { engine: "predict", cfg: { title: "Predict the Inca way", beats: [
-        { say: "A leader far away needs a message from Cusco.", svg: incaMapSVG("A far-away message"), reveal: incaMapSVG("A runner carries it"), predict: P("How does it travel?", ["By runners on the roads", "By email", "By train"], 0, "Runners were stationed along the roads.") },
+        { say: "A leader far away needs a message from Cusco.", svg: roadRunnerSVG("A far-away message"), reveal: roadRunnerSVG("A runner carries it"), predict: P("How does it travel?", ["By runners on the roads", "By email", "By train"], 0, "Runners were stationed along the roads.") },
         { say: "A tax officer must record how many goods came in.", svg: quipuSVG("Counting goods"), reveal: quipuSVG("Knots as numbers"), predict: P("What does the officer use?", ["A quipu", "A calculator", "A notebook"], 0, "Quipus recorded taxes, goods and labour.") },
-        { say: "A traveller on the road needs a place to rest.", svg: incaMapSVG("A tired traveller"), reveal: incaMapSVG("Storehouses"), predict: P("What did the roads include?", ["Storehouses and rest stops", "Petrol stations", "Hotels with lifts"], 0, "The roads had tunnels, bridges and storehouses.") }
+        { say: "A traveller on the road needs a place to rest.", svg: roadRunnerSVG("A tired traveller"), reveal: roadRunnerSVG("Storehouses"), predict: P("What did the roads include?", ["Storehouses and rest stops", "Petrol stations", "Hotels with lifts"], 0, "The roads had tunnels, bridges and storehouses.") }
       ] } },
       quiz: [
         Q("How many main highways ran through the empire?", "Two main highways", [["Zero", "overclaim"], ["Two hundred", "time-scale-large"]], "Two main highways ran along the coast and the Andes.", "NG-KIDS-INCA"),
@@ -93,7 +93,7 @@ defTopic({
       lesson: [
         { say: "Time to check claims. Some people say the Inca had no way to keep records. But they did. They used quipu.", svg: quipuSVG("Records in knots") },
         { say: "Some people say the Inca wrote with letters like ours. They did not. The Inca could not write in that way. They used knots.", svg: quipuSVG("Not letters") },
-        { say: "Some people say the Spanish won only because they were strong. Historians also point to civil war and smallpox that had already weakened the empire. The roads even gave the Spanish easy access.", svg: incaMapSVG("Many causes") }
+        { say: "Some people say the Spanish won only because they were strong. Historians also point to civil war and smallpox that had already weakened the empire. The roads even gave the Spanish easy access.", svg: causesSVG("Many causes") }
       ],
       do: { engine: "claim", cfg: { title: "Check the claim", questions: [
         CL("Mia says: The Inca had no way to keep records.", "Is Mia right?", "No. They used quipu", [["Yes. No records at all", "overclaim"], ["Yes. Only paper", "time-direction"]], "Quipus recorded taxes, goods and labour.", "LUMEN-INCA"),
@@ -112,7 +112,7 @@ defTopic({
       n: 5, think: "explain", skill: "one-system",
       lesson: [
         { say: "Join it up. Terraces fed people high in the mountains. Roads linked the empire. Runners carried messages. Quipus kept the records.", svg: chainSVG(["Terraces feed the people", "Roads link the empire", "Runners carry messages", "Quipus keep records"]) },
-        { say: "Machu Picchu was built with dry stone walls. The stones fit together without mortar, so tightly that a knife could not slide in between.", svg: terraceSVG("Dry stone walls") },
+        { say: "Machu Picchu was built with dry stone walls. The stones fit together without mortar, so tightly that a knife could not slide in between.", svg: stonesSVG("Dry stone walls") },
         { say: "At its largest, about 10 million people spoke over 30 languages. Then, in 1532, the Spanish arrived. The empire fell.", svg: incaMapSVG("An empire ends") }
       ],
       do: { engine: "explain", cfg: { title: "Join it up", hint: "Think about food, roads and records.", cases: [

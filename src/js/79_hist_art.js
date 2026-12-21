@@ -48,16 +48,6 @@ function romeGlyph(i, x, y, on) {
   return '<path d="M' + (x - 14) + " " + (y + 10) + "C" + (x - 22) + " " + (y - 4) + " " + (x - 10) + " " + (y - 14) + " " + x + " " + (y - 8) + "C" + (x + 10) + " " + (y - 14) + " " + (x + 22) + " " + (y - 4) + " " + (x + 14) + " " + (y + 10) + 'Z" fill="none" stroke="' + f + '" stroke-width="3.5"/><circle cx="' + x + '" cy="' + (y + 2) + '" r="5" fill="' + f + '"/>';
 }
 
-function romeStagesSVG(hi, cap) {
-  const st = [["Kingdom", "753 to 509 BC"], ["Republic", "509 to 27 BC"], ["Empire", "27 BC to AD 476"]];
-  let o = svgOpen(cap, "#fbfbf4");
-  st.forEach(function (s, i) {
-    const on = hi === "all" || hi === i;
-    o += '<rect x="' + (14 + i * 130) + '" y="70" width="120" height="86" rx="10" fill="' + (on ? "#c8761f" : "#e4dfd0") + '" stroke="' + INK + '" stroke-width="2.5"/>' +
-      txt(74 + i * 130, 120, s[0], 19, "middle", on ? ";fill:#fbfbf4" : "") + txt(74 + i * 130, 144, s[1], 13, "middle", on ? ";fill:#fbfbf4" : "") + romeGlyph(i, 74 + i * 130, 88, on);
-  });
-  return o + svgTitle(cap);
-}
 
 function italySVG(cap, rome) {
   const boot = "M168 20L196 16L214 30L226 52L248 66L274 92L296 118L286 126L264 112L246 108L254 134L272 158L266 170L246 164L228 146L214 122L206 98L190 82L174 60L162 40Z";
@@ -183,5 +173,5 @@ function quipuSVG(cap) {
     o += '<path d="M' + x + " 58Q" + (x + 4) + " " + (58 + len / 2) + " " + x + " " + (58 + len) + '" stroke="' + cols[i] + '" stroke-width="4.4" fill="none"/>';
     for (let k = 0; k < 1 + (i % 3); k++) o += '<circle cx="' + x + '" cy="' + (84 + k * 22) + '" r="6.4" fill="' + cols[i] + '" stroke="#1d2b3a" stroke-width="1.8"/><path d="M' + (x - 4) + " " + (84 + k * 22) + "h8" + '" stroke="#1d2b3a" stroke-width="1" opacity=".5"/>';
   }
-  return o + '<text class="svgt" x="200" y="196" text-anchor="middle" style="font-size:14px">Knots and colours carry numbers</text>' + kCap(cap);
+  return o + '<text class="svgt" x="200" y="196" text-anchor="middle" style="font-size:14px">Messages and records in knotted strings</text>' + kCap(cap);
 }

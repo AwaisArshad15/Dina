@@ -179,15 +179,6 @@ function layersSVG(cap, mode) {
   return o + kCap(cap);
 }
 
-function citiesSVG(cap, side) {
-  const cols = side === "athens" ? ["#17856b", "#d8d2bc"] : side === "sparta" ? ["#d8d2bc", "#a8452f"] : ["#17856b", "#a8452f"];
-  return svgOpen(cap, "#f6ecd0") +
-    '<rect x="26" y="50" width="160" height="130" rx="10" fill="' + cols[0] + '" opacity="0.28" stroke="#17856b" stroke-width="3"/>' +
-    '<rect x="214" y="50" width="160" height="130" rx="10" fill="' + cols[1] + '" opacity="0.28" stroke="#a8452f" stroke-width="3"/>' +
-    txt(106, 74, "Athens", 18) + txt(294, 74, "Sparta", 18) +
-    txt(106, 108, "Looked outwards", 14) + txt(106, 130, "Democracy", 14) + txt(106, 152, "Led the Delian League", 12) +
-    txt(294, 108, "Forbade travel", 14) + txt(294, 130, "Kept outsiders out", 14) + txt(294, 152, "Led the Peloponnesian League", 11) + svgTitle(cap);
-}
 
 function deepBarSVG(cap, mark) {
     let o = svgOpen(cap, "#f6ecd0") + '<rect x="20" y="86" width="360" height="30" rx="6" fill="#d8c9a4" stroke="' + INK + '" stroke-width="2.5"/>' +
