@@ -111,7 +111,7 @@ function runTimeTravel(stop, done) {
       const t = stopTopic(x), ts = topicState(t);
       const open = ts.verify || levelOf(t, ts.lvl);
       const note = !open ? "All levels done" : ts.plays === 0 ? "New" : "Level " + Math.min(ts.lvl, t.levels.length) + " next";
-      return '<button class="btn dest' + (x.id === stop.id ? " on" : " plain") + '" data-go="' + x.id + '"><span class="dthumb">' + stopThumb(x.id) + '</span><b>' + esc(x.title) + "</b><br><small>" + esc(x.agoText) + " · " + note + (x.id === suggested.id ? " · suggested" : "") + "</small></button>";
+      return '<button class="btn dest' + (x.id === stop.id ? " on" : " plain") + '" data-go="' + x.id + '"><span class="dthumb">' + stopThumb(x.id) + '</span><b>' + esc(x.title) + "</b><br><small>" + esc(x.agoText) + " · " + note + "</small></button>";
     }).join("") + "</div>";
     Array.prototype.forEach.call(document.querySelectorAll("#tma [data-go]"), function (b) {
       b.addEventListener("click", function () { const id = b.getAttribute("data-go"); cleanup(); startJourney(id); });
