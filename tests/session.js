@@ -121,13 +121,33 @@ const { newApp, check, summary, drive } = require("./helpers");
     check("egypt six days: all five levels finished and the end page shows", SF.topics["his-egypt"].lvl === 6 && /finished every level/.test(app.d.getElementById("app").textContent), "lvl=" + SF.topics["his-egypt"].lvl);
     check("egypt six days: three stars each day for five days", SF.stars === 15, "stars=" + SF.stars);
     app.d.getElementById("back").click();
-    app.dl.travel("maya");
-    check("social: another destination opens a new pod", /The Maya/.test(app.d.querySelector(".tm-guide").textContent));
+    const my = app.dl.TOPICS.filter((x) => x.id === "his-maya")[0];
+    const seenM = {};
+    for (let day = 1; day <= 6; day++) {
+      app.dl.setToday("2099-04-0" + day);
+      app.dl.home();
+      app.d.querySelector('[data-start="social"]').click();
+      if (day === 1) check("social: after Egypt the next stop is the Maya", /The Maya/.test(app.d.querySelector(".tm-guide").textContent));
+      app.d.getElementById("lever").dispatchEvent(new app.w.KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
+      await wait(1700);
+      app.d.getElementById("tsk").click();
+      app.d.getElementById("tgo").click();
+      if (day === 1) check("maya day 1: starts level 1", app.d.querySelector(".lh h2").textContent === "The Maya");
+      seenM[day] = drive(app, my, "strong");
+    }
+    const SM = app.dl.S();
+    check("maya six days: numbers sorted, shadow predicted, claims checked, final join-up played", seenM[2].sortDone && seenM[3].lessonBeats >= 6 && seenM[4].claimQs === 3 && seenM[5].explainDone, JSON.stringify(seenM));
+    check("maya six days: all five levels finished and the end page shows", SM.topics["his-maya"].lvl === 6 && /finished every level/.test(app.d.getElementById("app").textContent), "lvl=" + SM.topics["his-maya"].lvl);
+    check("maya six days: three stars each day for five days on top of Egypt", SM.stars === 30, "stars=" + SM.stars);
+    app.d.getElementById("back").click();
+    app.dl.STOPS.push(Object.assign({}, app.dl.STOPS.filter((x) => x.id === "maya")[0], { id: "teststop", topic: undefined, title: "Test stop" }));
+    app.dl.travel("teststop");
     app.d.getElementById("lever").dispatchEvent(new app.w.KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
     await wait(1700);
     app.d.getElementById("tsk").click();
     app.d.getElementById("tgo").click();
     check("social: a stop with no lessons yet shows the holding page", /still being written/.test(app.d.getElementById("app").textContent) && /Travel to Ancient Egypt/.test(app.d.getElementById("app").textContent));
+    app.dl.STOPS.pop();
     app.d.getElementById("back").click();
     check("social: no script errors", app.errors.length === 0, app.errors.join(" | "));
   }

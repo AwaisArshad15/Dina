@@ -11,7 +11,7 @@ const STOPS = [
     ]
   },
   {
-    id: "maya", title: "The Maya", place: "Chichén Itzá, Mexico", lat: 20.68, lon: -88.57,
+    id: "maya", topic: "his-maya", title: "The Maya", place: "Chichén Itzá, Mexico", lat: 20.68, lon: -88.57,
     ago: 1100, calendar: "about AD 900", agoText: "about 1,100 years ago",
     arrive: "You have arrived at Chichén Itzá, in Mexico. It is about 1,100 years ago, and this is one of the great Maya cities.",
     sources: [

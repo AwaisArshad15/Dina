@@ -52,6 +52,10 @@ function itemIcon(key) {
     waves: '<path d="M6 24Q15 16 24 24T42 24T60 24M6 38Q15 30 24 38T42 38T60 38" fill="none" stroke="#5fb3e6" stroke-width="5" stroke-linecap="round"/><path d="M10 50H50" stroke="#6aa84f" stroke-width="5" stroke-linecap="round"/>',
     seedling: '<path d="M8 48H52" stroke="#3a2f2a" stroke-width="6" stroke-linecap="round"/><path d="M30 48V26" stroke="#4f9a3a" stroke-width="3.5"/><path d="M30 34Q18 32 16 20Q28 20 30 34Z" fill="#6aa84f" stroke="' + ink + '" stroke-width="2"/><path d="M30 30Q42 28 44 16Q32 16 30 30Z" fill="#6aa84f" stroke="' + ink + '" stroke-width="2"/>',
     wheat: '<path d="M30 54V16" stroke="#b78a35" stroke-width="3"/><ellipse cx="30" cy="14" rx="6" ry="9" fill="#d8b23a" stroke="' + ink + '" stroke-width="2"/><ellipse cx="22" cy="26" rx="5" ry="8" fill="#d8b23a" stroke="' + ink + '" stroke-width="2" transform="rotate(-25 22 26)"/><ellipse cx="38" cy="26" rx="5" ry="8" fill="#d8b23a" stroke="' + ink + '" stroke-width="2" transform="rotate(25 38 26)"/>',
+    n0: '<ellipse cx="30" cy="30" rx="20" ry="12" fill="#e8dcc4" stroke="' + ink + '" stroke-width="2.5"/><path d="M14 30H46M30 20V40" stroke="' + ink + '" stroke-width="2" opacity=".5"/>',
+    n5: mayaGlyph(5, 30, 24),
+    n7: mayaGlyph(7, 30, 14),
+    n10: mayaGlyph(10, 30, 18),
     helium: '<ellipse cx="30" cy="26" rx="16" ry="20" fill="#f0b429" stroke="' + ink + '" stroke-width="2"/><polygon points="26,46 34,46 30,51" fill="#f0b429" stroke="' + ink + '" stroke-width="1.5"/><path d="M30 51C26 55 34 56 30 59" fill="none" stroke="' + ink + '" stroke-width="1.5"/>'
   };
   return open + (icons[key] || "") + "</svg>";
