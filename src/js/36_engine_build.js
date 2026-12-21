@@ -1,5 +1,5 @@
 // Build engine: tap word and punctuation tiles in order to make a sentence or word.
-// cfg: { title, hint, rounds: [{ prompt, tiles: [..], answers: [[tokens], ...], hint? }] }
+// cfg: { title, hint, join (set to "" to build one word from parts), rounds: [{ prompt, tiles: [..], answers: [[tokens], ...], hint? }] }
 // A tile is accepted if it continues at least one valid answer. Any answer sequence may finish the round.
 function runBuild(topic, cfg, done) {
   const sub = subjectById(topic.subject);
@@ -25,6 +25,7 @@ function runBuild(topic, cfg, done) {
     return rd.answers.some(function (a) { return a.length === seq.length && a.every(function (x, k) { return x === seq[k]; }); });
   }
   function joinTokens(seq) {
+    if (cfg.join === "") return seq.join("");
     return seq.join(" ").replace(/ ([,.!?;:])/g, "$1").replace(/ ' /g, "'");
   }
 

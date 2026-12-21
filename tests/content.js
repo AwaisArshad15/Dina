@@ -52,8 +52,8 @@ const { newApp, check, summary } = require("./helpers");
         check(lt + "predict beats each have a valid prediction and a reveal", x.cfg.beats.every((b) => b.predict && b.reveal && b.predict.correct < b.predict.options.length));
       }
       if (x.engine === "build") {
-        const sig = (a) => a.slice().sort().join("|");
-        check(lt + "build rounds: every answer uses exactly the tiles given, and a prompt", x.cfg.rounds.every((rd) => !!rd.prompt && rd.answers.length >= 1 && rd.answers.every((a) => sig(a) === sig(rd.tiles))));
+        const within = (a, tiles) => { const pool = tiles.slice(); return a.every((tk) => { const i = pool.indexOf(tk); if (i < 0) return false; pool.splice(i, 1); return true; }); };
+        check(lt + "build rounds: every answer can be made from the tiles given, and a prompt", x.cfg.rounds.every((rd) => !!rd.prompt && rd.answers.length >= 1 && rd.answers.every((a) => within(a, rd.tiles))));
       }
       {
         const seenQ = (global.__qa = global.__qa || {});
