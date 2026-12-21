@@ -1,0 +1,33 @@
+.tm{max-width:980px}
+.tm-stage{background:var(--card);border:2px solid var(--ink);border-radius:10px;padding:10px;margin-bottom:10px;overflow:hidden}
+.tm-ready{display:flex;align-items:flex-end;justify-content:center;gap:10px;position:relative}
+.tm-guide{display:flex;flex-direction:column;align-items:center;gap:6px;flex:0 0 190px}
+.tm-guide .bubble.sm{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:8px 12px;font-size:17px;line-height:1.25;position:relative}
+.tm-guide .guide svg{width:150px}
+.pod{width:min(100%,520px);height:auto;overflow:visible}
+#podbody{animation:podfloat 3.2s ease-in-out infinite;transform-box:fill-box}
+.pod.shake #podbody,.pod.shake #leverwrap{animation:podshake .08s linear infinite}
+#swirl{transform-origin:260px 190px}
+#swirl.spin{animation:spin .5s linear infinite}
+@keyframes podfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes podshake{0%{transform:translate(-2px,1px)}25%{transform:translate(2px,-2px)}50%{transform:translate(-1px,-1px)}75%{transform:translate(2px,2px)}100%{transform:translate(-2px,1px)}}
+@keyframes spin{to{transform:rotate(-360deg)}}
+.tm-tun{position:relative;border-radius:8px;overflow:hidden;background:#08121f}
+.tm-tun canvas,.tm-globe canvas{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.tm-hud{position:absolute;left:0;right:0;top:12px;text-align:center;pointer-events:none}
+.tm-year{font-family:var(--font-hand);font-size:clamp(40px,8vw,84px);line-height:1;color:#fbfbf4;text-shadow:0 3px 0 #08121f,0 0 22px rgba(240,180,41,.65)}
+.tm-ago{font-size:clamp(16px,2.6vw,26px);font-weight:800;color:#f0b429;min-height:1.3em;text-shadow:0 2px 0 #08121f}
+.tm-gauge{position:absolute;left:6%;right:6%;bottom:34px;pointer-events:none}
+.tm-gauge .track{position:relative;height:12px;border-radius:7px;background:rgba(251,251,244,.22);border:2px solid #fbfbf4}
+.tm-gauge .tick{position:absolute;top:-2px;transform:translateX(-50%);font-size:clamp(11px,1.6vw,15px);font-weight:800;color:#fbfbf4;white-space:nowrap}
+.tm-gauge .tick i{display:block;width:3px;height:12px;background:#fbfbf4;margin:0 auto 18px}
+.tm-gauge .marker{position:absolute;top:-8px;width:20px;height:28px;margin-left:-10px;border-radius:6px;background:#f0b429;border:3px solid #1d2b3a;box-shadow:0 0 14px #f0b429;left:0}
+.tm-flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.tm-globe{position:relative;border-radius:8px;overflow:hidden}
+.tm-place{position:absolute;left:3%;right:3%;bottom:3%;background:rgba(251,251,244,.96);border:3px solid var(--ink);border-radius:12px;padding:8px 14px;text-align:center;box-shadow:5px 5px 0 var(--c);opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s}
+.tm-place.on{opacity:1;transform:none}
+.pl1{font-family:var(--font-hand);font-size:clamp(26px,4.4vw,42px);color:var(--c);line-height:1.1}
+.pl2{font-weight:800;font-size:clamp(14px,2vw,19px)}
+@media (max-width:700px){.tm-ready{flex-direction:column;align-items:center}.tm-guide{flex-basis:auto;flex-direction:row}}
+@media (prefers-reduced-motion:reduce){#podbody,#swirl.spin,.pod.shake #podbody{animation:none}}
+@media (max-width:700px){.tm-gauge{bottom:30px}.tm-hud{top:6px}}
