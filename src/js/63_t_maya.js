@@ -367,7 +367,7 @@ defTopic({
         },
         {
           say: "Count the steps. There is a stairway up each of the four sides.",
-          svg: castilloSVG("noon", "El Castillo"),
+          svg: castilloPlanSVG("El Castillo from above"),
           predict: {
             q: "How many steps does El Castillo have in all?",
             options: ["365, one for each day of the year", "52", "260"],

@@ -23,7 +23,7 @@ defTopic({
           predict: P("Which river was the birthplace of Chinese civilisation?", ["The Yellow River", "The Nile", "The Tigris"], 0, "The Yellow River valley was the birthplace of Chinese civilisation.") },
         { say: "The Shang family ruled the north of China along the Yellow River. Their core lay in Henan, around a city called Anyang.", svg: yellowRiverSVG("The Shang core") },
         { say: "The Shang began around 1600 BC. That is later than Giza, but much older than the Maya.", draw: function (el) { return drawRibbon(el, { from: -3500, to: 2026, ids: ["giza", "ur", "anyang", "chichen", "today"], focus: "anyang" }); } },
-        { say: "The Shang are the earliest Chinese dynasty with solid archaeological evidence.", svg: yellowRiverSVG("Earliest with solid evidence") },
+        { say: "The Shang are the earliest Chinese dynasty with solid archaeological evidence.", svg: digSVG("Earliest with solid evidence") },
         { say: "So the chain is a river valley, farming, a ruling family, and a dynasty.", svg: chainSVG(["A great river valley", "Farming grows", "A royal family rules", "A dynasty begins"]) }
       ],
       do: { engine: "explain", cfg: { title: "What happens next?", hint: "Think about the river and the rulers.", cases: [
@@ -71,7 +71,7 @@ defTopic({
       n: 3, think: "predict", skill: "bronze-and-power",
       lesson: [
         { say: "The Shang were skilled with bronze. Bronze is a metal made by mixing copper with tin.", svg: bronzeSVG("A bronze vessel") },
-        { say: "They cast bronze into vessels, and also weapons. They used chariots with bronze weapons.", svg: bronzeSVG("Bronze vessels"),
+        { say: "They cast bronze into vessels, and also weapons. They used chariots with bronze weapons.", svg: chariotSVG("Chariots and weapons"),
           predict: P("What did the Shang make from bronze?", ["Vessels and weapons", "Paper", "Glass"], 0, "Bronze technology and weapons were Shang contributions.") },
         { say: "Controlling copper and bronze-making helped a ruler gain power.", svg: bronzeSVG("Bronze meant power"),
           predict: P("Why might bronze show power?", ["Rulers who controlled it gained power", "It grew on trees", "Everyone had it"], 0, "A ruler who controlled copper and bronze-making gained power.") },
@@ -94,7 +94,7 @@ defTopic({
       n: 4, think: "evidence", skill: "weigh-evidence",
       lesson: [
         { say: "Here is a mystery. For a long time nobody had firm proof that the Shang were real. Then oracle bones were found.", svg: oracleBoneSVG("writing", "Proof from bones") },
-        { say: "Farmers dug up bone fragments and sold them to apothecaries as medicine. Scholars later noticed the writing on them.", svg: oracleBoneSVG("writing", "Bones sold as medicine"),
+        { say: "Farmers dug up bone fragments and sold them to apothecaries as medicine. Scholars later noticed the writing on them.", svg: digSVG("Bones sold as medicine"),
           predict: P("What happened to many bones at first?", ["They were sold as medicine", "They were thrown into the sea", "They were put in a museum at once"], 0, "Farmers sold fragments to apothecaries as medicine.") },
         { say: "Once scholars read the writing, it showed the Shang were real.", svg: oracleBoneSVG("writing", "Writing as evidence"),
           predict: P("What did the bones give historians?", ["Evidence that the Shang existed", "A map of Mexico", "Nothing"], 0, "Before the bones were found there was no firm proof the Shang existed.") },
@@ -118,7 +118,7 @@ defTopic({
       lesson: [
         { say: "Now join it up. A river valley feeds farmers. A royal family rules. Bronze shows its power.", svg: yellowRiverSVG("River, rulers, bronze") },
         { say: "The king asks the ancestors questions on oracle bones. The carvings are the oldest known Chinese writing.", svg: oracleBoneSVG("writing", "Oracle bones") },
-        { say: "Rulers had bronze, chariots and weapons.", svg: bronzeSVG("Bronze power") },
+        { say: "Rulers had bronze, chariots and weapons.", svg: chariotSVG("Bronze power") },
         { say: "So the story joins up.", svg: chainSVG(["A great river valley", "A royal family and ranks", "Bronze and chariots", "Oracle bones and writing"]) }
       ],
       do: { engine: "explain", cfg: { title: "Join it up", hint: "Think about the river, bronze, and oracle bones.", cases: [

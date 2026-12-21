@@ -47,7 +47,7 @@ defTopic({
       lesson: [
         { say: "Some changes need heating. Others need cooling. Heating moves a material to the right, from solid to liquid to gas.", svg: stateChangeSVG("all", "Heating goes right"),
           predict: P("Which change needs heating?", ["Melting", "Freezing", "Condensation"], 0, "Melting needs heat. Liquid to solid happens when a material is cooled.") },
-        { say: "Cooling moves a material to the left. Some materials change from liquid to solid when they are cooled. Lava cools into solid rock.", svg: stateChangeSVG("freeze", "Cooling goes left"),
+        { say: "Cooling moves a material to the left. Some materials change from liquid to solid when they are cooled. Lava cools into solid rock.", svg: lavaSVG("Cooling goes left"),
           predict: P("What happens to lava when it cools?", ["It becomes solid rock", "It becomes a gas", "It stays liquid"], 0, "Liquid lava changing to solid rock is an everyday example of liquid to solid.") },
         { say: "Match each change to heating or cooling.", svg: stateChangeSVG("all", "Heating or cooling?") }
       ],
@@ -88,7 +88,7 @@ defTopic({
     {
       n: 4, think: "diagnose", skill: "fix-the-claim",
       lesson: [
-        { say: "Now check claims. Someone says an ice cube that melts has disappeared. Where did the water come from?", svg: stateChangeSVG("melt", "Does it disappear?"),
+        { say: "Now check claims. Someone says an ice cube that melts has disappeared. Where did the water come from?", svg: iceCubeSVG("Does it disappear?"),
           predict: P("What really happens when ice melts?", ["It changes state into liquid water", "It disappears", "It turns into a gas"], 0, "Melting is a solid changing to a liquid. It is still water.") },
         { say: "Someone says melting and freezing are the same thing. Look at the arrows. They go in opposite directions.", svg: stateChangeSVG("all", "Opposite changes"),
           predict: P("How are melting and freezing related?", ["They are opposite changes", "They are the same", "Neither is a change"], 0, "Melting is solid to liquid. Freezing is liquid to solid.") },

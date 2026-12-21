@@ -23,7 +23,7 @@ defTopic({
           predict: P("Which river gave this civilisation its name?", ["The Indus", "The Nile", "The Thames"], 0, "The civilisation lay along the flood plain of the Indus River.") },
         { say: "Two big cities stood here, Harappa and Mohenjo-daro. Each held about 40,000 people.", svg: indusMapSVG("Harappa and Mohenjo-daro"),
           predict: P("About how many people lived in each big city?", ["About 40,000", "About 4", "About 4 million"], 0, "Harappa and Mohenjo-daro each held about 40,000 people.") },
-        { say: "Cities beside a river can farm the flood plain and trade by boat. That is why great cities grew here.", svg: indusMapSVG("A river gives food and trade") },
+        { say: "Cities beside a river can farm the flood plain and trade by boat. That is why great cities grew here.", svg: riverTradeSVG("A river gives food and trade") },
         { say: "Here is the ribbon of time. Slide to Mohenjo-daro, about 4,500 years ago. It is as old as Giza.", draw: function (el) { return drawRibbon(el, { from: -3500, to: 2026, ids: ["mohenjo", "giza", "ur", "today"], focus: "mohenjo" }); } },
         { say: "So the chain is a river, a flood plain, farming and trade, and then cities.", svg: chainSVG(["A great river floods the plain", "Farmers grow food", "Traders carry goods", "Cities grow"]) }
       ],
@@ -55,7 +55,7 @@ defTopic({
           predict: P("What was special about the layout of Indus cities?", ["Streets on a grid", "No streets at all", "One tall tower"], 0, "Cities were laid out on grids.") },
         { say: "There was more. The cities had drainage systems to carry waste water away.", svg: indusCitySVG("drains", "Drains under the streets"),
           predict: P("What did the drains do?", ["Carried waste water away", "Brought water to the fields", "Kept animals out"], 0, "The cities had drainage systems.") },
-        { say: "Even the bricks, pottery and weights were very alike from city to city. That needed careful planning.", svg: indusCitySVG("grid", "The same size everywhere") }
+        { say: "Even the bricks, pottery and weights were very alike from city to city. That needed careful planning.", svg: brickWeightSVG("The same size everywhere") }
       ],
       do: { engine: "sort", cfg: { title: "Planned city or not?", prompt: "Tap a clue. Then tap where it belongs.", afterPick: "Now tap where it belongs.", afterPick0: "Tap a clue first.", hint: "Planned cities had grids, drains and matching bricks.",
         bins: [{ id: "indus", label: "Indus city" }, { id: "not", label: "Not an Indus city" }],
@@ -97,7 +97,7 @@ defTopic({
         { say: "Historians read old writing. But Indus writing has a mystery. Look at this seal. It has pictures and signs.", svg: sealSVG("An Indus seal") },
         { say: "Nobody has deciphered the Indus script. So we cannot read what the seals say.", svg: sealSVG("Signs nobody can read yet"),
           predict: P("Can we read the Indus script today?", ["No, it is undeciphered", "Yes, fully", "Yes, in Sumerian"], 0, "The script has not been deciphered.") },
-        { say: "So what do we know? We know about bricks, drains and weights, because we can dig them up.", svg: indusCitySVG("drains", "What we can dig up"),
+        { say: "So what do we know? We know about bricks, drains and weights, because we can dig them up.", svg: brickWeightSVG("What we can dig up"),
           predict: P("Which claim is the most careful?", ["We know their cities from digging, but not what the script says", "We know every story they told", "We know nothing about them"], 0, "Archaeology shows cities. The writing is unread.") },
         { say: "Good historians say what the evidence shows, and say what we do not know.", svg: sealSVG("Say what we do not know") }
       ],
@@ -117,7 +117,7 @@ defTopic({
     {
       n: 5, think: "connect", skill: "system-of-city",
       lesson: [
-        { say: "Now put it together. A river feeds farmers. Traders carry goods along it. Cities grow, and need plans.", svg: indusMapSVG("River, farms, trade") },
+        { say: "Now put it together. A river feeds farmers. Traders carry goods along it. Cities grow, and need plans.", svg: riverTradeSVG("River, farms, trade") },
         { say: "Planned streets, drains and uniform bricks help big cities stay clean and orderly.", svg: indusCitySVG("drains", "A planned city") },
         { say: "Seals and weights were useful for trade, although the writing is unread.", svg: sealSVG("Seals") },
         { say: "So the story joins up.", svg: chainSVG(["A river and a flood plain", "Farming and trade", "Planned cities with drains", "Seals and weights, and unread writing"]) }

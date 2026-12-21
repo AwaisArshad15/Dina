@@ -57,7 +57,7 @@ defTopic({
           predict: P("What did Sumerian scribes write with?", ["A reed stylus pressed into clay", "A pencil on paper", "A feather and ink"], 0, "Scribes pressed a reed stylus into soft clay tablets.") },
         { say: "The clay dried hard, so the writing could last. Why write things down at all?", svg: tabletSVG("wedges", "A clay tablet"),
           predict: P("Why did officials and merchants need writing?", ["To record what was bought, sold and owed", "To send messages by phone", "To make music"], 0, "As trade and government grew, officials and merchants needed to record transactions.") },
-        { say: "Writing is one of the most important Sumerian achievements.", svg: tabletSVG("wedges", "Writing begins in Sumer") }
+        { say: "Writing is one of the most important Sumerian achievements.", svg: scribeSVG("Writing begins in Sumer") }
       ],
       do: { engine: "sort", cfg: { title: "Scribe's kit", prompt: "Tap an item. Then tap who used it.", afterPick: "Now tap where it belongs.", afterPick0: "Tap an item first.", hint: "Think about what was around 4,000 years ago in Sumer.",
         bins: [{ id: "used", label: "Sumerian scribes used it" }, { id: "not", label: "They did not use it" }],
@@ -97,11 +97,11 @@ defTopic({
       n: 4, think: "evidence", skill: "weigh-evidence",
       lesson: [
         { say: "How do we know about Ur today? Archaeologists have studied the ziggurat. Let us check what they found.", svg: zigguratSVG("What survives?") },
-        { say: "The top of the ziggurat had not survived. The archaeologist, Leonard Woolley, used ancient descriptions and pictures to work out how it looked.", svg: zigguratSVG("Upper stages lost"),
+        { say: "The top of the ziggurat had not survived. The archaeologist, Leonard Woolley, used ancient descriptions and pictures to work out how it looked.", svg: ruinSVG("Upper stages lost"),
           predict: P("Which statement is the most careful?", ["The top is a reconstruction based on old descriptions", "Everything you see is exactly original", "Nobody has any idea what it looked like"], 0, "The upper stages did not survive. Woolley reconstructed them from ancient descriptions and pictures.") },
-        { say: "Check another claim. People sometimes say the Sumerians wrote on paper. The evidence is clay tablets.", svg: tabletSVG("wedges", "Clay, not paper"),
+        { say: "Check another claim. People sometimes say the Sumerians wrote on paper. The evidence is clay tablets.", svg: scribeSVG("Clay, not paper"),
           predict: P("What do the surviving writings tell us?", ["Sumerians wrote on clay tablets", "Sumerians wrote on paper", "Sumerians did not write at all"], 0, "Archaeologists recovered troves of clay tablets.") },
-        { say: "Good historians check each claim against the evidence.", svg: zigguratSVG("Check the evidence") }
+        { say: "Good historians check each claim against the evidence.", svg: ruinSVG("Check the evidence") }
       ],
       do: { engine: "claim", cfg: { title: "Check the claim", questions: [
         CL("Sam says: The ziggurat at Ur looks exactly as it did 4,000 years ago.", "Is Sam right?", "No. The upper stages are a reconstruction", [["Yes. It is entirely original", "overclaim"], ["Yes. It was never damaged", "overclaim"]], "The upper stages had not survived, so the building was reconstructed from ancient descriptions.", "MET-UR"),
@@ -120,9 +120,9 @@ defTopic({
       n: 5, think: "connect", skill: "system-of-city",
       lesson: [
         { say: "Now put it together. Sumer had many city-states. Each had walls and a god of its own. Priest-kings led them.", svg: twoRiversSVG("City-states of Sumer") },
-        { say: "Priest-kings organised farmers to build canals and dams. That gave a surplus of barley and dates. The surplus could pay for other work.", svg: canalsSVG(true, "A surplus of barley"),
+        { say: "Priest-kings organised farmers to build canals and dams. That gave a surplus of barley and dates. The surplus could pay for other work.", svg: granarySVG("A surplus of barley"),
           predict: P("How did the city pay thousands of workers?", ["With barley", "With coins", "With paper money"], 0, "Cities paid workers with barley while they built canals, city walls and ziggurats.") },
-        { say: "Writing helped officials keep records of all this.", svg: tabletSVG("wedges", "Records on clay") },
+        { say: "Writing helped officials keep records of all this.", svg: scribeSVG("Records on clay") },
         { say: "So the story joins up.", svg: chainSVG(["Rivers and canals bring water", "Farmers grow a surplus", "Cities pay builders and scribes", "Ziggurats and records appear"]) }
       ],
       do: { engine: "explain", cfg: { title: "Join it up", hint: "Think about water, barley, writing and the ziggurat.", cases: [

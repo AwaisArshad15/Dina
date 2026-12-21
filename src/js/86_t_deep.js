@@ -49,10 +49,10 @@ defTopic({
     {
       n: 2, think: "apply", skill: "how-fossils-form",
       lesson: [
-        { say: "How do we know about dinosaurs? From fossils. When an animal dies, the soft parts decay soon after. But hard parts such as bones, shells and teeth can last.", svg: layersSVG("Fossils in rock", "fossil"),
+        { say: "How do we know about dinosaurs? From fossils. When an animal dies, the soft parts decay soon after. But hard parts such as bones, shells and teeth can last.", svg: fossilStageSVG(0, "Fossils in rock"),
           predict: P("Which part is most likely to fossilise?", ["A bone", "Soft muscle", "A shadow"], 0, "Hard parts like bones can be replaced by minerals.") },
-        { say: "Layers of mud and sand cover the hard parts. The layers get heavier and squash together. Over a very long time they turn into rock.", svg: layersSVG("Buried and squashed", "fossil") },
-        { say: "Minerals can replace the bone. The bone is turned into stone. Later, rock wears away and the fossils are found. Footprints and burrows are fossils too. They are called trace fossils.", svg: layersSVG("Fossils found", "fossil"),
+        { say: "Layers of mud and sand cover the hard parts. The layers get heavier and squash together. Over a very long time they turn into rock.", svg: fossilStageSVG(1, "Buried and squashed") },
+        { say: "Minerals can replace the bone. The bone is turned into stone. Later, rock wears away and the fossils are found. Footprints and burrows are fossils too. They are called trace fossils.", svg: fossilStageSVG(2, "Fossils found"),
           predict: P("What is a footprint left in rock called?", ["A trace fossil", "A body fossil", "A mineral"], 0, "Footprints and burrows are trace fossils.") }
       ],
       do: { engine: "sort", cfg: { title: "Fossil or rot?", prompt: "Tap an item. Then tap where it belongs.", afterPick: "Now tap where it belongs.", afterPick0: "Tap an item first.", hint: "Hard parts last. Soft parts decay soon after death.",
