@@ -19,24 +19,17 @@ defTopic({
     {
       n: 1, think: "recognise", skill: "three-parts",
       lesson: [
-        { say: "Water moves around our planet in a journey called the water cycle. It starts at the sea. The heat of the Sun turns sea water into water vapour. This is evaporation.", svg: waterCycleSVG("evap", "Evaporation"),
+        { say: "Water moves around our planet in a journey called the water cycle. It starts at the sea. The heat of the Sun turns sea water into water vapour. This is evaporation.", draw: function (el) { return cycleScene(el, { loop: true, phases: ["evap"] }).cleanup; },
           predict: P("What turns sea water into water vapour?", ["The heat of the Sun", "The wind alone", "The moon"], 0, "The heat of the Sun turns sea water into vapour.") },
-        { say: "High up, the water vapour rises and cools. It changes back into tiny droplets and forms clouds. This is condensation.", svg: waterCycleSVG("cond", "Condensation"),
+        { say: "High up, the water vapour rises and cools. It changes back into tiny droplets and forms clouds. This is condensation.", draw: function (el) { return cycleScene(el, { loop: true, phases: ["cond"] }).cleanup; },
           predict: P("What is gas turning back into liquid called?", ["Condensation", "Evaporation", "Melting"], 0, "Condensation is the change of state from a gas to a liquid.") },
-        { say: "Water falls from the clouds as rain, snow, sleet or hail. This is precipitation.", svg: waterCycleSVG("prec", "Precipitation"),
+        { say: "Water falls from the clouds as rain, snow, sleet or hail. This is precipitation.", draw: function (el) { return cycleScene(el, { loop: true, phases: ["prec"] }).cleanup; },
           predict: P("What is rain and snow falling from clouds called?", ["Precipitation", "Evaporation", "Condensation"], 0, "Precipitation is water that falls from the atmosphere to the surface.") }
       ],
-      do: { engine: "explain", cfg: { title: "Follow the water", hint: "Evaporation goes up. Condensation makes clouds. Precipitation falls.", cases: [
-        { story: "Water leaves the sea and goes up.", slots: [
-          SL("The Sun heats the sea water, so it...", "evaporates", [["condenses", "name-swap"], ["freezes", "name-swap"]], "Liquid to gas."),
-          SL("The gas is called...", "water vapour", [["ice", "state-swap"], ["rain", "state-swap"]], "Water in the gas state."),
-          SL("It rises and...", "cools", [["warms up more", "direction-swap"], ["disappears", "disappear-error"]], "High up it is colder."),
-          SL("Then it condenses into...", "clouds", [["ice cubes", "state-swap"], ["rivers", "state-swap"]], "Tiny droplets.")] },
-        { story: "Water returns from the sky.", slots: [
-          SL("Water falls from clouds as...", "precipitation", [["evaporation", "name-swap"], ["condensation", "name-swap"]], "Rain, snow, sleet or hail."),
-          SL("Two kinds of precipitation are...", "rain and snow", [["steam and fog", "state-swap"], ["wind and sun", "state-swap"]], "Water or ice falling."),
-          SL("The water gathers in...", "rivers and seas", [["the air only", "disappear-error"], ["clouds only", "disappear-error"]], "It can run into the sea again."),
-          SL("Then the cycle...", "starts again", [["stops for ever", "cycle-stop"], ["never started", "cycle-stop"]], "It is a cycle.")] }
+      do: { engine: "cycle", cfg: { title: "Make it happen", hint: "Evaporation goes up. Condensation makes clouds. Precipitation falls.", steps: [
+        { prompt: "The Sun shines on the sea. Press the button and watch the water.", phase: "evap", button: "Heat the sea", a: "Evaporation", w: ["Condensation", "Precipitation"] },
+        { prompt: "The water vapour reaches the cold air high up. Watch what it does.", phase: "cond", button: "Watch the cloud", a: "Condensation", w: ["Evaporation", "Precipitation"] },
+        { prompt: "The cloud is full. Watch what happens next.", phase: "prec", button: "Watch the cloud", a: "Precipitation", w: ["Evaporation", "Condensation"] }
       ] } },
       quiz: [
         Q("What is liquid water turning into a gas called?", "Evaporation", [["Condensation", "name-swap"], ["Precipitation", "name-swap"]], "Evaporation is liquid to gas.", "OAK-WC"),
@@ -49,7 +42,7 @@ defTopic({
     {
       n: 2, think: "apply", skill: "which-part",
       lesson: [
-        { say: "Which part is it? Look at what is happening to the water. Is it going up as a gas, forming a cloud, or falling?", svg: waterCycleSVG("all", "Which part?") },
+        { say: "Which part is it? Look at what is happening to the water. Is it going up as a gas, forming a cloud, or falling?", draw: function (el) { return cycleScene(el, { loop: true, phases: ["evap", "cond", "prec", "coll"] }).cleanup; } },
         { say: "Wet washing dries on a line. The water goes into the air as water vapour. That is evaporation.", svg: waterCycleSVG("evap", "Washing dries"),
           predict: P("What happens to the water in wet washing?", ["It evaporates", "It condenses", "It becomes precipitation"], 0, "Liquid water changes into water vapour. That is evaporation.") },
         { say: "Steam from a kettle hits a cold window and turns back into drops. That is condensation, just like the clouds.", svg: waterCycleSVG("cond", "Drops on a window"),
@@ -113,7 +106,7 @@ defTopic({
     {
       n: 5, think: "explain", skill: "join-the-cycle",
       lesson: [
-        { say: "Join it all up. The Sun heats the sea. Water evaporates into vapour. Vapour rises, cools and condenses into clouds.", svg: waterCycleSVG("all", "A whole cycle") },
+        { say: "Join it all up. The Sun heats the sea. Water evaporates into vapour. Vapour rises, cools and condenses into clouds.", draw: function (el) { return cycleScene(el, { loop: true, phases: ["evap", "cond", "prec", "coll"] }).cleanup; } },
         { say: "Clouds release precipitation as rain, snow, sleet or hail. The water collects in rivers, lakes and seas, and the cycle starts again.", svg: chainSVG(["Evaporation", "Condensation", "Precipitation", "Collection"]) },
         { say: "The same ideas as changing state: liquid to gas is evaporation, gas to liquid is condensation.", svg: stateChangeSVG("all", "Same changes, in the sky") }
       ],

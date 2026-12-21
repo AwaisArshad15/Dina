@@ -128,3 +128,6 @@ h1,h2{font-family:var(--font-hand);font-weight:400;margin:0}
 .eslot .filled{font-weight:800}
 
 .dests{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:14px 0}.dest{text-align:left;line-height:1.35}.dest small{font-weight:400;opacity:.8}
+.sliderwrap{display:flex;align-items:center;gap:12px;margin:10px 4px;font:600 16px var(--font-body)}
+.sliderwrap input{flex:1;height:40px;accent-color:var(--c)}
+.scene{width:100%}

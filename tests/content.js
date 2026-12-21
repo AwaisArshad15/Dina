@@ -1,4 +1,5 @@
 const { newApp, check, summary } = require("./helpers");
+const waterStateT = (t) => (t <= 0 ? "solid" : t < 100 ? "liquid" : "gas");
 
 (async () => {
   const app = await newApp();
@@ -31,7 +32,7 @@ const { newApp, check, summary } = require("./helpers");
         }
       });
       const x = l.do;
-      check(lt + "has a game of a known kind", !!x && ["sort", "lab", "explain", "claim", "predict", "build"].includes(x.engine));
+      check(lt + "has a game of a known kind", !!x && ["sort", "lab", "explain", "claim", "predict", "build", "heat", "cycle"].includes(x.engine));
       if (x.engine === "sort") {
         const c = x.cfg;
         check(lt + "sort items all map to a bin", c.items.every((it) => c.bins.some((b) => b.id === it.bin)));
@@ -50,6 +51,12 @@ const { newApp, check, summary } = require("./helpers");
       }
       if (x.engine === "predict") {
         check(lt + "predict beats each have a valid prediction and a reveal", x.cfg.beats.every((b) => b.predict && b.reveal && b.predict.correct < b.predict.options.length));
+      }
+      if (x.engine === "heat") {
+        check(lt + "heat goals have a prompt, a goal state, and the right change among the options", x.cfg.goals.every((k) => !!k.prompt && ["solid", "liquid", "gas"].includes(k.goal) && k.options.includes(k.change) && k.options.length >= 3 && waterStateT(k.start) !== k.goal));
+      }
+      if (x.engine === "cycle") {
+        check(lt + "cycle steps have a prompt, a known phase, and tagged wrong answers", x.cfg.steps.every((k) => !!k.prompt && ["evap", "cond", "prec", "coll"].includes(k.phase) && !!k.a && k.w.length >= 2 && !k.w.includes(k.a)));
       }
       if (x.engine === "build") {
         const within = (a, tiles) => { const pool = tiles.slice(); return a.every((tk) => { const i = pool.indexOf(tk); if (i < 0) return false; pool.splice(i, 1); return true; }); };

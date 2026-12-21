@@ -1,4 +1,4 @@
-const APP_BUILD = 12;
+const APP_BUILD = 13;
 const STORE_KEY = "dinaLearnV1";
 
 const SUBJECTS = [
@@ -49,7 +49,11 @@ function subjectById(id) {
   return SUBJECTS.filter(function (s) { return s.id === id; })[0];
 }
 
+let leaveHooks = [];
+function onLeave(fn) { leaveHooks.push(fn); }
 function show(html) {
+  const hooks = leaveHooks; leaveHooks = [];
+  hooks.forEach(function (fn) { try { fn(); } catch (e) { /* ignore */ } });
   document.getElementById("app").innerHTML = html;
   window.scrollTo(0, 0);
 }

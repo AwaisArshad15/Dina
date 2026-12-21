@@ -101,6 +101,8 @@ function runDo(t, d, cb) {
   if (d.engine === "lab") return runLab(t, d.cfg, cb);
   if (d.engine === "explain") return runExplain(t, d.cfg, cb);
   if (d.engine === "build") return runBuild(t, d.cfg, cb);
+  if (d.engine === "heat") return runHeat(t, d.cfg, cb);
+  if (d.engine === "cycle") return runCycle(t, d.cfg, cb);
   if (d.engine === "claim") {
     return runQuiz(d.cfg.questions, { subject: t.subject, title: d.cfg.title }, function (r) { cb({ mistakes: r.total - r.correct }); });
   }

@@ -28,7 +28,7 @@ function drive(app, topic, mode) {
   const d = app.d;
   const allQs = [];
   const allBeats = [];
-  const sorts = [], labs = [], explains = [], builds = [];
+  const sorts = [], labs = [], explains = [], builds = [], heats = [], cycles = [];
   topic.levels.forEach((l) => {
     l.quiz.forEach((q) => allQs.push(q));
     l.lesson.forEach((b) => allBeats.push(b));
@@ -39,8 +39,10 @@ function drive(app, topic, mode) {
     if (x.engine === "lab") labs.push(x.cfg);
     if (x.engine === "explain") explains.push(x.cfg);
     if (x.engine === "build") builds.push(x.cfg);
+    if (x.engine === "heat") heats.push(x.cfg);
+    if (x.engine === "cycle") cycles.push(x.cfg);
   });
-  const seen = { lessonBeats: 0, quizQs: 0, recall: false, sortDone: false, labDone: false, explainDone: false, claimQs: 0, buildDone: false, buildRounds: 0 };
+  const seen = { lessonBeats: 0, quizQs: 0, recall: false, sortDone: false, labDone: false, explainDone: false, claimQs: 0, buildDone: false, buildRounds: 0, heatDone: false, cycleDone: false };
   for (let step = 0; step < 600; step++) {
     if (d.querySelector(".soon")) return seen;
     if (d.querySelector(".qq")) {
@@ -90,6 +92,31 @@ function drive(app, topic, mode) {
         d.querySelector('[data-class="' + m.bin + '"]').click();
       });
       seen.labDone = true;
+      continue;
+    }
+    if (d.querySelector(".lesson.heat")) {
+      const prompt = d.querySelector(".story").textContent;
+      let gl = null;
+      heats.forEach((c) => c.goals.forEach((k) => { if (k.prompt === prompt) gl = k; }));
+      if (!gl) throw new Error("heat goal not found: " + prompt);
+      const sl = d.getElementById("hslider");
+      sl.value = gl.goal === "solid" ? -5 : gl.goal === "liquid" ? 20 : 105;
+      sl.dispatchEvent(new app.w.Event("input", { bubbles: true }));
+      if (!d.querySelector(".hopt")) throw new Error("no change options after reaching goal");
+      if (mode === "weak") Array.from(d.querySelectorAll(".hopt")).filter((o) => o.textContent !== gl.change)[0].click();
+      Array.from(d.querySelectorAll(".hopt")).filter((o) => o.textContent === gl.change)[0].click();
+      seen.heatDone = true;
+      continue;
+    }
+    if (d.querySelector(".lesson.cyc")) {
+      const prompt = d.querySelector(".story").textContent;
+      let st = null;
+      cycles.forEach((c) => c.steps.forEach((k) => { if (k.prompt === prompt) st = k; }));
+      if (!st) throw new Error("cycle step not found: " + prompt);
+      d.getElementById("cgo").click();
+      if (mode === "weak") Array.from(d.querySelectorAll(".copt")).filter((o) => o.textContent !== st.a)[0].click();
+      Array.from(d.querySelectorAll(".copt")).filter((o) => o.textContent === st.a)[0].click();
+      seen.cycleDone = true;
       continue;
     }
     if (d.querySelector(".built")) {

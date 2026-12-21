@@ -21,24 +21,18 @@ defTopic({
       n: 1, think: "recognise", skill: "name-the-change",
       lesson: [
         { say: "Matter can change from one state to another. Here are the three states. Solid, liquid and gas.", svg: stateChangeSVG("none", "Three states") },
-        { say: "When a solid changes into a liquid, we call it melting. Ice melts into water.", svg: stateChangeSVG("melt", "Melting"),
+        { say: "When a solid changes into a liquid, we call it melting. Ice melts into water. Drag the slider to heat the ice.", draw: function (el) { return heatScene(el, { t0: -5 }).cleanup; },
           predict: P("What is solid to liquid called?", ["Melting", "Freezing", "Condensation"], 0, "Melting is a solid changing to a liquid.") },
-        { say: "When a liquid changes into a solid, we call it freezing. Water freezes into ice.", svg: stateChangeSVG("freeze", "Freezing"),
+        { say: "When a liquid changes into a solid, we call it freezing. Water freezes into ice. Drag the slider to cool the water.", draw: function (el) { return heatScene(el, { t0: 20 }).cleanup; },
           predict: P("What is liquid to solid called?", ["Freezing", "Melting", "Evaporation"], 0, "Liquid water changing to a solid is called freezing.") },
-        { say: "When a liquid changes into a gas, we call it evaporation. The gas from water is called water vapour. When a gas changes back into a liquid, it is condensation.", svg: stateChangeSVG("all", "Four changes"),
+        { say: "When a liquid changes into a gas, we call it evaporation. The gas from water is called water vapour. When a gas changes back into a liquid, it is condensation. Try both with the slider.", draw: function (el) { return heatScene(el, { t0: 90 }).cleanup; },
           predict: P("What is gas to liquid called?", ["Condensation", "Evaporation", "Melting"], 0, "Condensation is the change of state from a gas to a liquid.") }
       ],
-      do: { engine: "explain", cfg: { title: "Name the change", hint: "Look at the arrows between solid, liquid and gas.", cases: [
-        { story: "An ice cube is left in a warm room.", slots: [
-          SL("The ice is a...", "solid", [["liquid", "state-swap"], ["gas", "state-swap"]], "It keeps its shape."),
-          SL("It changes into a...", "liquid", [["solid", "state-swap"], ["gas", "state-swap"]], "Water."),
-          SL("This change is called...", "melting", [["freezing", "name-swap"], ["condensation", "name-swap"]], "Solid to liquid."),
-          SL("To reverse it we would...", "freeze the water", [["boil the water", "direction-swap"], ["heat the water", "direction-swap"]], "Liquid to solid.")] },
-        { story: "Water in a puddle slowly turns into water vapour.", slots: [
-          SL("Water vapour is the...", "gas state of water", [["solid state of water", "state-swap"], ["liquid state of water", "state-swap"]], "Invisible gas."),
-          SL("Liquid changing to gas is called...", "evaporation", [["condensation", "name-swap"], ["melting", "name-swap"]], "The puddle dries."),
-          SL("Gas changing to liquid is called...", "condensation", [["evaporation", "name-swap"], ["freezing", "name-swap"]], "The opposite."),
-          SL("The puddle dries because the water...", "evaporates", [["freezes", "name-swap"], ["melts", "name-swap"]], "It becomes a gas.")] }
+      do: { engine: "heat", cfg: { title: "Make the change", hint: "Melting is solid to liquid. Freezing is liquid to solid. Evaporation is liquid to gas. Condensation is gas to liquid.", goals: [
+        { prompt: "Melt the ice. Drag the slider towards hot until it turns into liquid water.", start: -5, goal: "liquid", change: "Melting", options: ["Melting", "Freezing", "Evaporation", "Condensation"] },
+        { prompt: "Freeze the water. Drag the slider towards cold until it turns into ice.", start: 20, goal: "solid", change: "Freezing", options: ["Melting", "Freezing", "Evaporation", "Condensation"] },
+        { prompt: "Turn the water into a gas. Drag the slider towards hot.", start: 50, goal: "gas", change: "Evaporation", options: ["Melting", "Freezing", "Evaporation", "Condensation"] },
+        { prompt: "Turn the water vapour back into liquid. Drag the slider towards cold.", start: 105, goal: "liquid", change: "Condensation", options: ["Melting", "Freezing", "Evaporation", "Condensation"] }
       ] } },
       quiz: [
         Q("What is a solid changing to a liquid called?", "Melting", [["Freezing", "name-swap"], ["Condensation", "name-swap"]], "Melting is solid to liquid.", "OAK-CS-UNIT"),
@@ -71,11 +65,11 @@ defTopic({
     {
       n: 3, think: "predict", skill: "temperatures",
       lesson: [
-        { say: "Changes of state happen at certain temperatures. Look at the thermometer. Ice melts at zero degrees Celsius.", svg: thermoSVG(0, "Zero degrees Celsius", "Ice melts here"),
+        { say: "Changes of state happen at certain temperatures. Look at the thermometer. Ice melts at zero degrees Celsius.", draw: function (el) { return heatScene(el, { t0: -3 }).cleanup; },
           predict: P("At what temperature does ice melt?", ["0°C", "100°C", "25°C"], 0, "Water changes from solid to liquid at 0 degrees Celsius.") },
-        { say: "Water turns to a gas throughout when it boils. For water this happens at a hundred degrees Celsius.", svg: thermoSVG(100, "One hundred degrees", "Water boils here"),
+        { say: "Water turns to a gas throughout when it boils. For water this happens at a hundred degrees Celsius.", draw: function (el) { return heatScene(el, { t0: 60 }).cleanup; },
           predict: P("At what temperature does water boil?", ["100°C", "0°C", "50°C"], 0, "For water the liquid to gas temperature is 100 degrees Celsius.") },
-        { say: "So at room temperature, between zero and a hundred, water is a liquid.", svg: thermoSVG(20, "Room temperature", "Liquid water"),
+        { say: "So at room temperature, between zero and a hundred, water is a liquid.", draw: function (el) { return heatScene(el, { t0: 20 }).cleanup; },
           predict: P("What state is water at 20°C?", ["Liquid", "Solid", "Gas"], 0, "Between 0°C and 100°C water is a liquid.") }
       ],
       do: { engine: "predict", cfg: { title: "Predict the state", beats: [
