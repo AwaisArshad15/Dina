@@ -106,6 +106,8 @@ function runTimeTravel(stop, done) {
     const stage = document.getElementById("tms");
     stage.innerHTML = '<div class="tm-ready"><div class="tm-guide"><div class="bubble sm">Today we travel to <b>' + esc(stop.title) + '</b>. Pull the lever!</div><div class="guide mid">' + guideSVG() + "</div></div>" + podSVG(String(nowYear)) + "</div>";
     document.getElementById("tmc").textContent = "Drag the red lever down.";
+    document.getElementById("tma").innerHTML = '<button class="btn plain sm" id="pick">Pick another place</button>';
+    document.getElementById("pick").addEventListener("click", function () { cleanup(); renderDestinations(stop.id); });
     speak("Today we travel to " + stop.title + ". Pull the lever to start the time machine.");
     const lever = document.getElementById("lever");
     const svg = document.getElementById("pod");

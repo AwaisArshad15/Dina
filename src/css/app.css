@@ -126,3 +126,5 @@ h1,h2{font-family:var(--font-hand);font-weight:400;margin:0}
 .eslot{background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:10px 14px;margin:10px 0}
 .eslot .lead{font-family:var(--font-hand);font-size:24px;color:var(--c);margin:0 0 6px}
 .eslot .filled{font-weight:800}
+
+.dests{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:14px 0}.dest{text-align:left;line-height:1.35}.dest small{font-weight:400;opacity:.8}

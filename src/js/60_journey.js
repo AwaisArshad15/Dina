@@ -86,3 +86,27 @@ function renderStopHere(stop) {
   });
   document.getElementById("back").addEventListener("click", renderHome);
 }
+
+// Dina can choose any stop that has lessons. The suggested one is the first with work left.
+function renderDestinations(currentId) {
+  const sub = subjectById("social");
+  const suggested = pickStop();
+  const cards = STOPS.filter(function (s) { return !!stopTopic(s); }).map(function (s) {
+    const t = stopTopic(s);
+    const ts = topicState(t);
+    const open = ts.verify || levelOf(t, ts.lvl);
+    const note = !open ? "All levels done" : ts.plays === 0 ? "New" : "Level " + Math.min(ts.lvl, t.levels.length) + " next";
+    return '<button class="btn dest" data-go="' + s.id + '"' + (s.id === suggested.id ? ' style="outline:3px solid ' + sub.color + '"' : "") + ">" +
+      "<b>" + esc(s.title) + "</b><br><small>" + esc(s.place) + " · " + esc(s.agoText) + "<br>" + note + (s.id === suggested.id ? " · suggested" : "") + "</small></button>";
+  }).join("");
+  show(
+    '<div class="soon" style="--c:' + sub.color + '"><div class="tab">Where to?</div>' +
+    "<p>Pick any place on the journey. You can come back to the others another day.</p>" +
+    '<div class="dests">' + cards + "</div>" +
+    ' <button class="btn plain" id="back">Back</button></div>'
+  );
+  Array.prototype.forEach.call(document.querySelectorAll("[data-go]"), function (b) {
+    b.addEventListener("click", function () { startJourney(b.getAttribute("data-go")); });
+  });
+  document.getElementById("back").addEventListener("click", function () { startJourney(currentId); });
+}

@@ -106,6 +106,19 @@ const { newApp, check, summary, drive } = require("./helpers");
   }
 
   {
+    // Dina can choose her destination.
+    const app = await newApp();
+    app.d.querySelector('[data-start="social"]').click();
+    const pk = app.d.getElementById("pick");
+    check("social: the pod offers Pick another place", !!pk);
+    pk.click();
+    const dests = app.d.querySelectorAll(".dest");
+    check("social: the picker lists every stop with lessons", dests.length === 5, String(dests.length));
+    app.d.querySelector('[data-go="maya"]').click();
+    check("social: choosing the Maya sets the pod destination", /The Maya/.test(app.d.querySelector(".tm-guide").textContent));
+    check("social: picker: no script errors", app.errors.length === 0, app.errors.join(" | "));
+  }
+  {
     // Social studies opens with the time machine, then lands on the stop.
     const app = await newApp();
     const wait = (ms) => new Promise((r) => setTimeout(r, ms));
