@@ -31,7 +31,7 @@ defTopic({
         },
         {
           say: "Let's test what you have learned. A gas is let out into a big empty box.",
-          svg: '<svg viewBox="0 0 400 200" role="img" aria-label="An empty box with a gas tank beside it"><rect x="170" y="20" width="210" height="160" rx="6" fill="#eaf4f8" stroke="#1d2b3a" stroke-width="2.5"/><rect x="30" y="80" width="70" height="90" rx="12" fill="#f0b429" stroke="#1d2b3a" stroke-width="2.5"/><rect x="55" y="62" width="20" height="18" fill="#9aa0a6" stroke="#1d2b3a" stroke-width="2"/><path d="M75 70H165" stroke="#1d2b3a" stroke-width="3" stroke-dasharray="6 6" fill="none"/></svg>',
+          svg: gasTankSVG(),
           predict: {
             q: "What does the gas do?",
             options: ["It stays in a lump in one corner", "It spreads out to fill the whole box", "It sinks into a flat layer at the bottom"],
@@ -41,12 +41,7 @@ defTopic({
         },
         {
           say: "So remember. A solid keeps its shape. A liquid takes the shape of its container. A gas fills its container.",
-          svg: '<svg viewBox="0 0 400 200" role="img" aria-label="Three panels: solid keeps its shape, liquid takes the shape of its container, gas fills its container">' +
-            '<rect x="10" y="30" width="120" height="140" rx="8" fill="#fbfbf4" stroke="#1d2b3a" stroke-width="2"/><rect x="140" y="30" width="120" height="140" rx="8" fill="#fbfbf4" stroke="#1d2b3a" stroke-width="2"/><rect x="270" y="30" width="120" height="140" rx="8" fill="#fbfbf4" stroke="#1d2b3a" stroke-width="2"/>' +
-            '<text class="svgt" x="70" y="62" text-anchor="middle">Solid</text><text class="svgt" x="200" y="62" text-anchor="middle">Liquid</text><text class="svgt" x="330" y="62" text-anchor="middle">Gas</text>' +
-            '<polygon points="40,150 48,112 78,104 100,118 104,146 70,154" fill="#9aa0a6" stroke="#1d2b3a" stroke-width="2"/>' +
-            '<path d="M160 120H240V150Q240 158 232 158H168Q160 158 160 150Z" fill="#5fb3e6" stroke="#1d2b3a" stroke-width="2"/>' +
-            '<circle cx="292" cy="96" r="6" fill="#2f5fd0"/><circle cx="340" cy="112" r="6" fill="#2f5fd0"/><circle cx="310" cy="140" r="6" fill="#2f5fd0"/><circle cx="364" cy="150" r="6" fill="#2f5fd0"/><circle cx="294" cy="154" r="6" fill="#2f5fd0"/><circle cx="360" cy="86" r="6" fill="#2f5fd0"/></svg>'
+          svg: statesPanelsSVG()
         }
       ],
       do: {
@@ -86,7 +81,7 @@ defTopic({
         { say: "The pour test. Tip it. If it pours and settles flat in the new container, it is a liquid.", svg: jarsSVG("water") },
         {
           say: "The open the lid test. Think about a jar of gas.",
-          svg: '<svg viewBox="0 0 400 200" role="img" aria-label="A closed jar full of gas"><rect x="150" y="50" width="100" height="130" rx="6" fill="#eaf4f8" stroke="#1d2b3a" stroke-width="2.5"/><rect x="146" y="38" width="108" height="12" rx="3" fill="#9aa0a6" stroke="#1d2b3a" stroke-width="2"/><circle cx="180" cy="90" r="6" fill="#2f5fd0"/><circle cx="215" cy="120" r="6" fill="#2f5fd0"/><circle cx="190" cy="150" r="6" fill="#2f5fd0"/><circle cx="225" cy="80" r="6" fill="#2f5fd0"/></svg>',
+          svg: closedJarSVG(),
           reveal: lidSVG(),
           predict: {
             q: "The lid comes off. What happens to the gas?",
@@ -180,7 +175,7 @@ defTopic({
         { say: "Look closely. Water spreads out flat. Sand pours, but it makes a heap and stays in a heap. Each grain of sand is a tiny solid.", svg: sandSVG("compare") },
         {
           say: "Let's test the idea. If sand really were a liquid, what would it do on a table?",
-          svg: '<svg viewBox="0 0 400 200" role="img" aria-label="A table with nothing on it yet"><rect x="10" y="165" width="380" height="14" fill="#c9a46b" stroke="#1d2b3a" stroke-width="2"/><path d="M200 20V150" stroke="#e2c27d" stroke-width="5" stroke-dasharray="3 5" fill="none"/></svg>',
+          svg: emptyTableSVG(),
           reveal: sandSVG("pile"),
           predict: { q: "If sand were a liquid, what would it do?", options: ["Settle flat like water", "Stay in a tall heap", "Float up into the air"], correct: 0, why: "A liquid settles flat. Real sand makes a heap, so it is not a liquid." }
         },

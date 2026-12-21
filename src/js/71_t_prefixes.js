@@ -1,11 +1,5 @@
 // English vocabulary, Year 4: prefixes change the meaning of a word. Status draft.
 
-function wordSVG(prefix, root, cap, meaning) {
-  const parts = [{ t: prefix, k: "adv" }, { t: root }];
-  let o = sentenceSVG(parts, cap);
-  if (meaning) o = o.replace("</svg>", txt(200, 170, meaning, 15) + "</svg>");
-  return o;
-}
 
 defTopic({
   id: "eng4-prefixes",

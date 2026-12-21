@@ -71,109 +71,10 @@ function itemIcon(key) {
   return open + (icons[key] || "") + "</svg>";
 }
 
-function jarsSVG(kind) {
-  const ink = "#1d2b3a";
-  const jar = '<rect x="40" y="30" width="70" height="150" rx="6" fill="#eaf4f8" stroke="' + ink + '" stroke-width="2.5"/>';
-  const dish = '<path d="M200 110H360V160Q360 180 340 180H220Q200 180 200 160Z" fill="#eaf4f8" stroke="' + ink + '" stroke-width="2.5"/>';
-  const arrow = '<path d="M130 105H180" stroke="' + ink + '" stroke-width="3" fill="none"/><polygon points="180,97 194,105 180,113" fill="' + ink + '"/>';
-  if (kind === "rock") {
-    const rock = function (x, y) {
-      return '<polygon points="' + (x + 0) + "," + (y + 24) + " " + (x + 8) + "," + (y + 4) + " " + (x + 26) + "," + y + " " + (x + 40) + "," + (y + 10) + " " + (x + 44) + "," + (y + 26) + " " + (x + 24) + "," + (y + 32) + '" fill="#9aa0a6" stroke="' + ink + '" stroke-width="2"/>';
-    };
-    return '<svg viewBox="0 0 400 200" role="img" aria-label="The same rock in a tall jar and in a wide dish">' + jar + rock(53, 144) + arrow + dish + rock(258, 144) + "</svg>";
-  }
-  if (kind === "water") {
-    return '<svg viewBox="0 0 400 200" role="img" aria-label="Water in a tall jar, then poured into a wide dish where it spreads out flat">' +
-      jar + '<rect x="42" y="90" width="66" height="88" fill="#5fb3e6"/>' + arrow + dish +
-      '<path d="M202 140H358V160Q358 178 340 178H220Q202 178 202 160Z" fill="#5fb3e6"/></svg>';
-  }
-  return "";
-}
 
-function testsSVG() {
-  const ink = "#1d2b3a";
-  const panel = function (x, title) {
-    return '<rect x="' + x + '" y="10" width="120" height="180" rx="8" fill="#fbfbf4" stroke="' + ink + '" stroke-width="2"/>' +
-      '<text class="svgt" x="' + (x + 60) + '" y="36" text-anchor="middle">' + title + "</text>";
-  };
-  return '<svg viewBox="0 0 400 200" role="img" aria-label="Three tests: the shape test, the pour test and the open-the-lid test">' +
-    panel(10, "Shape") + '<rect x="40" y="70" width="60" height="100" rx="5" fill="#eaf4f8" stroke="' + ink + '" stroke-width="2.5"/><rect x="52" y="136" width="36" height="32" fill="#c9a46b" stroke="' + ink + '" stroke-width="2"/>' +
-    panel(140, "Pour") + '<g transform="rotate(38 200 90)"><rect x="176" y="56" width="48" height="76" rx="5" fill="#eaf4f8" stroke="' + ink + '" stroke-width="2.5"/><rect x="178" y="84" width="44" height="46" fill="#5fb3e6"/></g><path d="M236 118Q244 140 240 160" stroke="#5fb3e6" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M214 168H250" stroke="' + ink + '" stroke-width="3" fill="none"/>' +
-    panel(270, "Open") + '<rect x="296" y="110" width="52" height="60" rx="5" fill="#eaf4f8" stroke="' + ink + '" stroke-width="2.5"/><rect x="354" y="152" width="26" height="8" rx="2" fill="#9aa0a6" stroke="' + ink + '" stroke-width="1.5"/>' +
-    '<circle cx="310" cy="92" r="5" fill="#2f5fd0"/><circle cx="330" cy="76" r="5" fill="#2f5fd0"/><circle cx="350" cy="94" r="5" fill="#2f5fd0"/><circle cx="322" cy="58" r="5" fill="#2f5fd0"/><circle cx="348" cy="62" r="5" fill="#2f5fd0"/></svg>';
-}
 
-function lidSVG() {
-  const ink = "#1d2b3a";
-  let dots = "";
-  const pts = [[60, 40], [120, 70], [200, 30], [260, 90], [330, 50], [90, 110], [170, 100], [300, 120], [230, 150], [350, 160], [40, 150], [150, 160]];
-  pts.forEach(function (p) { dots += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="6" fill="#2f5fd0"/>'; });
-  return '<svg viewBox="0 0 400 200" role="img" aria-label="The gas has spread out of the open jar into the whole room"><rect x="4" y="4" width="392" height="192" rx="8" fill="#f4f7ec" stroke="' + ink + '" stroke-width="2"/>' +
-    '<rect x="170" y="130" width="60" height="60" rx="5" fill="#eaf4f8" stroke="' + ink + '" stroke-width="2.5"/><rect x="236" y="176" width="26" height="8" rx="2" fill="#9aa0a6" stroke="' + ink + '" stroke-width="1.5"/>' + dots + "</svg>";
-}
 
-function bowlsSVG() {
-  const ink = "#1d2b3a";
-  return '<svg viewBox="0 0 400 200" role="img" aria-label="The same water is tall in a thin glass and shallow in a wide bowl">' +
-    '<rect x="60" y="30" width="60" height="150" rx="5" fill="#eaf4f8" stroke="' + ink + '" stroke-width="2.5"/>' +
-    '<path d="M144 105H182" stroke="' + ink + '" stroke-width="3"/><polygon points="182,98 196,105 182,112" fill="' + ink + '"/>' +
-    '<path d="M200 120H380V160Q380 180 360 180H220Q200 180 200 160Z" fill="#eaf4f8" stroke="' + ink + '" stroke-width="2.5"/>';
-}
-function bowlsAfterSVG() {
-  const ink = "#1d2b3a";
-  return '<svg viewBox="0 0 400 200" role="img" aria-label="The same water is tall in a thin glass and shallow in a wide bowl">' +
-    '<rect x="60" y="30" width="60" height="150" rx="5" fill="#eaf4f8" stroke="' + ink + '" stroke-width="2.5"/><rect x="62" y="52" width="56" height="126" fill="#5fb3e6"/>' +
-    '<path d="M144 105H182" stroke="' + ink + '" stroke-width="3"/><polygon points="182,98 196,105 182,112" fill="' + ink + '"/>' +
-    '<path d="M200 120H380V160Q380 180 360 180H220Q200 180 200 160Z" fill="#eaf4f8" stroke="' + ink + '" stroke-width="2.5"/>' +
-    '<path d="M203 138H377V160Q377 177 360 177H220Q203 177 203 160Z" fill="#5fb3e6"/></svg>';
-}
 
-function syringeSVG(kind, stage) {
-  const ink = "#1d2b3a";
-  const head = stage === "before" ? 150 : kind === "air" ? 270 : 158;
-  const fill = kind === "water" ? '<rect x="' + (head + 14) + '" y="84" width="' + (330 - head - 14) + '" height="42" fill="#5fb3e6"/>' : "";
-  let dots = "";
-  if (kind === "air") {
-    const n = 12, lo = head + 22, hi = 324;
-    for (let k = 0; k < n; k++) {
-      const x = lo + ((k * 37) % 100) / 100 * (hi - lo), y = 92 + ((k * 53) % 100) / 100 * 28;
-      dots += '<circle cx="' + x.toFixed(0) + '" cy="' + y.toFixed(0) + '" r="4.5" fill="#2f5fd0"/>';
-    }
-  }
-  return '<svg viewBox="0 0 400 200" role="img" aria-label="A syringe with its end blocked and the plunger pushed in">' +
-    '<rect x="120" y="80" width="220" height="50" rx="4" fill="#eaf4f8" stroke="' + ink + '" stroke-width="2.5"/>' + fill + dots +
-    '<rect x="340" y="98" width="40" height="14" fill="#9aa0a6" stroke="' + ink + '" stroke-width="2"/><rect x="376" y="94" width="8" height="22" fill="#e86f6f" stroke="' + ink + '" stroke-width="2"/>' +
-    '<rect x="' + head + '" y="84" width="14" height="42" fill="#8a6a4a" stroke="' + ink + '" stroke-width="2"/><rect x="' + (head - 90) + '" y="100" width="90" height="10" fill="#c9a46b" stroke="' + ink + '" stroke-width="2"/>' +
-    '<rect x="' + (head - 100) + '" y="92" width="10" height="26" rx="3" fill="#8a6a4a" stroke="' + ink + '" stroke-width="2"/></svg>';
-}
 
-function sandSVG(kind) {
-  const ink = "#1d2b3a";
-  const heap = function (x) {
-    return '<polygon points="' + x + ',165 ' + (x + 60) + ',95 ' + (x + 120) + ',165" fill="#e2c27d" stroke="' + ink + '" stroke-width="2"/>' +
-      '<circle cx="' + (x + 40) + '" cy="150" r="2.5" fill="#b8944a"/><circle cx="' + (x + 70) + '" cy="135" r="2.5" fill="#b8944a"/><circle cx="' + (x + 58) + '" cy="156" r="2.5" fill="#b8944a"/><circle cx="' + (x + 84) + '" cy="154" r="2.5" fill="#b8944a"/>' +
-      '<path d="M' + (x + 60) + ' 20V92" stroke="#e2c27d" stroke-width="5" stroke-dasharray="3 5" fill="none"/>';
-  };
-  const puddle = function (x) {
-    return '<path d="M' + x + ' 165Q' + (x + 70) + ' 150 ' + (x + 140) + ' 165Z" fill="#5fb3e6" stroke="' + ink + '" stroke-width="2"/>' +
-      '<path d="M' + (x + 70) + ' 20V146" stroke="#5fb3e6" stroke-width="5" stroke-dasharray="3 5" fill="none"/>';
-  };
-  const table = '<rect x="10" y="165" width="380" height="14" fill="#c9a46b" stroke="' + ink + '" stroke-width="2"/>';
-  if (kind === "pile") return '<svg viewBox="0 0 400 200" role="img" aria-label="Sand poured onto a table makes a heap">' + table + heap(140) + "</svg>";
-  return '<svg viewBox="0 0 400 200" role="img" aria-label="Sand makes a heap but water spreads out flat">' + table + heap(30) + puddle(230) + "</svg>";
-}
 
-function partsSVG() {
-  const box = function (x, label, c) {
-    return '<rect x="' + x + '" y="60" width="110" height="80" rx="10" fill="' + c + '" stroke="#1d2b3a" stroke-width="2.5"/><text class="svgt" x="' + (x + 55) + '" y="108" text-anchor="middle">' + label + "</text>";
-  };
-  const arrow = function (x) {
-    return '<path d="M' + x + ' 100H' + (x + 24) + '" stroke="#1d2b3a" stroke-width="3" fill="none"/><polygon points="' + (x + 24) + ',92 ' + (x + 36) + ',100 ' + (x + 24) + ',108" fill="#1d2b3a"/>';
-  };
-  return '<svg viewBox="0 0 400 200" role="img" aria-label="A good explanation has three parts: what I tested, what I saw, and so what it is">' +
-    box(10, "I tested", "#dfe8fb") + arrow(122) + box(145, "I saw", "#d4ede4") + arrow(257) + box(280, "So it is", "#ecd9f2") + "</svg>";
-}
 
-function mysterySVG() {
-  return '<svg viewBox="0 0 400 200" role="img" aria-label="A mystery jar with a question mark"><rect x="150" y="40" width="100" height="130" rx="8" fill="#eaf4f8" stroke="#1d2b3a" stroke-width="3"/><rect x="160" y="26" width="80" height="16" rx="4" fill="#9aa0a6" stroke="#1d2b3a" stroke-width="2.5"/><text x="200" y="130" text-anchor="middle" font-size="80" style="font-family:var(--font-hand)" fill="#2f5fd0">?</text></svg>';
-}

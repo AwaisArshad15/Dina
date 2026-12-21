@@ -5,13 +5,28 @@ function bounceSim(el, boxes, w, h) {
   svg.setAttribute("role", "img");
   svg.setAttribute("aria-label", "Particles filling their containers");
   const parts = [];
+  const defs = document.createElementNS(ns, "defs");
+  defs.innerHTML = '<linearGradient id="bsBench" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9b27a"/><stop offset="1" stop-color="#b98a52"/></linearGradient>' +
+    '<linearGradient id="bsWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcebf7"/><stop offset="1" stop-color="#f1f6fa"/></linearGradient>' +
+    '<radialGradient id="bsDot" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#9db8ff"/><stop offset="1" stop-color="#2f5fd0"/></radialGradient>';
+  svg.appendChild(defs);
+  const bg = document.createElementNS(ns, "rect");
+  bg.setAttribute("width", w); bg.setAttribute("height", h); bg.setAttribute("fill", "url(#bsWall)");
+  svg.appendChild(bg);
+  const bench = document.createElementNS(ns, "rect");
+  bench.setAttribute("y", h - 14); bench.setAttribute("width", w); bench.setAttribute("height", 14); bench.setAttribute("fill", "url(#bsBench)");
+  svg.appendChild(bench);
   boxes.forEach(function (b) {
     const r = document.createElementNS(ns, "rect");
     r.setAttribute("x", b.x); r.setAttribute("y", b.y);
     r.setAttribute("width", b.w); r.setAttribute("height", b.h);
-    r.setAttribute("rx", 6); r.setAttribute("fill", "#eaf4f8");
+    r.setAttribute("rx", 8); r.setAttribute("fill", "#e8f4fb"); r.setAttribute("fill-opacity", "0.7");
     r.setAttribute("stroke", "#1d2b3a"); r.setAttribute("stroke-width", 2.5);
     svg.appendChild(r);
+    const hl = document.createElementNS(ns, "rect");
+    hl.setAttribute("x", b.x + 6); hl.setAttribute("y", b.y + 8); hl.setAttribute("width", 5); hl.setAttribute("height", Math.max(10, b.h - 24)); hl.setAttribute("rx", 2.5);
+    hl.setAttribute("fill", "#fff"); hl.setAttribute("opacity", "0.7");
+    svg.appendChild(hl);
     for (let i = 0; i < b.n; i++) {
       const c = document.createElementNS(ns, "circle");
       const rad = 6;
@@ -23,7 +38,8 @@ function bounceSim(el, boxes, w, h) {
         vy: (Math.random() < 0.5 ? -1 : 1) * (40 + Math.random() * 50)
       };
       c.setAttribute("r", rad);
-      c.setAttribute("fill", b.color || "#2f5fd0");
+      c.setAttribute("fill", b.color === "#2f5fd0" || !b.color ? "url(#bsDot)" : b.color);
+      c.setAttribute("stroke", "#1d2b3a"); c.setAttribute("stroke-width", 1);
       c.setAttribute("cx", p.x); c.setAttribute("cy", p.y);
       svg.appendChild(c);
       parts.push(p);

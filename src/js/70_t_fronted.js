@@ -1,23 +1,5 @@
 // English grammar, Year 4: fronted adverbials and the comma after them. Status draft.
 
-function sentenceSVG(parts, cap, line2) {
-  function row(ps, y) {
-    let total = 0;
-    const ws = ps.map(function (p) { const w = Math.max(18, p.t.length * 10 + 14); total += w + 6; return w; });
-    const k = Math.min(1, 372 / (total - 6));
-    let x = (400 - (total - 6)) / 2, o = '<g transform="translate(200,' + (y + 17) + ") scale(" + k.toFixed(3) + ") translate(-200," + -(y + 17) + ')">';
-    ps.forEach(function (p, i) {
-      const fill = p.k === "adv" ? "#ecd9f2" : p.k === "comma" ? "#f0b429" : "#fbfbf4";
-      o += '<rect x="' + x + '" y="' + y + '" width="' + ws[i] + '" height="34" rx="6" fill="' + fill + '" stroke="' + INK + '" stroke-width="2"/>' +
-        '<text class="svgt" x="' + (x + ws[i] / 2) + '" y="' + (y + 23) + '" text-anchor="middle" style="font-size:16px">' + esc(p.t) + "</text>";
-      x += ws[i] + 6;
-    });
-    return o + "</g>";
-  }
-  let o = svgOpen(cap, "#f6f0f8") + row(parts, line2 ? 60 : 86);
-  if (line2) o += row(line2, 124);
-  return o + svgTitle(cap);
-}
 const FA_MOVE = sentenceSVG([{ t: "The" }, { t: "door" }, { t: "suddenly", k: "adv" }, { t: "opened" }, { t: "." }], "Before", [{ t: "Suddenly", k: "adv" }, { t: "," , k: "comma" }, { t: "the" }, { t: "door" }, { t: "opened" }, { t: "." }]);
 
 defTopic({
