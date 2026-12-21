@@ -66,6 +66,27 @@ const TIMELINE = [
     ]
   },
   {
+    id: "parthenon", y: -432, label: "The Parthenon is finished, Athens", sub: "Ancient Greece", calendar: "432 BC", color: "#2f5fd0",
+    icon: '<path d="M12 40L50 18L88 40Z" fill="#efe5cf"/><rect x="14" y="42" width="72" height="7" fill="#e8dcc4"/><rect x="20" y="50" width="8" height="30" fill="#efe5cf"/><rect x="36" y="50" width="8" height="30" fill="#efe5cf"/><rect x="56" y="50" width="8" height="30" fill="#efe5cf"/><rect x="72" y="50" width="8" height="30" fill="#efe5cf"/>',
+    sources: [
+      { id: "WHE-GREECE", text: "World History Encyclopedia, Greece: the Parthenon was built on the Acropolis in Athens from 447 to 432 BCE (checked 21 Dec 2026).", url: "https://www.worldhistory.org/greece/" }
+    ]
+  },
+  {
+    id: "tenoch", y: 1345, label: "Tenochtitlan founded", sub: "The Aztecs", calendar: "about AD 1345", color: "#c8761f",
+    icon: '<ellipse cx="50" cy="70" rx="44" ry="16" fill="#7cc2e0"/><rect x="30" y="46" width="40" height="24" rx="3" fill="#d8c9a4"/><path d="M36 46L44 30L52 46ZM52 46L62 26L72 46Z" fill="#c8761f"/>',
+    sources: [
+      { id: "WHE-AZTEC", text: "World History Encyclopedia, Aztec Civilization: the traditional date for founding Tenochtitlan on Lake Texcoco is 1345 (checked 21 Dec 2026).", url: "https://www.worldhistory.org/Aztec_Empire/" }
+    ]
+  },
+  {
+    id: "tenfall", y: 1521, label: "Tenochtitlan falls", sub: "The Aztecs", calendar: "AD 1521", color: "#a8452f",
+    icon: '<ellipse cx="50" cy="72" rx="44" ry="14" fill="#7cc2e0"/><path d="M26 66L36 46L50 62L62 40L76 66Z" fill="#8b8372"/>',
+    sources: [
+      { id: "WHE-FALL", text: "World History Encyclopedia, The Fall of Tenochtitlan: the city fell on 13 August 1521 (checked 21 Dec 2026).", url: "https://www.worldhistory.org/article/2028/the-fall-of-tenochtitlan/" }
+    ]
+  },
+  {
     id: "today", y: 2026, label: "Today", sub: "You are here", calendar: "2026", color: "#2f5fd0",
     icon: '<rect x="34" y="12" width="32" height="76" rx="7" fill="#1d2b3a"/><rect x="38" y="20" width="24" height="56" rx="2" fill="#8ec9e8"/><circle cx="50" cy="82" r="3" fill="#fbfbf4"/>',
     sources: []

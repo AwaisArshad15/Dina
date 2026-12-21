@@ -8,8 +8,8 @@ defTopic({
   title: "The Incas",
   status: "draft",
   sources: [
-    { id: "WHE-INCA", text: "World History Encyclopedia, Inca Civilization: the Inca civilisation flourished in ancient Peru between about 1400 and 1533 CE; the empire eventually extended from Quito in the north to Santiago in the south and was the largest empire in the Americas (checked 21 Dec 2026).", url: "https://www.worldhistory.org/Inca" },
-    { id: "NG-KIDS-INCA", text: "National Geographic Kids, Inca civilization: the capital was Cusco; Machu Picchu was ordered built around 1450; under Topa Inca Yupanqui the Inca ruled about 12 million people speaking about 30 languages; two main highways ran along the coast and the Andes, with tunnels, bridges and storehouses; Pizarro led about 180 Spanish (checked 21 Dec 2026).", url: "https://kids.nationalgeographic.com/history/article/inca-civilization" },
+    { id: "WHE-INCA", text: "World History Encyclopedia, Inca Civilization: the Inca civilisation flourished in ancient Peru between about 1400 and 1533 CE; the empire eventually extended from Quito in the north to Santiago in the south and was the largest empire in the Americas; it ruled about 10 million subjects who spoke over 30 languages; the quipu was a knotted-cord record that could hold decimal numbers up to 10,000; terraces expanded farmable land, especially for maize (checked 21 Dec 2026).", url: "https://www.worldhistory.org/Inca" },
+    { id: "NG-KIDS-INCA", text: "National Geographic Kids, Inca civilization: the capital was Cusco; Machu Picchu was ordered built around 1450; under Topa Inca Yupanqui the Inca ruled a very large population (population figures vary by source; see WHE-INCA); two main highways ran along the coast and the Andes, with tunnels, bridges and storehouses; Pizarro led about 180 Spanish (checked 21 Dec 2026).", url: "https://kids.nationalgeographic.com/history/article/inca-civilization" },
     { id: "SMART-INKA", text: "Smarthistory, Inka: roads (the Qhapaq Nan) were for official business; message runners were stationed at intervals along them; messages were encoded in knotted strings called quipu; knowledge of quipu is limited (checked 21 Dec 2026).", url: "https://smarthistory.org/?p=22265" },
     { id: "LUMEN-INCA", text: "Lumen Learning, The Inca People: terraced farms in the Andes let the Inca grow about seventy crops; crops included maize, quinoa, tomatoes and peanuts; quipus recorded taxes, goods and labour; the Inca also ate fish, guinea pigs and camelid meat; textiles were woven from llama and vicuna wool; Machu Picchu was built about 1450 using dry stone walls (checked 21 Dec 2026).", url: "https://courses.lumenlearning.com/tc3-boundless-worldhistory/chapter/the-inca/" },
     { id: "SI-INKA", text: "Smithsonian National Museum of the American Indian, Inka timeline: when the Spanish reached the empire in 1532, the Great Inka Road gave them easy access; the empire was already weakened by civil war and smallpox (checked 21 Dec 2026).", url: "https://americanindian.si.edu/nk360/inka-water/timeline/timeline.cshtml" },
@@ -23,8 +23,8 @@ defTopic({
         { say: "The Inca capital was Cusco. The empire stretched from Quito in the north to Santiago in the south. It was the largest empire in the Americas.", svg: incaMapSVG("The Inca Empire"),
           predict: P("What was the Inca capital?", ["Cusco", "Rome", "Giza"], 0, "The Inca capital was Cusco.") },
         { say: "Machu Picchu was ordered built around 1450. Here is the ribbon of time. Slide to the Inca and compare with Rome and the Maya.", draw: function (el) { return drawRibbon(el, { from: -3500, to: 2026, ids: ["giza", "rome", "chichen", "machu", "today"], focus: "machu" }); } },
-        { say: "At its height, the Inca ruled about 12 million people. They spoke about 30 different languages.", svg: incaMapSVG("Millions of people"),
-          predict: P("About how many people did the Inca rule?", ["About 12 million", "About 12 thousand", "About 12 hundred"], 0, "The Inca ruled about 12 million people.") }
+        { say: "At its height, the Inca ruled about 10 million people. They spoke over 30 different languages.", svg: incaMapSVG("Millions of people"),
+          predict: P("About how many people did the Inca rule?", ["About 10 million", "About 10 thousand", "About 10 hundred"], 0, "The Inca ruled about 10 million people.") }
       ],
       do: { engine: "explain", cfg: { title: "Where and when?", hint: "Look at the map and the ribbon.", cases: [
         { story: "Where the Inca lived.", slots: [
@@ -35,7 +35,7 @@ defTopic({
         { story: "How big was the empire?", slots: [
           SL("It was the largest empire in...", "the Americas", [["Asia", "place-swap"], ["Africa", "place-swap"]], "At that time."),
           SL("It stretched from Quito to...", "Santiago", [["Rome", "place-swap"], ["Giza", "place-swap"]], "North to south."),
-          SL("The people spoke...", "about 30 languages", [["one language", "overclaim"], ["no language", "overclaim"]], "Many different groups."),
+          SL("The people spoke...", "over 30 languages", [["one language", "overclaim"], ["no language", "overclaim"]], "Many different groups."),
           SL("Compared with the Romans, the Inca are...", "much newer", [["much older", "time-direction"], ["the same age", "time-direction"]], "Look at the ribbon.")] }
       ] } },
       quiz: [
@@ -43,7 +43,7 @@ defTopic({
         Q("What was the Inca capital?", "Cusco", [["Quito", "name-swap"], ["Rome", "place-swap"]], "The capital was Cusco.", "NG-KIDS-INCA"),
         Q("About when was Machu Picchu built?", "About 1450", [["About 1450 BC", "time-direction"], ["About 1950", "time-scale-small"]], "Machu Picchu was ordered built around 1450.", "NG-KIDS-INCA"),
         Q("Was the Inca empire the largest in the Americas?", "Yes, in its time", [["No, the smallest", "overclaim"], ["No, it was a village", "overclaim"]], "It was the largest empire in the Americas.", "WHE-INCA"),
-        Q("About how many people did the Inca rule?", "About 12 million", [["About 12 thousand", "time-scale-small"], ["About 12 billion", "time-scale-large"]], "About 12 million.", "NG-KIDS-INCA")
+        Q("About how many people did the Inca rule?", "About 10 million", [["About 10 thousand", "time-scale-small"], ["About 10 billion", "time-scale-large"]], "About 10 million.", "WHE-INCA")
       ]
     },
     {
@@ -113,7 +113,7 @@ defTopic({
       lesson: [
         { say: "Join it up. Terraces fed people high in the mountains. Roads linked the empire. Runners carried messages. Quipus kept the records.", svg: chainSVG(["Terraces feed the people", "Roads link the empire", "Runners carry messages", "Quipus keep records"]) },
         { say: "Machu Picchu was built with dry stone walls. The stones fit together without mortar, so tightly that a knife could not slide in between.", svg: terraceSVG("Dry stone walls") },
-        { say: "At its largest, about 12 million people spoke about 30 languages. Then, in 1532, the Spanish arrived. The empire fell.", svg: incaMapSVG("An empire ends") }
+        { say: "At its largest, about 10 million people spoke over 30 languages. Then, in 1532, the Spanish arrived. The empire fell.", svg: incaMapSVG("An empire ends") }
       ],
       do: { engine: "explain", cfg: { title: "Join it up", hint: "Think about food, roads and records.", cases: [
         { story: "How the empire worked.", slots: [
@@ -132,7 +132,7 @@ defTopic({
         Q("When did the Spanish arrive at the Inca Empire?", "1532", [["1032 BC", "time-direction"], ["1932", "time-scale-small"]], "The Spanish arrived in 1532.", "SI-INKA"),
         Q("What kind of walls did Machu Picchu have?", "Dry stone walls with no mortar", [["Glass walls", "material-guess"], ["Wooden walls", "material-guess"]], "The stones fit together tightly with no mortar.", "LUMEN-INCA"),
         Q("What carried messages along the Inca roads?", "Runners", [["Pilots", "time-direction"], ["Sailors", "time-direction"]], "Message runners were stationed at intervals.", "SMART-INKA", true),
-        Q("About how many languages were spoken in the empire?", "About 30", [["About 3", "time-scale-small"], ["About 3,000", "time-scale-large"]], "About 30 different languages.", "NG-KIDS-INCA")
+        Q("About how many languages were spoken in the empire?", "More than 30", [["About 3", "time-scale-small"], ["About 3,000", "time-scale-large"]], "More than 30 different languages.", "WHE-INCA")
       ]
     }
   ]

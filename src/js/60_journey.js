@@ -2,6 +2,15 @@
 // Every fact on a stop carries a source. Lessons for each stop are still to be written.
 const STOPS = [
   {
+    id: "dorset", topic: "his-deep", title: "Dinosaurs and deep time", place: "Jurassic Coast, England", lat: 50.62, lon: -2.25,
+    ago: 150000000, calendar: "about 150 million years ago", agoText: "about 150 million years ago",
+    arrive: "You have arrived on the Dorset coast, in England. It is about 150 million years ago, in the age of the dinosaurs. The rocks here were laid down over about 185 million years.",
+    sources: [
+      { id: "UNESCO-1029", text: "UNESCO World Heritage Centre, Dorset and East Devon Coast: the cliffs show about 185 million years of Earth's history (checked 21 Dec 2026).", url: "https://whc.unesco.org/en/list/1029/" },
+      { id: "NHM-PERIODS", text: "Natural History Museum, When did dinosaurs live: the Jurassic Period was 201 to 145 million years ago (checked 21 Dec 2026).", url: "https://www.nhm.ac.uk/discover/when-did-dinosaurs-live.html" }
+    ]
+  },
+  {
     id: "lascaux", topic: "his-early", title: "Early humans", place: "Lascaux, France", lat: 45.05, lon: 1.17,
     ago: 17000, calendar: "about 15,000 BC", agoText: "about 17,000 years ago",
     arrive: "You have arrived at the Lascaux cave in France. It is about 17,000 years ago, and early humans are painting animals on the walls.",
@@ -47,6 +56,14 @@ const STOPS = [
     ]
   },
   {
+    id: "greece", topic: "his-greece", title: "Ancient Greece", place: "Athens, Greece", lat: 37.97, lon: 23.73,
+    ago: 2450, calendar: "about 430 BC", agoText: "about 2,450 years ago",
+    arrive: "You have arrived in Athens, in Greece. It is about 2,450 years ago, and the Parthenon has just been finished on the hill above the city.",
+    sources: [
+      { id: "WHE-GREECE", text: "World History Encyclopedia, Greece: the Parthenon was built on the Acropolis in Athens from 447 to 432 BCE (checked 21 Dec 2026).", url: "https://www.worldhistory.org/greece/" }
+    ]
+  },
+  {
     id: "rome", topic: "his-rome", title: "Ancient Rome", place: "Rome, Italy", lat: 41.89, lon: 12.49,
     ago: 1950, calendar: "about AD 80", agoText: "about 1,950 years ago",
     arrive: "You have arrived in Rome, in Italy. It is about 1,950 years ago, and the great Colosseum has just opened.",
@@ -71,6 +88,14 @@ const STOPS = [
     sources: [
       { id: "NG-KIDS-INCA", text: "National Geographic Kids, Inca civilization: Machu Picchu was ordered built around 1450 (checked 21 Dec 2026).", url: "https://kids.nationalgeographic.com/history/article/inca-civilization" },
       { id: "WHE-INCA", text: "World History Encyclopedia, Inca Civilization: the Inca civilisation flourished in ancient Peru between about 1400 and 1533 CE (checked 21 Dec 2026).", url: "https://www.worldhistory.org/Inca" }
+    ]
+  },
+  {
+    id: "aztec", topic: "his-aztec", title: "The Aztecs", place: "Tenochtitlan, Mexico", lat: 19.43, lon: -99.13,
+    ago: 525, calendar: "about AD 1500", agoText: "about 525 years ago",
+    arrive: "You have arrived in Tenochtitlan, in Mexico. It is about 525 years ago, and the great island city is full of canals and floating gardens.",
+    sources: [
+      { id: "WHE-AZTEC", text: "World History Encyclopedia, Aztec Civilization: Tenochtitlan had at least 200,000 inhabitants by the early 16th century (checked 21 Dec 2026).", url: "https://www.worldhistory.org/Aztec_Empire/" }
     ]
   }
 ];

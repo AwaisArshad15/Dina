@@ -15,6 +15,7 @@ defTopic({
     { id: "MENTAL-LASCAUX", text: "Mental Floss, 12 facts about the Lascaux cave paintings: no one knows what the paintings mean; they date from roughly 17,000 years ago (secondary source; checked 21 Dec 2026).", url: "https://www.mentalfloss.com/art/lascaux-cave-paintings-facts" },
     { id: "OAK-PALEO", text: "Oak National Academy, The evidence of the Paleolithic Era (Year 3): many Paleolithic humans used stone tools often made of flint; hand axes are a main source of evidence; archaeologists think they were probably used to skin animals for clothing and strip branches for fire and shelter (checked 21 Dec 2026).", url: "https://www.thenational.academy/teachers/programmes/history-primary-ks2/units/stone-age-britain-and-ireland-what-do-archaeologists-think-they-know-about-it/lessons/the-evidence-of-the-paleolithic-era" },
     { id: "OAK-MESO", text: "Oak National Academy, Settlement during the Mesolithic Era (Year 3): hunter-gatherers ate wild animals, wild berries and nuts and needed flint to make tools (checked 21 Dec 2026).", url: "https://www.thenational.academy/teachers/programmes/history-primary-ks2/units/stone-age-britain-and-ireland-what-do-archaeologists-think-they-know-about-it/lessons/settlement-during-the-mesolithic-era" },
+    { id: "EH-CAVES", text: "English Heritage, Did cavemen actually live in caves: some early people probably used caves some of the time, and they cooked in them and painted on the walls; but most Stone Age people would not have lived in caves (checked 21 Dec 2026).", url: "https://www.english-heritage.org.uk/visit/inspire-me/blog/blog-posts/ask-expert-cavemen-actually-live-caves/" },
     { id: "TWINKL-STONE", text: "Twinkl teaching wiki, What is the Stone Age: Palaeolithic humans were hunters and gatherers who moved from place to place, lived in small groups, used caves or forests for shelter, made stone tools and cave paintings, and used animal skins for clothes (secondary source; checked 21 Dec 2026).", url: "https://www.twinkl.com/teaching-wiki/stone-age" }
   ],
   levels: [
@@ -52,7 +53,7 @@ defTopic({
       n: 2, think: "apply", skill: "hunter-gatherers",
       lesson: [
         { say: "Early humans were hunter-gatherers. They hunted animals and gathered wild food such as berries and nuts.", svg: caveSVG("fire", "Hunter-gatherers") },
-        { say: "They moved from place to place, in small groups. They used caves or forests for shelter, and animal skins for clothes.", svg: caveSVG("fire", "Shelter and fire"),
+        { say: "They moved from place to place, in small groups. Some used caves for shelter some of the time. Others sheltered elsewhere. They wore animal skins as clothes.", svg: caveSVG("fire", "Shelter and fire"),
           predict: P("What does hunter-gatherer mean?", ["Hunting animals and gathering wild food", "Growing crops in fields", "Buying food in shops"], 0, "Hunter-gatherers hunted wild animals and gathered wild food.") },
         { say: "They made tools from stone, often flint. A hand axe was probably used to skin animals and to strip branches.", svg: toolsSVG("Stone tools"),
           predict: P("What was flint used for?", ["Making stone tools", "Painting walls", "Making clothes from cotton"], 0, "Hunter-gatherers needed flint to make tools.") }
@@ -64,7 +65,7 @@ defTopic({
         Q("What is a hunter-gatherer?", "Someone who hunts animals and gathers wild food", [["Someone who grows crops", "use-guess"], ["Someone who builds castles", "use-guess"]], "Hunter-gatherers hunted and gathered wild food.", "TWINKL-STONE"),
         Q("What did hunter-gatherers eat?", "Wild animals, berries and nuts", [["Food from supermarkets", "time-direction"], ["Only bread", "use-guess"]], "They ate wild animals, wild berries and nuts.", "OAK-MESO"),
         Q("What did early humans often use to make tools?", "Flint", [["Plastic", "time-direction"], ["Paper", "time-direction"]], "Stone tools were often made of flint.", "OAK-PALEO"),
-        Q("Where might early humans shelter?", "In caves or forests", [["In skyscrapers", "time-direction"], ["In castles", "time-direction"]], "They used caves or forests for shelter.", "TWINKL-STONE"),
+        Q("Where might early humans shelter?", "Sometimes in caves, sometimes elsewhere", [["In skyscrapers", "time-direction"], ["In castles", "time-direction"]], "Some used caves some of the time. Others sheltered elsewhere.", "EH-CAVES"),
         Q("About when was the Lascaux cave painted?", "About 17,000 years ago", [["About 1,700 years ago", "time-scale-small"], ["About 1.7 million years ago", "time-scale-large"]], "The paintings are about 17,000 years old.", "MENTAL-LASCAUX", true)
       ]
     },
@@ -93,17 +94,17 @@ defTopic({
     {
       n: 4, think: "evidence", skill: "fix-the-claim",
       lesson: [
-        { say: "Time to check claims. People say early humans were cavemen. But early humans used caves or forests for shelter. Not every one lived in a cave.", svg: caveSVG("fire", "Caves or forests") },
+        { say: "Time to check claims. People say early humans were cavemen. But some used caves only some of the time. Most early people did not live in caves.", svg: caveSVG("fire", "Caves or forests") },
         { say: "Someone says humans and dinosaurs lived together. The evidence says no. Non-bird dinosaurs died out about 66 million years ago.", svg: gapSVG("A very big gap") },
         { say: "Someone says we know exactly why people painted the walls. We do not. A good historian says what the evidence shows, and what it does not.", svg: caveSVG("wall", "What do we know?") }
       ],
       do: { engine: "claim", cfg: { title: "Check the claim", questions: [
-        CL("Sam says: Early humans only ever lived in caves.", "Is Sam right?", "No. They used caves or forests for shelter", [["Yes. Only caves", "overclaim"], ["Yes. They had houses", "time-direction"]], "Early humans used caves or forests for shelter.", "TWINKL-STONE"),
+        CL("Sam says: Early humans only ever lived in caves.", "Is Sam right?", "No. Some used caves some of the time", [["Yes. Only caves", "overclaim"], ["Yes. They had houses", "time-direction"]], "Some used caves some of the time. Others sheltered elsewhere.", "EH-CAVES"),
         CL("Priya says: Humans and non-bird dinosaurs lived at the same time.", "Is Priya right?", "No. They lived millions of years apart", [["Yes. They lived side by side", "time-direction"], ["Yes. In France", "time-direction"]], "Non-bird dinosaurs died out about 66 million years ago.", "NHM-DINO"),
         CL("Leo says: We know for certain why Lascaux was painted.", "Is Leo right?", "No. Nobody knows for sure", [["Yes. It was decoration only", "overclaim"], ["Yes. It was a school", "overclaim"]], "No one knows what the paintings mean.", "MENTAL-LASCAUX")
       ] } },
       quiz: [
-        Q("Is it right to say all early humans lived in caves?", "No. Some used forests as well", [["Yes. All of them", "overclaim"], ["Yes. In castles", "time-direction"]], "They used caves or forests for shelter.", "TWINKL-STONE"),
+        Q("Is it right to say all early humans lived in caves?", "No. Some used caves, most did not", [["Yes. All of them", "overclaim"], ["Yes. In castles", "time-direction"]], "Some used caves some of the time. Others sheltered elsewhere.", "EH-CAVES"),
         Q("Did humans and non-bird dinosaurs live together?", "No. They were millions of years apart", [["Yes. In caves", "time-direction"], ["Yes. In forests", "time-direction"]], "The gap is more than 65 million years.", "NHM-DINO"),
         Q("What should a historian say about why Lascaux was painted?", "We do not know for sure", [["It was definitely a school", "overclaim"], ["It was definitely a shop", "overclaim"]], "Nobody knows what the paintings mean.", "MENTAL-LASCAUX"),
         Q("What do hand axes help archaeologists do?", "Learn how early humans lived", [["Learn about computers", "time-direction"], ["Learn about shops", "time-direction"]], "Hand axes are a main source of evidence for the Paleolithic.", "OAK-PALEO"),
@@ -114,7 +115,7 @@ defTopic({
       n: 5, think: "explain", skill: "life-as-a-system",
       lesson: [
         { say: "Let's join it all up. Early humans hunted and gathered wild food. Food moves, so people moved too, in small groups.", svg: chainSVG(["Wild food is spread out", "People move to find it", "Small groups travel together", "Tools and shelter go with them"]) },
-        { say: "They made tools from flint, used animal skins for clothes, and sheltered in caves or forests. Fire helped them cook and stay warm.", svg: toolsSVG("Tools, clothes, shelter") },
+        { say: "They made tools from flint, used animal skins for clothes, and some sheltered in caves some of the time. Fire helped them cook and stay warm.", svg: toolsSVG("Tools, clothes, shelter") },
         { say: "And they made art. At Lascaux, mineral paints covered the walls with animals. We still do not know exactly why.", svg: caveSVG("wall", "Art on the walls") }
       ],
       do: { engine: "explain", cfg: { title: "Join it up", hint: "Think about food, movement and tools.", cases: [
@@ -122,7 +123,7 @@ defTopic({
           SL("Hunter-gatherers got food by...", "hunting and gathering", [["growing crops", "use-guess"], ["shopping", "time-direction"]], "Wild food."),
           SL("Wild food is found in different places, so people...", "moved around", [["never moved", "overclaim"], ["lived in cities", "time-direction"]], "They were nomadic."),
           SL("They carried...", "tools made from stone", [["metal machines", "time-direction"], ["phones", "time-direction"]], "Often flint."),
-          SL("For shelter they used...", "caves or forests", [["tall towers", "time-direction"], ["castles", "time-direction"]], "Whatever the land offered.")] },
+          SL("For shelter some used...", "caves some of the time", [["tall towers", "time-direction"], ["castles", "time-direction"]], "Whatever the land offered.")] },
         { story: "What the evidence tells us.", slots: [
           SL("Hand axes are...", "evidence for how people lived", [["modern toys", "time-direction"], ["dinosaur bones", "mix-up"]], "Archaeologists study them."),
           SL("Cave paintings show...", "animals they saw", [["airports", "time-direction"], ["computers", "time-direction"]], "Mostly animals."),
