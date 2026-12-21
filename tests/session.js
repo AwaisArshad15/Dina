@@ -1,10 +1,11 @@
 const { newApp, check, summary, drive } = require("./helpers");
 
 (async () => {
-  const topicOf = (app) => app.dl.TOPICS[0];
+  const topicOf = (app) => app.dl.TOPICS.filter((x) => x.id === "sci4-states")[0];
 
   {
     const app = await newApp();
+    app.dl.only(["sci4-states"]);
     const t = topicOf(app);
     app.d.querySelector('[data-start="science"]').click();
     const seen = drive(app, t, "strong");
@@ -30,6 +31,7 @@ const { newApp, check, summary, drive } = require("./helpers");
   {
     // Strong player over six days: each level in turn, then the end message.
     const app = await newApp();
+    app.dl.only(["sci4-states"]);
     const t = topicOf(app);
     const kinds = {};
     for (let day = 1; day <= 6; day++) {
@@ -48,6 +50,7 @@ const { newApp, check, summary, drive } = require("./helpers");
 
   {
     const app = await newApp();
+    app.dl.only(["sci4-states"]);
     const t = topicOf(app);
     app.d.querySelector('[data-start="science"]').click();
     drive(app, t, "strong");
@@ -61,6 +64,7 @@ const { newApp, check, summary, drive } = require("./helpers");
 
   {
     const app = await newApp();
+    app.dl.only(["sci4-states"]);
     const t = topicOf(app);
     app.d.querySelector('[data-start="science"]').click();
     drive(app, t, "weak");
@@ -79,6 +83,26 @@ const { newApp, check, summary, drive } = require("./helpers");
     const app = await newApp();
     app.d.querySelector('[data-start="english"]').click();
     check("english opens its first topic", app.d.querySelector(".lh h2").textContent === "Fronted adverbials");
+  }
+
+  {
+    // Science rotates through a group of three topics: one level each, then back to the first.
+    const app = await newApp();
+    const ids = ["sci4-states", "sci4-changing", "sci4-watercycle"];
+    const tp = (id) => app.dl.TOPICS.filter((x) => x.id === id)[0];
+    const titles = ["Solids, liquids and gases", "Changing state", "The water cycle"];
+    for (let day = 0; day < 4; day++) {
+      app.dl.setToday("2099-10-0" + (day + 1));
+      app.dl.home();
+      app.d.querySelector('[data-start="science"]').click();
+      const want = ids[day % 3];
+      if (day === 3) check("science group: day 4 starts with a recall check on the first topic", app.d.querySelector(".lh h2").textContent === "Quick recall");
+      else check("science group: day " + (day + 1) + " plays " + titles[day % 3], app.d.querySelector(".lh h2").textContent === titles[day % 3]);
+      drive(app, tp(want), "strong");
+    }
+    const SG2 = app.dl.S();
+    check("science group: each topic was played once, the first now on level 2", SG2.topics["sci4-states"].lvl === 2 && SG2.topics["sci4-changing"].plays === 1 && SG2.topics["sci4-watercycle"].plays === 1, JSON.stringify(Object.keys(SG2.topics).map((k) => [k, SG2.topics[k].lvl, SG2.topics[k].plays])));
+    check("science group: no script errors", app.errors.length === 0, app.errors.join(" | "));
   }
 
   {

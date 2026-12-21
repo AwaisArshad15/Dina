@@ -7,5 +7,6 @@ window.__dl = {
   travel: function (id) { startJourney(id); },
   setToday: function (d) { TODAY_OVERRIDE = d; },
   home: function () { renderHome(); },
+  only: function (ids) { for (let i = TOPICS.length - 1; i >= 0; i--) if (ids.indexOf(TOPICS[i].id) < 0) TOPICS.splice(i, 1); },
   reset: function () { S = freshState(); saveState(); }
 };

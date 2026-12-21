@@ -1,5 +1,6 @@
 defTopic({
   id: "sci4-states",
+  group: "matter",
   subject: "science",
   year: 4,
   strand: "Materials",
