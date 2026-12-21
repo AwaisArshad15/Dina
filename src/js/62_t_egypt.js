@@ -75,30 +75,6 @@ function twoLandsSVG() {
 }
 
 
-function seasonsSVG(hi) {
-  const ink = "#1d2b3a";
-  const names = [["Akhet", "Flood"], ["Peret", "Growing"], ["Shemu", "Harvest"]];
-  const bg = ["#cfe8f4", "#e3efd2", "#f3e7bd"];
-  const art = [
-    '<rect x="0" y="52" width="120" height="30" fill="#5fb3e6"/><path d="M0 62Q15 54 30 62T60 62T90 62T120 62M0 74Q15 66 30 74T60 74T90 74T120 74" fill="none" stroke="#fbfbf4" stroke-width="3"/><path d="M0 82H120V92H0Z" fill="#6b4e1f"/>',
-    '<rect x="0" y="76" width="120" height="16" fill="#2b211c"/><path d="M60 76V50" stroke="#4f9a3a" stroke-width="4"/><path d="M60 62Q44 60 40 44Q56 44 60 62Z" fill="#6aa84f" stroke="' + ink + '" stroke-width="2"/><path d="M60 56Q76 54 80 38Q64 38 60 56Z" fill="#6aa84f" stroke="' + ink + '" stroke-width="2"/>',
-    '<rect x="0" y="76" width="120" height="16" fill="#9c7a52"/>' + [26, 60, 94].map(function (x) {
-      return '<path d="M' + x + ' 76V40" stroke="#b78a35" stroke-width="3"/><ellipse cx="' + x + '" cy="34" rx="6" ry="11" fill="#d8b23a" stroke="' + ink + '" stroke-width="2"/>';
-    }).join("")
-  ];
-  let out = '<svg viewBox="0 0 400 210" role="img" aria-label="The three Egyptian seasons: Akhet, Peret and Shemu">';
-  names.forEach(function (n, i) {
-    const x = 10 + i * 130;
-    const on = hi === i;
-    const dim = hi >= 0 && !on ? ' opacity=".45"' : "";
-    out += '<g transform="translate(' + x + ',14)"' + dim + '><rect x="0" y="0" width="120" height="150" rx="10" fill="' + bg[i] + '" stroke="' + (on ? "#f0b429" : ink) + '" stroke-width="' + (on ? 5 : 2.5) + '"/>' +
-      '<svg x="0" y="14" width="120" height="100" viewBox="0 0 120 100">' + art[i] + "</svg>" +
-      '<text class="svgt" x="60" y="124" text-anchor="middle" style="font-size:20px">' + n[0] + "</text>" +
-      '<text class="svgt" x="60" y="143" text-anchor="middle" style="font-size:15px">' + n[1] + "</text></g>";
-  });
-  return out + '<text class="svgt" x="200" y="190" text-anchor="middle" style="font-size:15px">Three seasons. Each had four months of 30 days.</text>' +
-    '<text class="svgt" x="200" y="206" text-anchor="middle" style="font-size:13px">Then five extra days finished the year.</text></svg>';
-}
 
 function nilometerSVG(frac, cap) {
   const ink = "#1d2b3a";
@@ -126,19 +102,6 @@ function nilometerSVG(frac, cap) {
 
 
 
-function evidenceSVG() {
-  const ink = "#1d2b3a";
-  const card = function (x, title, art) {
-    return '<g transform="translate(' + x + ',10)"><rect width="120" height="150" rx="10" fill="#fbfbf4" stroke="' + ink + '" stroke-width="2.5"/>' + art +
-      '<text class="svgt" x="60" y="128" text-anchor="middle" style="font-size:14px">' + title[0] + '</text><text class="svgt" x="60" y="144" text-anchor="middle" style="font-size:14px">' + title[1] + "</text></g>";
-  };
-  const tomb = '<rect x="14" y="20" width="92" height="64" fill="#e0b878"/><rect x="34" y="34" width="52" height="50" fill="#9c7a52" stroke="' + ink + '" stroke-width="2"/><circle cx="48" cy="66" r="6" fill="#fbfbf4" stroke="' + ink + '" stroke-width="2"/><path d="M54 68Q70 56 80 70" fill="none" stroke="#fbfbf4" stroke-width="4" stroke-linecap="round"/>';
-  const jars = '<path d="M30 40Q20 52 30 76H50Q60 52 50 40Z" fill="#c9774a" stroke="' + ink + '" stroke-width="2"/><rect x="34" y="32" width="12" height="8" fill="#c9774a" stroke="' + ink + '" stroke-width="2"/><path d="M68 44Q60 54 68 76H92Q100 54 92 44Z" fill="#c9774a" stroke="' + ink + '" stroke-width="2"/><ellipse cx="80" cy="44" rx="12" ry="4" fill="#9c5a34" stroke="' + ink + '" stroke-width="2"/><ellipse cx="60" cy="92" rx="24" ry="9" fill="#e8c26a" stroke="' + ink + '" stroke-width="2"/>';
-  const meat = '<ellipse cx="60" cy="56" rx="28" ry="18" fill="#e8c9b0" stroke="' + ink + '" stroke-width="2"/><circle cx="84" cy="46" r="9" fill="#e8c9b0" stroke="' + ink + '" stroke-width="2"/><path d="M42 72V88M54 74V90M70 74V90M80 70V86" stroke="' + ink + '" stroke-width="3"/>';
-  return '<svg viewBox="0 0 400 210" role="img" aria-label="Three finds from Giza: workers tombs, jars for bread and beer, and meat sent every day">' +
-    card(8, ["Tombs beside", "the pyramids"], tomb) + card(140, ["Jars for bread", "and beer"], jars) + card(272, ["Meat sent in", "every day"], meat) +
-    '<text class="svgt" x="200" y="194" text-anchor="middle" style="font-size:15px">Clues from Giza</text></svg>';
-}
 
 function mythEvidenceSVG() {
   const ink = "#1d2b3a";
@@ -154,24 +117,6 @@ function mythEvidenceSVG() {
     '<text class="svgt" x="200" y="202" text-anchor="middle" style="font-size:15px">Always check the story against the evidence</text></svg>';
 }
 
-function societyPyramidSVG(hi) {
-  const ink = "#1d2b3a";
-  const tiers = ["Pharaoh", "Vizier, governors", "Priests, scribes", "Craftspeople", "Farmers"];
-  const fills = ["#f0b429", "#7fc4b0", "#a8d8c8", "#c9e6dc", "#e2f2ec"];
-  const apex = 130, top0 = 14, th = 33;
-  const wd = function (y) { return 6 + (y - top0) * 0.7; };
-  let out = '<svg viewBox="0 0 400 210" role="img" aria-label="Ancient Egyptian society drawn as a pyramid with the pharaoh at the top and farmers at the bottom">';
-  tiers.forEach(function (t, i) {
-    const y1 = top0 + i * th, y2 = y1 + th;
-    const on = hi === i;
-    const dim = hi >= 0 && !on ? ' opacity=".5"' : "";
-    const pts = (apex - wd(y1)) + "," + y1 + " " + (apex + wd(y1)) + "," + y1 + " " + (apex + wd(y2)) + "," + y2 + " " + (apex - wd(y2)) + "," + y2;
-    out += '<g' + dim + '><polygon points="' + pts + '" fill="' + (on ? "#f0b429" : fills[i]) + '" stroke="' + ink + '" stroke-width="' + (on ? 3.5 : 2) + '" stroke-linejoin="round"/>' +
-      '<text class="svgt" x="262" y="' + Math.round(y1 + th / 2 + 5) + '" style="font-size:15px">' + t + "</text></g>";
-  });
-  out += '<text class="svgt" x="130" y="' + Math.round(top0 + 4 * th + th / 2 + 5) + '" text-anchor="middle" style="font-size:14px">Most people</text>';
-  return out + '<text class="svgt" x="200" y="206" text-anchor="middle" style="font-size:13px">A simple picture. Real life had more layers.</text></svg>';
-}
 
 defTopic({
   id: "his-egypt",

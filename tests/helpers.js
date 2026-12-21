@@ -159,6 +159,7 @@ function drive(app, topic, mode) {
         const pick = mode === "strong" ? opts.filter((o) => o.textContent === right)[0] : opts.filter((o) => o.textContent !== right)[0];
         pick.click();
       }
+      Array.from(d.querySelectorAll(".stage .pin")).forEach((pn) => pn.click());
       d.getElementById("nx").click();
       continue;
     }

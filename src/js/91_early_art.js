@@ -55,7 +55,7 @@ function huntGatherSVG(mode, cap) {
   if (mode !== "hunt") {
     const bx = mode === "gather" ? 150 : 270;
     o += '<g><ellipse cx="' + (bx + 40) + '" cy="150" rx="34" ry="22" fill="#4d8a4a" stroke="#1d2b3a" stroke-width="1.8"/>' + [[-16, -4], [0, -10], [14, -2], [-6, 8], [20, 10], [-22, 8]].map(function (d) { return '<circle cx="' + (bx + 40 + d[0]) + '" cy="' + (150 + d[1]) + '" r="3.6" fill="#8a2a5a" stroke="#1d2b3a" stroke-width="0.8"/>'; }).join("") + "</g>" +
-      kFigure(bx + 8, 190, 0.6, { robe: "#a8763e", trim: "#6b4a2f", item: "basket", pose: "hold", skin: "#8a5a3a" }) + kFigure(bx + 84, 192, 0.56, { robe: "#8a6a3a", trim: "#6b4a2f", item: "basket", pose: "hold", dir: -1, skin: "#9a6a42" }) + pill(Math.min(bx + 44, 296), 204, "Gather berries, nuts", 12);
+      kFigure(bx + 8, 190, 0.6, { robe: "#a8763e", trim: "#6b4a2f", item: "basket", pose: "hold", skin: "#8a5a3a" }) + kFigure(bx + 84, 192, 0.56, { robe: "#8a6a3a", trim: "#6b4a2f", item: "basket", pose: "hold", dir: -1, skin: "#9a6a42" }) + pill(Math.min(bx + 44, 290), 197, "Gather berries, nuts", 12);
   }
   return o + kCap(cap);
 }
@@ -76,9 +76,8 @@ function toolsSVG(cap) {
     kFigure(46, 190, 0.7, { robe: "#a8763e", trim: "#6b4a2f", pose: "hold", skin: "#8a5a3a" }) + '<g transform="translate(76,150)"><path d="M0 0L14 -6L20 6L6 12Z" fill="#8a909a" stroke="#1d2b3a" stroke-width="1.4"/></g>' +
     [[100, 162], [114, 170], [92, 176], [126, 160]].map(function (f) { return '<path d="M' + f[0] + " " + f[1] + "l6 -3l3 5l-6 3Z" + '" fill="#a8aeb6" stroke="#1d2b3a" stroke-width="1"/>'; }).join("") +
     '<g transform="translate(160,66)"><path d="M30 0C60 6 74 36 66 64C58 84 30 92 14 76C-4 56 4 12 30 0Z" fill="#9aa0a6" stroke="#1d2b3a" stroke-width="2.2"/><path d="M30 0C14 20 14 52 24 84M30 0C50 20 56 48 52 82" stroke="#6f757b" stroke-width="1.6" fill="none"/><path d="M18 20L40 26M16 44L44 50" stroke="#c4c9ce" stroke-width="2.4"/></g>' +
-    '<g transform="translate(262,52)"><path d="M18 0L36 52L18 64L0 52Z" fill="#9aa0a6" stroke="#1d2b3a" stroke-width="2.2"/><path d="M18 2V60" stroke="#6f757b" stroke-width="1.6"/><path d="M12 62H24V96H12Z" fill="#8a6a3a" stroke="#1d2b3a" stroke-width="2"/><path d="M10 70H26M10 78H26M10 86H26" stroke="#e8c48a" stroke-width="2"/></g>' +
-    '<g transform="translate(340,66) rotate(30)"><rect x="-2" y="0" width="4" height="64" rx="2" fill="#efe6d0" stroke="#1d2b3a" stroke-width="1.6"/><ellipse cx="0" cy="8" rx="1.6" ry="3" fill="#1d2b3a"/></g>' +
-    pill(205, 190, "Hand axe: skin animals, strip branches", 11) + pill(292, 134, "Flint spear tip", 11) + pill(354, 164, "Bone needle", 11);
+    '<g transform="translate(262,60)"><path d="M18 0L36 52L18 64L0 52Z" fill="#9aa0a6" stroke="#1d2b3a" stroke-width="2.2"/><path d="M18 2V60" stroke="#6f757b" stroke-width="1.6"/></g>' +
+    pill(205, 190, "Hand axe: skin animals, strip branches", 11) + pill(280, 134, "Another flint tool", 11);
   return o + kCap(cap);
 }
 

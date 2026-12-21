@@ -1,7 +1,9 @@
 function runLesson(topic, level, done, opts) {
   opts = opts || {};
   const sub = subjectById(topic.subject);
-  const beats = level.lesson;
+  const beats = level.lesson.concat(recapBeat(level.lesson));
+  const found = {};
+  let curGate = null;
   const answered = {};
   const res = { pRight: 0, pTotal: 0 };
   let i = 0, cleanup = null;
@@ -23,7 +25,7 @@ function runLesson(topic, level, done, opts) {
       '<button class="btn plain sm" id="lvn">Change voice</button><button class="btn plain sm" id="lv">Voice ' + (S.settings.voice ? "on" : "off") + '</button></header>' +
       '<div class="dots" aria-hidden="true">' + dots + '</div>' +
       '<div class="stage" id="stage"></div>' +
-      '<p class="cap" id="cap">' + esc(b.say) + '</p>' +
+      '<p class="cap" id="cap">' + esc(b.say) + '</p><div id="extra"></div>' +
       '<div id="pred"></div>' +
       '<nav class="nav"><button class="btn plain" id="bk"' + (i === 0 ? " disabled" : "") + '>Back</button>' +
       '<button class="btn plain" id="again">Hear it again</button>' +
@@ -35,6 +37,12 @@ function runLesson(topic, level, done, opts) {
     else if (b.draw) cleanup = b.draw(stage) || null;
 
     const nx = document.getElementById("nx");
+    const spots = b.spots || [];
+    found[i] = found[i] || {};
+    function spotsLeft() { return spots.filter(function (_, k) { return !found[i][k]; }).length; }
+    curGate = function () { nx.disabled = !!(b.predict && !answered[i]) || spotsLeft() > 0; };
+    renderExtras(b, stage, found[i], function () { curGate(); });
+    if (spots.length && spotsLeft() > 0) nx.disabled = true;
     if (b.predict && !answered[i]) {
       nx.disabled = true;
       showPrediction(b.predict, nx, b);
@@ -91,10 +99,78 @@ function runLesson(topic, level, done, opts) {
         ok ? sfx.good() : sfx.nope();
         document.getElementById("pfb").innerHTML = '<p class="why">' + (ok ? "Yes. " : "Good try. ") + esc(p.why) + "</p>";
         if (b.reveal) { if (cleanup) { cleanup(); cleanup = null; } document.getElementById("stage").innerHTML = b.reveal; }
-        nx.disabled = false;
+        if (curGate) curGate(); else nx.disabled = false;
       });
     });
   }
 
   render();
+}
+
+function renderExtras(b, stage, seen, onChange) {
+  const ex = document.getElementById("extra");
+  let h = "";
+  const spots = b.spots || [];
+  if (spots.length) {
+    stage.style.position = "relative";
+    stage.insertAdjacentHTML("beforeend", spots.map(function (sp, k) {
+      return '<button class="pin' + (seen[k] ? " seen" : "") + '" data-k="' + k + '" style="left:0;top:0" aria-label="Look closer ' + (k + 1) + '">' + (seen[k] ? "\u2713" : k + 1) + "</button>";
+    }).join(""));
+    h += '<p class="lookc" id="lookc"></p>';
+    const place = function () {
+      const svg = stage.querySelector("svg");
+      if (!svg || !stage.isConnected) { window.removeEventListener("resize", place); return; }
+      const r = svg.getBoundingClientRect(), sr = stage.getBoundingClientRect(), vb = svg.viewBox.baseVal;
+      const sc = Math.min(r.width / vb.width, r.height / vb.height);
+      const ox = r.left - sr.left + (r.width - vb.width * sc) / 2, oy = r.top - sr.top + (r.height - vb.height * sc) / 2;
+      Array.prototype.forEach.call(stage.querySelectorAll(".pin"), function (pin) {
+        const sp = spots[Number(pin.getAttribute("data-k"))];
+        const px = sp.fx != null ? sp.fx * vb.width : sp.x, py = sp.fy != null ? sp.fy * vb.height : sp.y;
+        pin.style.left = ox + px * sc + "px"; pin.style.top = oy + py * sc + "px";
+      });
+    };
+    window.addEventListener("resize", place);
+    setTimeout(place, 0);
+  }
+  if (b.fact) h += '<div class="fact"><b>Key fact</b><span>' + esc(b.fact) + "</span></div>";
+  if (b.words) h += '<div class="words"><b>Key words</b>' + b.words.map(function (w, k) { return '<button class="wd" data-w="' + k + '">' + esc(w[0]) + "</button>"; }).join("") + '<p class="wdef" id="wdef"></p></div>';
+  ex.innerHTML = h;
+  function count() { const n = spots.filter(function (_, k) { return seen[k]; }).length; return n; }
+  const lc = document.getElementById("lookc");
+  if (lc) lc.textContent = count() === spots.length ? "You found them all." : "Tap the numbers to look closer: " + count() + " of " + spots.length + " found.";
+  Array.prototype.forEach.call(stage.querySelectorAll(".pin"), function (pin) {
+    pin.addEventListener("click", function () {
+      const k = Number(pin.getAttribute("data-k"));
+      seen[k] = true;
+      pin.classList.add("seen"); pin.textContent = "\u2713";
+      sfx.good();
+      lc.innerHTML = "<b>" + esc(spots[k].label) + ".</b> " + esc(spots[k].text) + "<br><small>" + (count() === spots.length ? "You found them all." : count() + " of " + spots.length + " found.") + "</small>";
+      onChange();
+    });
+  });
+  Array.prototype.forEach.call(ex.querySelectorAll(".wd"), function (btn) {
+    btn.addEventListener("click", function () {
+      const w = b.words[Number(btn.getAttribute("data-w"))];
+      document.getElementById("wdef").innerHTML = "<b>" + esc(w[0]) + "</b>: " + esc(w[1]);
+    });
+  });
+}
+
+function recapBeat(lesson) {
+  const facts = [], words = [];
+  lesson.forEach(function (b) {
+    if (b.fact) facts.push(b.fact);
+    (b.words || []).forEach(function (w) { words.push(w); });
+    (b.spots || []).forEach(function (sp) { facts.push(sp.label + ": " + sp.text); });
+  });
+  if (!facts.length && !words.length) return [];
+  return [{
+    say: "Here is your journal page. Read it through, then try the challenge.",
+    draw: function (el) {
+      el.innerHTML = '<div class="journal"><h3>My journal page</h3>' +
+        (facts.length ? "<ul>" + facts.slice(0, 7).map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("") + "</ul>" : "") +
+        (words.length ? '<p class="jw"><b>Words:</b> ' + words.slice(0, 6).map(function (w) { return esc(w[0]) + " (" + esc(w[1]) + ")"; }).join("; ") + "</p>" : "") + "</div>";
+      return null;
+    }
+  }];
 }
