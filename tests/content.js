@@ -31,7 +31,7 @@ const { newApp, check, summary } = require("./helpers");
         }
       });
       const x = l.do;
-      check(lt + "has a game of a known kind", !!x && ["sort", "lab", "explain", "claim", "predict"].includes(x.engine));
+      check(lt + "has a game of a known kind", !!x && ["sort", "lab", "explain", "claim", "predict", "build"].includes(x.engine));
       if (x.engine === "sort") {
         const c = x.cfg;
         check(lt + "sort items all map to a bin", c.items.every((it) => c.bins.some((b) => b.id === it.bin)));
@@ -50,6 +50,14 @@ const { newApp, check, summary } = require("./helpers");
       }
       if (x.engine === "predict") {
         check(lt + "predict beats each have a valid prediction and a reveal", x.cfg.beats.every((b) => b.predict && b.reveal && b.predict.correct < b.predict.options.length));
+      }
+      if (x.engine === "build") {
+        const sig = (a) => a.slice().sort().join("|");
+        check(lt + "build rounds: every answer uses exactly the tiles given, and a prompt", x.cfg.rounds.every((rd) => !!rd.prompt && rd.answers.length >= 1 && rd.answers.every((a) => sig(a) === sig(rd.tiles))));
+      }
+      {
+        const seenQ = (global.__qa = global.__qa || {});
+        l.quiz.forEach((q) => { const k = t.id + "|" + q.q; if (seenQ[k] !== undefined && seenQ[k] !== q.a) check(lt + "question text is unique per answer: " + q.q, false); seenQ[k] = q.a; });
       }
       if (l.n > 1) check(lt + "quiz spirals back to earlier levels", l.quiz.some((q) => q.spiral));
       check(lt + "quiz has 4 or more questions", l.quiz.length >= 4);

@@ -28,7 +28,7 @@ function drive(app, topic, mode) {
   const d = app.d;
   const allQs = [];
   const allBeats = [];
-  const sorts = [], labs = [], explains = [];
+  const sorts = [], labs = [], explains = [], builds = [];
   topic.levels.forEach((l) => {
     l.quiz.forEach((q) => allQs.push(q));
     l.lesson.forEach((b) => allBeats.push(b));
@@ -38,8 +38,9 @@ function drive(app, topic, mode) {
     if (x.engine === "sort") sorts.push(x.cfg);
     if (x.engine === "lab") labs.push(x.cfg);
     if (x.engine === "explain") explains.push(x.cfg);
+    if (x.engine === "build") builds.push(x.cfg);
   });
-  const seen = { lessonBeats: 0, quizQs: 0, recall: false, sortDone: false, labDone: false, explainDone: false, claimQs: 0 };
+  const seen = { lessonBeats: 0, quizQs: 0, recall: false, sortDone: false, labDone: false, explainDone: false, claimQs: 0, buildDone: false, buildRounds: 0 };
   for (let step = 0; step < 600; step++) {
     if (d.querySelector(".soon")) return seen;
     if (d.querySelector(".qq")) {
@@ -52,6 +53,7 @@ function drive(app, topic, mode) {
       const pick = mode === "strong"
         ? opts.filter((o) => o.textContent === q.a)[0]
         : opts.filter((o) => o.textContent !== q.a)[0];
+      if (!pick) throw new Error('option not found for ' + qt + ' wanted ' + q.a + ' have ' + opts.map((o) => o.textContent).join(' / '));
       pick.click();
       if (title === "Check the claim") seen.claimQs++; else seen.quizQs++;
       d.getElementById("qn").click();
@@ -88,6 +90,24 @@ function drive(app, topic, mode) {
         d.querySelector('[data-class="' + m.bin + '"]').click();
       });
       seen.labDone = true;
+      continue;
+    }
+    if (d.querySelector(".built")) {
+      const prompt = d.querySelector(".story").textContent;
+      let rd = null;
+      builds.forEach((c) => c.rounds.forEach((k) => { if (k.prompt === prompt) rd = k; }));
+      if (!rd) throw new Error("build round not found: " + prompt);
+      const ans = rd.answers[0];
+      if (mode === "weak") {
+        const wrong = Array.from(d.querySelectorAll("[data-t]")).filter((b) => b.textContent !== ans[0])[0];
+        if (wrong) wrong.click();
+      }
+      ans.forEach((tok) => {
+        const b = Array.from(d.querySelectorAll("[data-t]")).filter((x) => x.textContent === tok && !x.disabled)[0];
+        if (!b) throw new Error("tile not found: " + tok);
+        b.click();
+      });
+      seen.buildDone = true; seen.buildRounds++;
       continue;
     }
     if (d.querySelector(".eslot .opts")) {

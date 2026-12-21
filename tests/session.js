@@ -78,7 +78,7 @@ const { newApp, check, summary, drive } = require("./helpers");
   {
     const app = await newApp();
     app.d.querySelector('[data-start="english"]').click();
-    check("subjects without content show the not-built page", /not built yet/.test(app.d.getElementById("app").textContent));
+    check("english opens its first topic", app.d.querySelector(".lh h2").textContent === "Fronted adverbials");
   }
 
   {
@@ -150,6 +150,24 @@ const { newApp, check, summary, drive } = require("./helpers");
       check(r.id + " six days: stars add up", SR.stars === expectStars, "stars=" + SR.stars + " want " + expectStars);
       app.d.getElementById("back").click();
     }
+    // English: Year 4 grammar topic, five levels over six days.
+    const ef = app.dl.TOPICS.filter((x) => x.id === "eng4-fronted")[0];
+    const seenF = {};
+    for (let day = 1; day <= 6; day++) {
+      app.dl.setToday("2099-08-0" + day);
+      app.dl.home();
+      app.d.querySelector('[data-start="english"]').click();
+      if (day === 1) check("english day 1: starts level 1 of fronted adverbials", app.d.querySelector(".lh h2").textContent === "Fronted adverbials");
+      seenF[day] = drive(app, ef, "strong");
+    }
+    const SG = app.dl.S();
+    check("english six days: sentences built on level 2 and level 5", seenF[2].buildRounds === 3 && seenF[5].buildRounds === 3, JSON.stringify(seenF));
+    check("english six days: all five levels finished", SG.topics["eng4-fronted"].lvl === 6, "lvl=" + SG.topics["eng4-fronted"].lvl);
+    const weakApp = await newApp();
+    weakApp.d.querySelector('[data-start="english"]').click();
+    const wk = drive(weakApp, weakApp.dl.TOPICS.filter((x) => x.id === "eng4-fronted")[0], "weak");
+    check("english weak player: wrong tiles are refused and the round still finishes", wk.quizQs === 5, JSON.stringify(wk));
+    app.d.getElementById("back").click();
     app.dl.STOPS.push(Object.assign({}, app.dl.STOPS.filter((x) => x.id === "maya")[0], { id: "teststop", topic: undefined, title: "Test stop" }));
     app.dl.travel("teststop");
     app.d.getElementById("lever").dispatchEvent(new app.w.KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
