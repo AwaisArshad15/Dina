@@ -217,6 +217,14 @@ const STOPS = [
     sources: [
       { id: "HRP-BANQ", text: "Historic Royal Palaces, Banqueting House: completed in 1622 and the site of Charles I's execution on 30 January 1649 (checked 22 Dec 2026).", url: "https://hrp.org.uk/banqueting-house/history-and-stories/the-story-of-banqueting-house/" }
     ]
+  },
+  {
+    id: "victorians", topic: "his-victorians", title: "Victorian Britain and the Industrial Revolution", place: "Hyde Park, London, England", lat: 51.5030, lon: -0.1700,
+    ago: 175, calendar: "1 May AD 1851", agoText: "about 175 years ago",
+    arrive: "You have arrived in Hyde Park, London, on 1 May 1851, about 175 years ago. A huge hall of iron and glass is opening for the Great Exhibition, and Queen Victoria is on the throne.",
+    sources: [
+      { id: "RCT-EXHIB", text: "Royal Collection Trust, Great Exhibition of 1851: it opened on 1 May 1851 in the building dubbed the Crystal Palace (checked 22 Dec 2026).", url: "https://www.rct.uk/group/381/content/explore/themes/great-exhibition-of-1851" }
+    ]
   }
 ];
 

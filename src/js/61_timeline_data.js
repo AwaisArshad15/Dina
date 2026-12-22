@@ -192,6 +192,13 @@ const TIMELINE = [
     ]
   },
   {
+    id: "victorians", y: 1851, label: "Great Exhibition, Crystal Palace", sub: "Hyde Park, London", calendar: "1 May AD 1851", color: "#17856b",
+    icon: '<path d="M18 70V50Q18 44 24 44H76Q82 44 82 50V70Z" fill="#dff0f7" stroke="#1d2b3a" stroke-width="3"/><path d="M36 44V30Q36 18 50 18Q64 18 64 30V44" fill="#dff0f7" stroke="#1d2b3a" stroke-width="3"/><path d="M30 44V70M42 44V70M54 44V70M66 44V70" stroke="#6a8fa6" stroke-width="2"/>',
+    sources: [
+      { id: "RCT-EXHIB", text: "Royal Collection Trust, Great Exhibition of 1851: it opened on 1 May 1851 (checked 22 Dec 2026).", url: "https://www.rct.uk/group/381/content/explore/themes/great-exhibition-of-1851" }
+    ]
+  },
+  {
     id: "today", y: 2026, label: "Today", sub: "You are here", calendar: "2026", color: "#2f5fd0",
     icon: '<rect x="34" y="12" width="32" height="76" rx="7" fill="#1d2b3a"/><rect x="38" y="20" width="24" height="56" rx="2" fill="#8ec9e8"/><circle cx="50" cy="82" r="3" fill="#fbfbf4"/>',
     sources: []
