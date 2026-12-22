@@ -80,12 +80,44 @@ const STOPS = [
     ]
   },
   {
+    id: "terracotta", topic: "his-china", title: "Zhou to Han China", place: "Lintong, near Xi'an, China", lat: 34.38, lon: 109.27,
+    ago: 2230, calendar: "about 210 BC", agoText: "about 2,230 years ago",
+    arrive: "You have arrived near Xi'an in north China, about 2,230 years ago. Workers are burying a great army of clay beside the first emperor's tomb.",
+    sources: [
+      { id: "WIKI-TERRA", text: "Wikipedia, Terracotta Army: work on the mausoleum began in 246 BC and the army was buried around 210 to 209 BC (checked 22 Dec 2026).", url: "https://en.wikipedia.org/wiki/Terracotta_Army" }
+    ]
+  },
+  {
     id: "rome", topic: "his-rome", title: "Ancient Rome", place: "Rome, Italy", lat: 41.89, lon: 12.49,
     ago: 1950, calendar: "about AD 80", agoText: "about 1,950 years ago",
     arrive: "You have arrived in Rome, in Italy. It is about 1,950 years ago, and the great Colosseum has just opened.",
     sources: [
       { id: "WHE-ROME-TL", text: "World History Encyclopedia, Rome timeline: the Colosseum was officially opened by Titus in 80 CE (checked 21 Dec 2026).", url: "https://www.worldhistory.org/timeline/Rome/" },
       { id: "NC-KS2-HIS", text: "National Curriculum in England, history, key stage 2: the Roman Empire and its impact on Britain (checked 21 Dec 2026).", url: "https://www.gov.uk/government/publications/national-curriculum-in-england-history-programmes-of-study/national-curriculum-in-england-history-programmes-of-study" }
+    ]
+  },
+  {
+    id: "suttonhoo", topic: "his-anglosaxon", title: "The Anglo-Saxons", place: "Sutton Hoo, Suffolk", lat: 52.09, lon: 1.34,
+    ago: 1400, calendar: "about AD 625", agoText: "about 1,400 years ago",
+    arrive: "You have arrived beside the river Deben in Suffolk, about 1,400 years ago. A great ship lies in a pit, ready for a king's burial.",
+    sources: [
+      { id: "WIKI-SUTTON", text: "Wikipedia, Sutton Hoo: near Woodbridge, Suffolk, on the Deben estuary, the burial dated debatably to the 620s with coins pointing to 610 to 635 (checked 22 Dec 2026).", url: "https://en.wikipedia.org/wiki/Sutton_Hoo" }
+    ]
+  },
+  {
+    id: "baghdad", topic: "his-baghdad", title: "Abbasid Baghdad", place: "Baghdad, Iraq", lat: 33.34, lon: 44.34,
+    ago: 1200, calendar: "about AD 800", agoText: "about 1,200 years ago",
+    arrive: "You have arrived beside the river Tigris in Iraq, about 1,200 years ago. Boats unload below a great round city, the capital of the Abbasid caliphs.",
+    sources: [
+      { id: "WIKI-BAGHDAD", text: "Wikipedia, Baghdad: founded 30 July 762 by Caliph al-Mansur on the Tigris (checked 22 Dec 2026).", url: "https://en.wikipedia.org/wiki/Baghdad" }
+    ]
+  },
+  {
+    id: "lindisfarne", topic: "his-vikings", title: "The Vikings", place: "Jorvik, now York, England", lat: 53.96, lon: -1.08,
+    ago: 1100, calendar: "about AD 900", agoText: "about 1,100 years ago",
+    arrive: "You have arrived in Jorvik, the Viking name for York, about 1,100 years ago. Timber houses stand beside a river where longships tie up.",
+    sources: [
+      { id: "WIKI-JORVIK", text: "Wikipedia, Jorvik Viking Centre: excavation at Coppergate, York, 1976 to 1981, with timber buildings from around 900 AD (checked 22 Dec 2026).", url: "https://en.wikipedia.org/wiki/Jorvik_Viking_Centre" }
     ]
   },
   {
@@ -98,6 +130,14 @@ const STOPS = [
     ]
   },
   {
+    id: "heian", topic: "his-japan", title: "Early Japan", place: "Heian-kyo, now Kyoto, Japan", lat: 35.01, lon: 135.77,
+    ago: 1025, calendar: "about AD 1000", agoText: "about 1,025 years ago",
+    arrive: "You have arrived in Heian-kyo, now called Kyoto, about 1,025 years ago. Poets and calligraphers fill the court, and a long story is being written.",
+    sources: [
+      { id: "WIKI-HEIAN", text: "Wikipedia, Heian period: 794 to 1185; the capital moved to Heian-kyo in 794 and The Tale of Genji was written in 1000 to 1008 (checked 22 Dec 2026).", url: "https://en.wikipedia.org/wiki/Heian_period" }
+    ]
+  },
+  {
     id: "inca", topic: "his-inca", title: "The Incas", place: "Machu Picchu, Peru", lat: -13.16, lon: -72.55,
     ago: 575, calendar: "about AD 1450", agoText: "about 575 years ago",
     arrive: "You have arrived at Machu Picchu, in Peru. It is about 575 years ago, and the Inca are building a city in the clouds.",
@@ -107,11 +147,27 @@ const STOPS = [
     ]
   },
   {
+    id: "benin", topic: "his-benin", title: "The Kingdom of Benin", place: "Edo, now Benin City, Nigeria", lat: 6.34, lon: 5.63,
+    ago: 550, calendar: "about AD 1470", agoText: "about 550 years ago",
+    arrive: "You have arrived in the city of Edo, in what is now southern Nigeria, about 550 years ago. A great earth wall and a deep moat ring the capital of the Obas.",
+    sources: [
+      { id: "WIKI-BENIN", text: "Wikipedia, Kingdom of Benin: capital Edo, now Benin City, southern Nigeria; Ewuare came to power in 1440 and around 1470 the capital was renamed Edo (checked 22 Dec 2026).", url: "https://en.wikipedia.org/wiki/Kingdom_of_Benin" }
+    ]
+  },
+  {
     id: "aztec", topic: "his-aztec", title: "The Aztecs", place: "Tenochtitlan, Mexico", lat: 19.43, lon: -99.13,
     ago: 525, calendar: "about AD 1500", agoText: "about 525 years ago",
     arrive: "You have arrived in Tenochtitlan, in Mexico. It is about 525 years ago, and the great island city is full of canals and floating gardens.",
     sources: [
       { id: "WHE-AZTEC", text: "World History Encyclopedia, Aztec Civilization: Tenochtitlan had at least 200,000 inhabitants by the early 16th century (checked 21 Dec 2026).", url: "https://www.worldhistory.org/Aztec_Empire/" }
+    ]
+  },
+  {
+    id: "moscow", topic: "his-russia", title: "Russia: Rus to Catherine", place: "Moscow, Russia", lat: 55.75, lon: 37.62,
+    ago: 480, calendar: "AD 1547", agoText: "about 480 years ago",
+    arrive: "You have arrived in Moscow on 16 January 1547, about 480 years ago. A young ruler named Ivan is being crowned the first Tsar of all Russia.",
+    sources: [
+      { id: "WIKI-IVAN", text: "Wikipedia, Ivan the Terrible: crowned first Tsar of all Russia on 16 January 1547 (checked 22 Dec 2026).", url: "https://en.wikipedia.org/wiki/Ivan_the_Terrible" }
     ]
   }
 ];

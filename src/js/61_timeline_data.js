@@ -51,6 +51,27 @@ const TIMELINE = [
     ]
   },
   {
+    id: "suttonhoo", y: 625, label: "Sutton Hoo ship burial", sub: "Suffolk, England", calendar: "about AD 625", color: "#8a4a9e",
+    icon: '<path d="M14 58Q50 90 86 58L80 48Q50 70 20 48Z" fill="#8a6a3a" stroke="#1d2b3a" stroke-width="3"/><path d="M14 58L8 38M86 58L92 38" stroke="#1d2b3a" stroke-width="3"/>',
+    sources: [
+      { id: "WIKI-SUTTON", text: "Wikipedia, Sutton Hoo: the burial is dated debatably to the third decade of the 7th century (checked 22 Dec 2026).", url: "https://en.wikipedia.org/wiki/Sutton_Hoo" }
+    ]
+  },
+  {
+    id: "baghdad", y: 762, label: "Baghdad founded", sub: "Iraq", calendar: "AD 762", color: "#2f8a7a",
+    icon: '<circle cx="50" cy="50" r="34" fill="#efe4c6" stroke="#1d2b3a" stroke-width="4"/><path d="M34 54Q50 26 66 54Z" fill="#2f8a7a"/><rect x="36" y="54" width="28" height="18" fill="#d7c08a"/>',
+    sources: [
+      { id: "WIKI-BAGHDAD", text: "Wikipedia, Baghdad: founded 30 July 762 (checked 22 Dec 2026).", url: "https://en.wikipedia.org/wiki/Baghdad" }
+    ]
+  },
+  {
+    id: "lindisfarne", y: 793, label: "Vikings raid Lindisfarne", sub: "Northumberland, England", calendar: "8 June AD 793", color: "#2f5fd0",
+    icon: '<path d="M10 62Q50 92 90 62L84 52Q50 74 16 52Z" fill="#9c6a34" stroke="#1d2b3a" stroke-width="3"/><path d="M10 62Q-2 46 8 28" fill="none" stroke="#1d2b3a" stroke-width="3"/><path d="M50 52V20L78 38Z" fill="#efe4c6" stroke="#1d2b3a" stroke-width="2"/>',
+    sources: [
+      { id: "WIKI-VIKAGE", text: "Wikipedia, Viking Age: the Lindisfarne raid of 8 June 793 is called the beginning (checked 22 Dec 2026).", url: "https://en.wikipedia.org/wiki/Viking_Age" }
+    ]
+  },
+  {
     id: "chichen", y: 900, label: "Chichén Itzá, Maya city", sub: "The Maya", calendar: "about AD 900", color: "#c8761f",
     icon: '<rect x="12" y="68" width="76" height="16" fill="#c9c2b2"/><rect x="24" y="52" width="52" height="16" fill="#b9b2a2"/><rect x="36" y="36" width="28" height="16" fill="#a9a292"/><rect x="42" y="22" width="16" height="14" fill="#8f8878"/>',
     sources: [
@@ -66,10 +87,24 @@ const TIMELINE = [
     ]
   },
   {
+    id: "terracotta", y: -210, label: "Terracotta Army buried", sub: "Near Xi'an, China", calendar: "about 210 BC", color: "#c8432f",
+    icon: '<circle cx="50" cy="30" r="14" fill="#c58a60" stroke="#1d2b3a" stroke-width="3"/><rect x="34" y="46" width="32" height="40" rx="8" fill="#b0714a" stroke="#1d2b3a" stroke-width="3"/>',
+    sources: [
+      { id: "WIKI-TERRA", text: "Wikipedia, Terracotta Army: the army was buried around 210 to 209 BC (checked 22 Dec 2026).", url: "https://en.wikipedia.org/wiki/Terracotta_Army" }
+    ]
+  },
+  {
     id: "rome", y: 80, label: "The Colosseum opens, Rome", sub: "Ancient Rome", calendar: "AD 80", color: "#c8761f",
     icon: '<rect x="8" y="40" width="84" height="44" fill="#d8c9a4"/><path d="M18 84V62Q28 48 38 62V84M42 84V62Q52 48 62 62V84M66 84V62Q76 48 86 62V84" fill="#6b5f55"/>',
     sources: [
       { id: "WHE-ROME-TL", text: "World History Encyclopedia, Rome timeline: the Colosseum was officially opened by Titus in 80 CE (checked 21 Dec 2026).", url: "https://www.worldhistory.org/timeline/Rome/" }
+    ]
+  },
+  {
+    id: "heian", y: 1000, label: "The Tale of Genji, Heian court", sub: "Kyoto, Japan", calendar: "about AD 1000", color: "#8a4a9e",
+    icon: '<rect x="26" y="20" width="48" height="64" rx="4" fill="#fbf6e4" stroke="#1d2b3a" stroke-width="3"/><path d="M34 36H66M34 48H66M34 60H58" stroke="#1d2b3a" stroke-width="3"/>',
+    sources: [
+      { id: "WIKI-HEIAN", text: "Wikipedia, Heian period: Murasaki Shikibu wrote The Tale of Genji in 1000 to 1008 (checked 22 Dec 2026).", url: "https://en.wikipedia.org/wiki/Heian_period" }
     ]
   },
   {
@@ -87,6 +122,13 @@ const TIMELINE = [
     ]
   },
   {
+    id: "benin", y: 1440, label: "Ewuare of Benin", sub: "Southern Nigeria", calendar: "AD 1440", color: "#8a4a9e",
+    icon: '<circle cx="50" cy="52" r="34" fill="#d8c79a" stroke="#1d2b3a" stroke-width="4"/><rect x="34" y="40" width="32" height="26" fill="#c9a06a"/><path d="M30 42L50 22L70 42Z" fill="#b8793a"/>',
+    sources: [
+      { id: "WIKI-BENIN", text: "Wikipedia, Kingdom of Benin: Ewuare came to power in 1440 (checked 22 Dec 2026).", url: "https://en.wikipedia.org/wiki/Kingdom_of_Benin" }
+    ]
+  },
+  {
     id: "tenoch", y: 1345, label: "Tenochtitlan founded", sub: "The Aztecs", calendar: "about AD 1345", color: "#c8761f",
     icon: '<ellipse cx="50" cy="70" rx="44" ry="16" fill="#7cc2e0"/><rect x="30" y="46" width="40" height="24" rx="3" fill="#d8c9a4"/><path d="M36 46L44 30L52 46ZM52 46L62 26L72 46Z" fill="#c8761f"/>',
     sources: [
@@ -98,6 +140,13 @@ const TIMELINE = [
     icon: '<ellipse cx="50" cy="72" rx="44" ry="14" fill="#7cc2e0"/><path d="M26 66L36 46L50 62L62 40L76 66Z" fill="#8b8372"/>',
     sources: [
       { id: "WHE-FALL", text: "World History Encyclopedia, The Fall of Tenochtitlan: the city fell on 13 August 1521 (checked 21 Dec 2026).", url: "https://www.worldhistory.org/article/2028/the-fall-of-tenochtitlan/" }
+    ]
+  },
+  {
+    id: "moscow", y: 1547, label: "Ivan crowned first Tsar, Moscow", sub: "Russia", calendar: "16 January AD 1547", color: "#c8432f",
+    icon: '<path d="M50 14Q30 34 34 46H66Q70 34 50 14Z" fill="#c8432f" stroke="#1d2b3a" stroke-width="3"/><rect x="34" y="46" width="32" height="38" fill="#e9dcc0" stroke="#1d2b3a" stroke-width="3"/>',
+    sources: [
+      { id: "WIKI-IVAN", text: "Wikipedia, Ivan the Terrible: crowned first Tsar of all Russia on 16 January 1547 (checked 22 Dec 2026).", url: "https://en.wikipedia.org/wiki/Ivan_the_Terrible" }
     ]
   },
   {
