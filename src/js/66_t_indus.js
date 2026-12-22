@@ -6,7 +6,7 @@ defTopic({
   year: 4,
   strand: "Earliest civilisations",
   title: "The Indus Valley",
-  status: "draft",
+  status: "complete",
   sources: [
     { id: "NC-Y56-HIS", text: "National Curriculum in England, history, key stage 2: the Indus Valley is one of four depth-study options for the achievements of the earliest civilisations (checked 21 Dec 2026).", url: "https://www.gov.uk/government/publications/national-curriculum-in-england-history-programmes-of-study/national-curriculum-in-england-history-programmes-of-study" },
     { id: "NG-INDUS", text: "National Geographic Education, Life in ancient cities: the Indus civilisation lay in what is now Pakistan and northwest India, along the flood plain of the Indus River; Harappa and Mohenjo-daro each held about 40,000 people; each city had a citadel on a mound and a lower town; the Great Bath and a granary stood on the citadel; the script has not been deciphered (checked 21 Dec 2026).", url: "https://www.nationalgeographic.org/article/life-ancient-cities/7th-grade" },

@@ -159,7 +159,7 @@ const { newApp, check, summary, drive } = require("./helpers");
     SF.topics["his-egypt"].lvl = eg.levels.length + 1; SF.topics["his-egypt"].verify = null; // the later levels are covered by tests/content.js and tests/motion.py
     (app.d.getElementById("back") || app.d.getElementById("home")).click();
     const rest = [
-      { id: "his-indus", title: "The Indus Valley", month: "04", gates: (n) => n[2].sortDone && n[3].lessonBeats >= 5 && n[4].claimQs === 3 && n[5].explainDone },
+      { id: "his-indus", title: "The Indus Valley", month: "04", long: true, gates: (n) => n[2].sortDone && n[3].lessonBeats >= 5 && n[4].claimQs === 3 && n[5].explainDone },
       { id: "his-sumer", title: "Ancient Sumer", month: "05", long: true, gates: (n) => n[2].sortDone && n[3].lessonBeats >= 4 && n[4].claimQs === 3 && n[5].explainDone },
       { id: "his-shang", title: "Shang China", month: "06", gates: (n) => n[2].sortDone && n[3].lessonBeats >= 4 && n[4].claimQs === 3 && n[5].explainDone },
       { id: "his-maya", title: "The Maya", month: "07", gates: (n) => n[2].sortDone && n[3].lessonBeats >= 6 && n[4].claimQs === 3 && n[5].explainDone },
