@@ -48,7 +48,8 @@ function topicThumb(topicId) {
       "sci4-watercycle": function () { return waterCycleSVG("all", ""); },
       "eng4-fronted": function () { return sentenceSVG([{ t: "Suddenly", k: "adv" }, { t: ",", k: "comma" }, { t: "the" }, { t: "door" }, { t: "opened" }], "Fronted adverbials"); },
       "eng4-prefixes": function () { return wordSVG("un", "happy", "Prefixes"); },
-      "geo-mapskills": function () { return gmGridSVG("Map skills", 2, [18, 50]); }
+      "geo-mapskills": function () { return gmGridSVG("Map skills", 2, [18, 50]); },
+      "geo-equator": function () { return geGlobeSVG("The Equator", 2); }
     };
     return m[topicId] ? stripCap(m[topicId]()).replace("<svg ", '<svg aria-hidden="true" ') : "";
   } catch (e) { return ""; }
