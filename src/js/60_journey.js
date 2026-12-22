@@ -219,6 +219,14 @@ const STOPS = [
     ]
   },
   {
+    id: "crime", topic: "his-crime", title: "Crime and punishment", place: "Great Scotland Yard, Whitehall, London, England", lat: 51.5066, lon: -0.1263,
+    ago: 197, calendar: "29 September AD 1829", agoText: "about 197 years ago",
+    arrive: "You have arrived at Great Scotland Yard in Whitehall, London, about 197 years ago. The first police officers are starting work.",
+    sources: [
+      { id: "TNA-PEEL", text: "The National Archives, Peel's police: the Metropolitan Police was established on 29 September 1829 (checked 22 Dec 2026).", url: "https://blog.nationalarchives.gov.uk/peels-police-raw-lobsters-blue-devils/" }
+    ]
+  },
+  {
     id: "victorians", topic: "his-victorians", title: "Victorian Britain and the Industrial Revolution", place: "Hyde Park, London, England", lat: 51.5030, lon: -0.1700,
     ago: 175, calendar: "1 May AD 1851", agoText: "about 175 years ago",
     arrive: "You have arrived in Hyde Park, London, on 1 May 1851, about 175 years ago. A huge hall of iron and glass is opening for the Great Exhibition, and Queen Victoria is on the throne.",

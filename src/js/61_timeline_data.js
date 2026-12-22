@@ -192,6 +192,13 @@ const TIMELINE = [
     ]
   },
   {
+    id: "crime", y: 1829, label: "The first police, Scotland Yard", sub: "Whitehall, London", calendar: "29 September AD 1829", color: "#8a4a9e",
+    icon: '<rect x="38" y="46" width="24" height="34" rx="5" fill="#2f4a7a" stroke="#1d2b3a" stroke-width="3"/><circle cx="50" cy="36" r="9" fill="#f0c9a0" stroke="#1d2b3a" stroke-width="3"/><rect x="42" y="14" width="16" height="16" fill="#1d2b3a"/><rect x="38" y="28" width="24" height="4" rx="2" fill="#1d2b3a"/>',
+    sources: [
+      { id: "TNA-PEEL", text: "The National Archives, Peel's police: the Metropolitan Police was established on 29 September 1829 (checked 22 Dec 2026).", url: "https://blog.nationalarchives.gov.uk/peels-police-raw-lobsters-blue-devils/" }
+    ]
+  },
+  {
     id: "victorians", y: 1851, label: "Great Exhibition, Crystal Palace", sub: "Hyde Park, London", calendar: "1 May AD 1851", color: "#17856b",
     icon: '<path d="M18 70V50Q18 44 24 44H76Q82 44 82 50V70Z" fill="#dff0f7" stroke="#1d2b3a" stroke-width="3"/><path d="M36 44V30Q36 18 50 18Q64 18 64 30V44" fill="#dff0f7" stroke="#1d2b3a" stroke-width="3"/><path d="M30 44V70M42 44V70M54 44V70M66 44V70" stroke="#6a8fa6" stroke-width="2"/>',
     sources: [
