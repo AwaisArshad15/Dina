@@ -77,28 +77,49 @@ function twoLandsSVG() {
 
 
 
+function grainTaxSVG() {
+  const ink = "#1d2b3a";
+  let s = kScene("Farmers paying tax in grain", "#f8e6b8", "#fdf3d8").replace("</svg>", "") + kSun(354, 50, 14) + kHills(140, 3, 4, "#ecd49a");
+  s += '<rect x="0" y="150" width="400" height="60" fill="#e8d9b0"/><path d="M0 150H400" stroke="#b9a373" stroke-width="2"/>';
+  s += '<rect x="196" y="116" width="86" height="8" rx="2" fill="#a47a48" stroke="' + ink + '" stroke-width="1.6"/><path d="M204 124V150M274 124V150" stroke="#7a5a3a" stroke-width="4"/>';
+  s += '<rect x="220" y="104" width="26" height="12" rx="2" fill="#fbfbf4" stroke="' + ink + '" stroke-width="1.4"/><path d="M224 108H242M224 112H238" stroke="' + ink + '" stroke-width="1" opacity=".5"/>';
+  s += kFigure(316, 150, 0.8, { dir: -1, hat: "cap", hatCol: "#f2ead6", pose: "hold", robe: "#f2ead6" });
+  for (let i = 0; i < 4; i++) {
+    const x = 56 + (i % 2) * 34, y = 150 - Math.floor(i / 2) * 26;
+    s += '<g data-seq="' + i + '/4" data-rise="14" data-ms="700"><path d="M' + (x - 14) + " " + (y) + "Q" + (x - 17) + " " + (y - 22) + " " + x + " " + (y - 26) + "Q" + (x + 17) + " " + (y - 22) + " " + (x + 14) + " " + y + 'Z" fill="#d8b46a" stroke="' + ink + '" stroke-width="1.8"/><path d="M' + (x - 6) + " " + (y - 25) + "H" + (x + 6) + '" stroke="' + ink + '" stroke-width="2.4"/></g>';
+  }
+  s += kFigure(150, 150, 0.8, { dir: 1, item: "basket", pose: "hold", walk: 24, walkMs: 1600 });
+  s += '<text class="svgt" x="104" y="196" text-anchor="middle" style="font-size:14px">Sacks of grain</text><text class="svgt" x="318" y="196" text-anchor="middle" style="font-size:14px">A scribe writes it down</text>';
+  return s + kCap("Tax paid in grain");
+}
+
 function nilometerSVG(frac, cap) {
   const ink = "#1d2b3a";
-  const top = 36, bot = 190, h = bot - top;
+  const top = 64, bot = 190, h = bot - top;
   const wy = Math.round(bot - frac * h);
   const goodY = Math.round(bot - 0.6 * h);
+  let s = kScene(cap, "#cfe8f3", "#eaf4f8").replace("</svg>", "");
+  s += '<rect x="290" y="' + top + '" width="110" height="' + (210 - top) + '" fill="#e8d9b0"/><path d="M290 ' + top + 'H400" stroke="#b9a373" stroke-width="3"/>';
+  let steps = "";
+  for (let k = 0; k < 6; k++) steps += '<rect x="' + (250 - 11 * (k + 1)) + '" y="' + (top + 22 * (k + 1)) + '" width="' + (11 * (k + 1)) + '" height="' + (22) + '" fill="#c9b78a" stroke="' + ink + '" stroke-width="1.5"/>';
+  s += '<rect x="150" y="' + top + '" width="100" height="' + h + '" fill="#4b4338"/>' + steps;
+  s += '<g data-grow="0.04" data-bx="0" data-by="' + bot + '" data-delay="900" data-ms="2200"><rect x="0" y="' + wy + '" width="250" height="' + (bot - wy) + '" fill="#5fb3e6" opacity="0.88"/><path d="M0 ' + wy + 'Q20 ' + (wy - 4) + ' 40 ' + wy + 'T80 ' + wy + 'T120 ' + wy + '" fill="none" stroke="#e8f6fc" stroke-width="2.5"/></g>';
   let blocks = "";
-  for (let y = top; y < bot; y += 22) {
-    blocks += '<rect x="120" y="' + y + '" width="50" height="22" fill="#d9c9a3" stroke="' + ink + '" stroke-width="2"/><rect x="230" y="' + y + '" width="50" height="22" fill="#d9c9a3" stroke="' + ink + '" stroke-width="2"/>';
+  for (let y = top; y < bot - 22; y += 22) {
+    blocks += '<rect x="110" y="' + y + '" width="40" height="22" fill="#d9c9a3" stroke="' + ink + '" stroke-width="2"/><rect x="250" y="' + y + '" width="40" height="22" fill="#d9c9a3" stroke="' + ink + '" stroke-width="2"/>';
   }
-  let marks = "";
-  for (let k = 1; k < 7; k++) {
-    const my = Math.round(bot - k * h / 7);
-    marks += '<path d="M170 ' + my + "H" + (k % 2 ? 186 : 194) + '" stroke="' + ink + '" stroke-width="2"/>';
+  blocks += '<rect x="110" y="' + (bot - 22) + '" width="40" height="22" fill="#d9c9a3" stroke="' + ink + '" stroke-width="2"/><rect x="250" y="' + (bot - 22) + '" width="40" height="22" fill="#d9c9a3" stroke="' + ink + '" stroke-width="2"/>';
+  s += blocks + '<rect x="0" y="' + bot + '" width="290" height="20" fill="#8a7a58"/>';
+  s += '<rect x="112" y="' + (bot - 18) + '" width="36" height="14" fill="#5fb3e6" opacity="0.9"/>';
+  for (let k = 1; k < 6; k++) {
+    const my = Math.round(bot - k * h / 6);
+    s += '<path d="M150 ' + my + "H" + (k % 2 ? 166 : 178) + '" stroke="#fbfbf4" stroke-width="2.5"/>';
   }
-  return '<svg viewBox="0 0 400 210" role="img" aria-label="' + esc(cap) + '">' +
-    '<rect x="0" y="0" width="400" height="210" rx="8" fill="#eaf4f8"/>' + blocks +
-    '<g data-grow="0.04" data-bx="0" data-by="' + bot + '" data-delay="900" data-ms="2200"><rect x="170" y="' + wy + '" width="60" height="' + (bot - wy) + '" fill="#5fb3e6"/></g>' + marks +
-    '<path d="M170 ' + goodY + 'H290" stroke="#f0b429" stroke-width="4" stroke-dasharray="8 5"/>' +
+  s += '<path d="M0 ' + goodY + 'H290" stroke="#f0b429" stroke-width="3.5" stroke-dasharray="8 5"/>' +
     '<text class="svgt" x="296" y="' + (goodY + 5) + '" style="font-size:15px">Good flood</text>' +
-    '<g data-rise="' + Math.round((bot - wy) * 0.96) + '" data-fade="0" data-delay="900" data-ms="2200"><text class="svgt" x="110" y="' + (wy + 5) + '" text-anchor="end" style="font-size:15px">Water now</text>' +
-    '<path d="M114 ' + wy + 'H122" stroke="' + ink + '" stroke-width="3"/></g>' +
-    '<text class="svgt" x="200" y="22" text-anchor="middle" style="font-size:18px">' + esc(cap) + "</text></svg>";
+    kFigure(350, top, 0.5, { dir: -1, hat: "cap", hatCol: "#f2ead6", pose: "hold" }) +
+    '<g data-rise="' + Math.round((bot - wy) * 0.96) + '" data-fade="0" data-delay="900" data-ms="2200"><text class="svgt" x="56" y="' + (wy + 20) + '" text-anchor="middle" style="font-size:15px">Water now</text></g>';
+  return s + kCap(cap);
 }
 
 
@@ -125,7 +146,7 @@ defTopic({
   year: 4,
   strand: "Earliest civilisations",
   title: "Ancient Egypt",
-  status: "draft",
+  status: "complete",
   sources: [
     { id: "NC-Y56-HIS", text: "National Curriculum in England, history, key stage 2: the achievements of the earliest civilisations, with Ancient Egypt as one of four depth-study options (checked 21 Dec 2026).", url: "https://www.gov.uk/government/publications/national-curriculum-in-england-history-programmes-of-study/national-curriculum-in-england-history-programmes-of-study" },
     { id: "CARNEGIE-NILE", text: "Carnegie Museum of Natural History, Egypt and the Nile: the Blue Nile brings the annual flood (inundation) and most of the river's water and silt; Kemet means black land, the fertile Nile Valley, and Deshret means red land, the hot dry desert; most cemeteries were in the desert, where the flood would not disturb graves and the dry climate preserved tombs (checked 21 Dec 2026).", url: "https://carnegiemnh.org/egypt-and-the-nile" },
@@ -421,6 +442,11 @@ defTopic({
             correct: 0,
             why: "The level helped them predict the harvest, and the tax that farmers would pay."
           }
+        },
+        {
+          say: "So the nilometer was more than a river ruler. Priests read it every day. The number helped officials guess the harvest, and so plan the tax.",
+          svg: chainSVG(["Priests read the mark every day", "Officials guess the harvest", "The tax is planned from the guess"]),
+          fact: "Priests monitored the water level daily. The level was used to predict the harvest and taxes."
         }
       ],
       do: {
@@ -539,6 +565,11 @@ defTopic({
         {
           say: "So where did the slave story come from? A Greek writer called Herodotus wrote that slaves built the pyramids, and later films repeated it. The evidence says something different.",
           svg: mythEvidenceSVG()
+        },
+        {
+          say: "Now weigh it up like a historian. A story says slaves. The tombs show paid workers with bread and beer. The town shows people who were fed. The skeletons show hard work. The evidence points to hard-working labourers, not slaves.",
+          svg: chainSVG(["The story says slaves", "Tombs: paid workers", "Town and skeletons: fed, but hard work", "Verdict: labourers, not slaves"]),
+          fact: "Tombs near Giza belonged to paid labourers. The builders were not slaves but led lives of hard labour."
         }
       ],
       do: {
@@ -645,6 +676,12 @@ defTopic({
         {
           say: "Scribes kept written records, and priests looked after the temples. Most children grew up to do the same job as their parents.",
           svg: societyPyramidSVG(2)
+        },
+        {
+          say: "How did farmers pay their tax? Egypt had no coins until the Persians came in 525 BC. Farmers paid their taxes in grain, and scribes wrote it down.",
+          svg: grainTaxSVG(),
+          fact: "Farmers paid taxes in grain. Egypt had no coins until the Persians in 525 BC.",
+          words: [["tax", "a share of what people grow or earn, paid to the ruler"]]
         },
         {
           say: "Now see how the whole story joins up.",

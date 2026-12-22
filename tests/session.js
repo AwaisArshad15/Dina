@@ -154,9 +154,10 @@ const { newApp, check, summary, drive } = require("./helpers");
     }
     const SF = app.dl.S();
     check("egypt six days: level 2 sorted the seasons, level 3 predicted, level 4 checked claims, level 5 joined it up", seenDays[2].sortDone && seenDays[3].lessonBeats >= 5 && seenDays[4].claimQs === 3 && seenDays[5].explainDone, JSON.stringify(seenDays));
-    check("egypt six days: all five levels finished and the end page shows", SF.topics["his-egypt"].lvl === 6 && /finished every level/.test(app.d.getElementById("app").textContent), "lvl=" + SF.topics["his-egypt"].lvl);
-    check("egypt six days: three stars each day for five days", SF.stars === 15, "stars=" + SF.stars);
-    app.d.getElementById("back").click();
+    check("egypt six days: five levels passed and level 6 played (Egypt has 12 levels, so no end page yet)", SF.topics["his-egypt"].lvl === 6, "lvl=" + SF.topics["his-egypt"].lvl);
+    check("egypt six days: three stars each day for six days", SF.stars === 18, "stars=" + SF.stars);
+    SF.topics["his-egypt"].lvl = eg.levels.length + 1; SF.topics["his-egypt"].verify = null; // the later levels are covered by tests/content.js and tests/motion.py
+    (app.d.getElementById("back") || app.d.getElementById("home")).click();
     const rest = [
       { id: "his-indus", title: "The Indus Valley", month: "04", gates: (n) => n[2].sortDone && n[3].lessonBeats >= 5 && n[4].claimQs === 3 && n[5].explainDone },
       { id: "his-sumer", title: "Ancient Sumer", month: "05", gates: (n) => n[2].sortDone && n[3].lessonBeats >= 4 && n[4].claimQs === 3 && n[5].explainDone },
@@ -169,7 +170,7 @@ const { newApp, check, summary, drive } = require("./helpers");
       { id: "his-aztec", title: "The Aztecs", month: "01", reset: true, gates: (n) => n[2].sortDone && n[3].lessonBeats >= 3 && n[4].claimQs === 3 && n[5].explainDone },
       { id: "his-deep", title: "Dinosaurs and deep time", month: "02", reset: true, gates: (n) => n[2].sortDone && n[3].lessonBeats >= 3 && n[4].claimQs === 3 && n[5].explainDone }
     ];
-    let expectStars = 15;
+    let expectStars = 18;
     for (const r of rest) {
       const tp = app.dl.TOPICS.filter((x) => x.id === r.id)[0];
       const seen = {};

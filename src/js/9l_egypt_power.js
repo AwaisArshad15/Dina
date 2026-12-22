@@ -87,6 +87,30 @@ function kingdomsSVG() {
 }
 
 // ---- Level 11 pictures ----
+function elseSVG() {
+  const ink = "#1d2b3a";
+  const X = function (yr) { return Math.round(30 + (2600 - yr) * 0.219); };
+  let s = powBase("What else was happening?", "#f4f8ef", "#e8efde").replace("</svg>", "");
+  [2500, 2000, 1500, 1000].forEach(function (yr) {
+    s += '<path d="M' + X(yr) + ' 48V196" stroke="#1d2b3a" stroke-width="1" opacity=".18" stroke-dasharray="3 4"/><text class="svgt" x="' + Math.min(X(yr), 372) + '" y="46" text-anchor="middle" style="font-size:11px">' + yr + " BC</text>";
+  });
+  const rows = [
+    { y: 70, x: X(2560), c: "#17856b", t: "Great Pyramid, Egypt", side: 1 },
+    { y: 70, x: X(1258), c: "#17856b", t: "Ramesses II", side: -1 },
+    { y: 100, x: X(2500), c: "#8a4a9e", t: "Stonehenge raised, Britain", side: 1 },
+    { y: 128, x: X(2500), x2: X(1500), c: "#2f5fd0", t: "Indus Valley cities", side: 0 },
+    { y: 156, x: X(2100), c: "#c8761f", t: "Ziggurat of Ur, Sumer", side: 1 },
+    { y: 184, x: X(1200), c: "#8a4a9e", t: "Anyang, Shang China", side: -1 }
+  ];
+  rows.forEach(function (r, i) {
+    s += '<g data-seq="' + i + "/" + rows.length + '" data-rise="12" data-ms="800">';
+    if (r.x2) s += '<rect x="' + r.x + '" y="' + (r.y - 9) + '" width="' + (r.x2 - r.x) + '" height="18" rx="9" fill="' + r.c + '" stroke="' + ink + '" stroke-width="1.8"/><text class="svgt" x="' + Math.round((r.x + r.x2) / 2) + '" y="' + (r.y + 5) + '" text-anchor="middle" style="font-size:12px;fill:#fbfbf4">' + r.t + "</text>";
+    else s += '<circle cx="' + r.x + '" cy="' + r.y + '" r="7" fill="' + r.c + '" stroke="' + ink + '" stroke-width="1.8"/><text class="svgt" x="' + (r.x + r.side * 12) + '" y="' + (r.y + 5) + '" text-anchor="' + (r.side > 0 ? "start" : "end") + '" style="font-size:12px">' + r.t + "</text>";
+    s += "</g>";
+  });
+  return s + kCap("Egypt and the wider world");
+}
+
 function valleySVG(k) {
   const ink = "#1d2b3a";
   let s = kScene(["The Valley of the Kings", "Hidden under the rubble", "Down the steps to a sealed door", "Gold in the candlelight"][k - 1], "#f6dfa6", "#f1d08a") + kSun(350, 46, 13) + kHills(120, 8, 4, "#d9b886", "#1d2b3a") + '<rect x="0" y="150" width="400" height="60" fill="#e3c98c"/>';
@@ -189,6 +213,9 @@ function medSVG() {
 (function () {
   const EG = TOPICS.filter(function (t) { return t.id === "his-egypt"; })[0];
   EG.sources.push(
+    { id: "UNESCO-138", text: "UNESCO World Heritage Centre, Moenjodaro: the Indus civilisation flourished between 2,500 and 1,500 BC in the Indus valley (checked 21 Dec 2026).", url: "https://whc.unesco.org/en/list/138" },
+    { id: "MET-UR", text: "Metropolitan Museum of Art, Ur: the Ziggurat: around 2100 BC Ur-Nammu of Ur built many temples including ziggurats (checked 21 Dec 2026).", url: "https://www.metmuseum.org/essays/ur-the-ziggurat" },
+    { id: "HIST-SHANG", text: "History.com, Everyday objects of the Shang dynasty: Anyang was the Shang capital and the Shang civilisation was some 3,200 years old at its peak (checked 21 Dec 2026).", url: "https://www.history.com/articles/everyday-objects-shang-dynasty" },
     { id: "SMART-SOC", text: "Smarthistory, Egyptian Social Organization, from the Pharaoh to the farmer: Egyptian society was a strict hierarchy; below the king were officials such as the vizier, overseers, scribes and regional governors, then priests, the military, and the general population of artists, tradespeople, craftspeople, farm workers, labourers and slaves (checked 22 Dec 2026).", url: "https://smarthistory.org/?p=62953" },
     { id: "WHE-SOCIAL", text: "World History Encyclopedia, Social Structure in Ancient Egypt: the king stood at the top, then the vizier, court, priests and scribes, governors and generals; the vizier oversaw taxes and public works; the hierarchy was thought to reflect ma'at, and there is no evidence that the pyramids were built by slave labour (checked 22 Dec 2026).", url: "https://www.worldhistory.org/article/1123/social-structure-in-ancient-egypt/" },
     { id: "ROM-SOCIAL", text: "Royal Ontario Museum, Social Structure: historians use a pyramid as a model of Egyptian society, with the king at the top, nobles and scribes below, and peasants at the bottom; cemeteries at Giza show that craftsmen and construction workers could live remarkably well; knowledge comes from tomb paintings, archaeology and texts (checked 22 Dec 2026).", url: "https://rom.on.ca/fr/node/9001" },
@@ -259,6 +286,18 @@ function medSVG() {
         },
         fact: "Old Kingdom: about 2686 to 2181 BC. Middle Kingdom: about 2000 to 1700 BC. New Kingdom: about 1550 to 1070 BC. Dates are rounded.",
         words: [["kingdom", "a long period of Egyptian history ruled from one centre"]]
+      },
+      {
+        say: "What else was happening in the world? Around the time of the Great Pyramid, people raised the stones of Stonehenge in Britain, and the Indus Valley cities were thriving. About 2100 BC the Ziggurat of Ur was built in Sumer. About 1200 BC the Shang kings ruled from Anyang in China. Dates are rounded.",
+        svg: elseSVG(),
+        predict: {
+          q: "Which of these happened at about the same time as the Great Pyramid?",
+          options: ["Stonehenge being raised in Britain", "The Shang capital at Anyang", "The Rosetta Stone being carved"],
+          correct: 0,
+          why: "Stonehenge's stones were raised about 2500 BC, close to the Great Pyramid. Anyang came about 1,300 years later, and the Rosetta Stone was carved in 196 BC."
+        },
+        fact: "Great Pyramid about 2560 BC. Stonehenge about 2500 BC. Ziggurat of Ur about 2100 BC. Anyang about 1200 BC. Dates are rounded.",
+        words: [["thriving", "growing and doing well"]]
       },
       {
         say: "So remember how Egypt was ruled. The pharaoh led. Officials, scribes and priests helped. Farmers and workers fed and built the kingdom.",

@@ -17,7 +17,7 @@ const waterStateT = (t) => (t <= 0 ? "solid" : t < 100 ? "liquid" : "gas");
     else if (unver.length) console.log("NOTE " + tag + "unverified sources still open: " + unver.join(", "));
     const ns = t.levels.map((l) => l.n);
     check(tag + "levels are numbered 1..n in order", ns.every((n, i) => n === i + 1));
-    if (t.status === "complete") check(tag + "complete topic has five levels", t.levels.length === 5);
+    if (t.status === "complete") check(tag + "complete topic has at least five levels", t.levels.length >= 5);
     const skills = t.levels.map((l) => l.skill);
     check(tag + "each level adds a new skill", new Set(skills).size === skills.length);
     const thinks = t.levels.map((l) => l.think);

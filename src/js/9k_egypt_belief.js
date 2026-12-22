@@ -215,7 +215,7 @@ function mumDaysSVG() {
             ]
           },
           {
-            story: "Check what the evidence tells us.",
+            story: "Check what the Egyptian sources tell us about the afterlife.",
             slots: [
               { lead: "A heavy heart was eaten by...", a: "Ammit", w: [{ t: "Ra", tag: "god-swap" }, { t: "Anubis", tag: "god-swap" }], hint: "A monster that waited by the scales." },
               { lead: "Spells for the dead were written on...", a: "papyrus", w: [{ t: "paper from a shop", tag: "modern-source" }, { t: "metal sheets", tag: "material-guess" }], hint: "Paper made from a reed." },
