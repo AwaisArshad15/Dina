@@ -2,6 +2,13 @@
 // Every event carries a source with a link. Add events here as stops are written.
 const TIMELINE = [
   {
+    id: "skara", y: -3100, label: "Skara Brae village", sub: "Orkney, Scotland", calendar: "about 3100 BC", color: "#17856b",
+    icon: '<rect x="14" y="56" width="72" height="30" rx="6" fill="#a9a08a"/><rect x="24" y="44" width="52" height="14" fill="#c9bc98"/><rect x="40" y="66" width="20" height="20" fill="#d9ccae"/>',
+    sources: [
+      { id: "WHE-SKARA", text: "World History Encyclopedia, Skara Brae: inhabited about 3100 to 2500 BCE (checked 22 Dec 2026).", url: "https://www.worldhistory.org/Skara_Brae/" }
+    ]
+  },
+  {
     id: "giza", y: -2500, label: "Great Pyramid, Giza", sub: "Ancient Egypt", calendar: "about 2500 BC", color: "#17856b",
     icon: '<path d="M6 84L50 14L94 84Z" fill="#e8c26a"/><path d="M50 14L94 84H62Z" fill="#cfa44a"/><path d="M18 64H70M28 50H62M38 36H56" stroke="#b78a35" stroke-width="2"/>',
     sources: [
@@ -34,6 +41,13 @@ const TIMELINE = [
     icon: '<ellipse cx="50" cy="52" rx="38" ry="28" fill="#b8a46a"/><path d="M50 28L58 46L48 58L57 76" fill="none" stroke="#1d2b3a" stroke-width="3"/>',
     sources: [
       { id: "HIST-SHANG", text: "History.com, Everyday objects of the Shang dynasty: Anyang was the Shang capital and the Shang civilisation was some 3,200 years old at its peak (checked 21 Dec 2026).", url: "https://www.history.com/articles/everyday-objects-shang-dynasty" }
+    ]
+  },
+  {
+    id: "mustfarm", y: -850, label: "Must Farm stilt village", sub: "Cambridgeshire, England", calendar: "about 850 BC", color: "#c8761f",
+    icon: '<rect x="20" y="40" width="60" height="26" rx="4" fill="#c9a06a"/><path d="M14 42L50 14L86 42Z" fill="#d8b878"/><rect x="26" y="66" width="6" height="20" fill="#7a5a2c"/><rect x="48" y="66" width="6" height="20" fill="#7a5a2c"/><rect x="68" y="66" width="6" height="20" fill="#7a5a2c"/>',
+    sources: [
+      { id: "CAM-MUSTFARM", text: "University of Cambridge, Must Farm: dates to around 850 BC (checked 22 Dec 2026).", url: "https://www.cam.ac.uk/stories/must-farm-prehistoric-stilt-house-dwellers" }
     ]
   },
   {

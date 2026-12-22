@@ -20,6 +20,14 @@ const STOPS = [
     ]
   },
   {
+    id: "skara", topic: "his-skara", title: "Skara Brae", place: "Skara Brae, Orkney", lat: 59.05, lon: -3.34,
+    ago: 5000, calendar: "about 3000 BC", agoText: "about 5,000 years ago",
+    arrive: "You have arrived at Skara Brae, on Orkney in Scotland. It is about 5,000 years ago, and a village of stone houses stands beside a loch.",
+    sources: [
+      { id: "HES-HIST", text: "Historic Environment Scotland, Skara Brae history: the village was built about 5,000 years ago, an inland village beside a freshwater loch (checked 22 Dec 2026).", url: "https://www.historicenvironment.scot/visit-a-place/places/skara-brae/history/" }
+    ]
+  },
+  {
     id: "egypt", topic: "his-egypt", title: "Ancient Egypt", place: "Giza, Egypt", lat: 29.98, lon: 31.13,
     ago: 4500, calendar: "about 2500 BC", agoText: "about 4,500 years ago",
     arrive: "You have arrived in Giza, in Egypt. It is about 4,500 years ago, and the great pyramids are being built.",
@@ -53,6 +61,14 @@ const STOPS = [
     sources: [
       { id: "HIST-SHANG", text: "History.com, Everyday objects of the Shang dynasty: Anyang was the Shang capital and the Shang civilisation was some 3,200 years old at its peak (checked 21 Dec 2026).", url: "https://www.history.com/articles/everyday-objects-shang-dynasty" },
       { id: "SPICE-SHANG", text: "Stanford SPICE, The Shang Dynasty 1600 to 1050 BCE: the Shang core lay in northern Henan (checked 21 Dec 2026).", url: "https://fsi.stanford.edu/docs/the_shang_dynasty_1600_to_1050_bce" }
+    ]
+  },
+  {
+    id: "mustfarm", topic: "his-bronze-iron", title: "Bronze and Iron Age Britain", place: "Must Farm, Cambridgeshire", lat: 52.55, lon: -0.1,
+    ago: 2850, calendar: "about 850 BC", agoText: "about 2,850 years ago",
+    arrive: "You have arrived in the Fens of eastern England, about 2,850 years ago. A village of round wooden houses stands on stilts above a slow river.",
+    sources: [
+      { id: "CAM-MUSTFARM", text: "University of Cambridge, Must Farm: a late Bronze Age settlement dating to around 850 BC, with roundhouses on stilts above a slow-moving river (checked 22 Dec 2026).", url: "https://www.cam.ac.uk/stories/must-farm-prehistoric-stilt-house-dwellers" }
     ]
   },
   {

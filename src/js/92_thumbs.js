@@ -8,6 +8,8 @@ function stopThumb(id) {
   const m = {
     dorset: function () { return coastSVG(""); },
     lascaux: function () { return caveSVG("wall", ""); },
+    skara: function () { return skHouseSVG("", 4); },
+    mustfarm: function () { return bnStiltSVG("", 2); },
     egypt: function () { return workersSVG(""); },
     indus: function () { return citadelSVG(); },
     sumer: function () { return zigguratSVG(""); },

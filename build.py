@@ -33,7 +33,7 @@ def build(debug=False):
     body = read(os.path.join(SRC, "body.html"))
     tail = read(os.path.join(SRC, "tail.html"))
     css = font_css() + "\n" + "\n".join(read(p) for p in sorted(glob.glob(os.path.join(SRC, "css", "*.css"))))
-    js_files = sorted(glob.glob(os.path.join(SRC, "js", "[0-9]*.js")))
+    js_files = sorted(glob.glob(os.path.join(SRC, "js", "[0-9a-z]*.js")))
     if not debug:
         js_files = [p for p in js_files if not p.endswith("_debug.js")]
     js_files = sorted(glob.glob(os.path.join(SRC, "vendor", "*.js"))) + js_files
