@@ -120,7 +120,7 @@ const { newApp, check, summary, drive } = require("./helpers");
     // Social studies opens with the time machine, then lands on the stop.
     const app = await newApp();
     const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-    ["his-deep", "his-early", "his-greece", "his-rome", "his-inca", "his-aztec"].forEach((id) => { app.dl.S().topics[id] = { lvl: 6, verify: null, plays: 0, hist: [] }; });
+    ["his-deep", "his-early", "his-greece", "his-rome", "his-inca", "his-aztec"].forEach((id) => { app.dl.S().topics[id] = { lvl: 13, verify: null, plays: 0, hist: [] }; });
     app.d.querySelector('[data-start="social"]').click();
     check("social: opens the time machine pod with a lever", !!app.d.getElementById("pod") && !!app.d.getElementById("lever"));
     check("social: the pod shows the stop to travel to", /Ancient Egypt/.test(app.d.querySelector(".tm-guide").textContent));
@@ -161,14 +161,14 @@ const { newApp, check, summary, drive } = require("./helpers");
     const rest = [
       { id: "his-indus", title: "The Indus Valley", month: "04", long: true, gates: (n) => n[2].sortDone && n[3].lessonBeats >= 5 && n[4].claimQs === 3 && n[5].explainDone },
       { id: "his-sumer", title: "Ancient Sumer", month: "05", long: true, gates: (n) => n[2].sortDone && n[3].lessonBeats >= 4 && n[4].claimQs === 3 && n[5].explainDone },
-      { id: "his-shang", title: "Shang China", month: "06", gates: (n) => n[2].sortDone && n[3].lessonBeats >= 4 && n[4].claimQs === 3 && n[5].explainDone },
-      { id: "his-maya", title: "The Maya", month: "07", gates: (n) => n[2].sortDone && n[3].lessonBeats >= 6 && n[4].claimQs === 3 && n[5].explainDone },
-      { id: "his-early", title: "Early humans", month: "09", reset: true, gates: (n) => n[2].sortDone && n[3].lessonBeats >= 3 && n[4].claimQs === 3 && n[5].explainDone },
-      { id: "his-rome", title: "Ancient Rome", month: "10", reset: true, gates: (n) => n[2].sortDone && n[3].lessonBeats >= 3 && n[4].claimQs === 3 && n[5].explainDone },
-      { id: "his-inca", title: "The Incas", month: "11", reset: true, gates: (n) => n[2].sortDone && n[3].lessonBeats >= 3 && n[4].claimQs === 3 && n[5].explainDone },
-      { id: "his-greece", title: "Ancient Greece", month: "12", reset: true, gates: (n) => n[2].sortDone && n[3].lessonBeats >= 3 && n[4].claimQs === 3 && n[5].explainDone },
-      { id: "his-aztec", title: "The Aztecs", month: "01", reset: true, gates: (n) => n[2].sortDone && n[3].lessonBeats >= 3 && n[4].claimQs === 3 && n[5].explainDone },
-      { id: "his-deep", title: "Dinosaurs and deep time", month: "02", reset: true, gates: (n) => n[2].sortDone && n[3].lessonBeats >= 3 && n[4].claimQs === 3 && n[5].explainDone }
+      { id: "his-shang", title: "Shang China", month: "06", long: true, gates: (n) => n[2].sortDone && n[3].lessonBeats >= 4 && n[4].claimQs === 3 && n[5].explainDone },
+      { id: "his-maya", title: "The Maya", month: "07", long: true, gates: (n) => n[2].sortDone && n[3].lessonBeats >= 6 && n[4].claimQs === 3 && n[5].explainDone },
+      { id: "his-early", title: "Early humans", month: "09", long: true, reset: true, gates: (n) => n[2].sortDone && n[3].lessonBeats >= 3 && n[4].claimQs === 3 && n[5].explainDone },
+      { id: "his-rome", title: "Ancient Rome", month: "10", long: true, reset: true, gates: (n) => n[2].sortDone && n[3].lessonBeats >= 3 && n[4].claimQs === 3 && n[5].explainDone },
+      { id: "his-inca", title: "The Incas", month: "11", long: true, reset: true, gates: (n) => n[2].sortDone && n[3].lessonBeats >= 3 && n[4].claimQs === 3 && n[5].explainDone },
+      { id: "his-greece", title: "Ancient Greece", month: "12", long: true, reset: true, gates: (n) => n[2].sortDone && n[3].lessonBeats >= 3 && n[4].claimQs === 3 && n[5].explainDone },
+      { id: "his-aztec", title: "The Aztecs", month: "01", long: true, reset: true, gates: (n) => n[2].sortDone && n[3].lessonBeats >= 3 && n[4].claimQs === 3 && n[5].explainDone },
+      { id: "his-deep", title: "Dinosaurs and deep time", month: "02", long: true, reset: true, gates: (n) => n[2].sortDone && n[3].lessonBeats >= 3 && n[4].claimQs === 3 && n[5].explainDone }
     ];
     let expectStars = 18;
     for (const r of rest) {
