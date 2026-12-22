@@ -164,6 +164,13 @@ const TIMELINE = [
     ]
   },
   {
+    id: "roses", y: 1485, label: "Battle of Bosworth", sub: "Leicestershire, England", calendar: "22 August AD 1485", color: "#c8432f",
+    icon: '<circle cx="35" cy="50" r="18" fill="#fbfbf4" stroke="#1d2b3a" stroke-width="4"/><circle cx="65" cy="50" r="18" fill="#c8432f" stroke="#1d2b3a" stroke-width="4"/><circle cx="50" cy="50" r="8" fill="#f0b429" stroke="#1d2b3a" stroke-width="3"/>',
+    sources: [
+      { id: "WIKI-BOSWORTH", text: "Wikipedia, Battle of Bosworth Field: 22 August 1485 (checked 22 Dec 2026).", url: "https://en.wikipedia.org/wiki/Battle_of_Bosworth_Field" }
+    ]
+  },
+  {
     id: "moscow", y: 1547, label: "Ivan crowned first Tsar, Moscow", sub: "Russia", calendar: "16 January AD 1547", color: "#c8432f",
     icon: '<path d="M50 14Q30 34 34 46H66Q70 34 50 14Z" fill="#c8432f" stroke="#1d2b3a" stroke-width="3"/><rect x="34" y="46" width="32" height="38" fill="#e9dcc0" stroke="#1d2b3a" stroke-width="3"/>',
     sources: [

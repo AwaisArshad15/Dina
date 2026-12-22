@@ -179,6 +179,14 @@ const STOPS = [
     ]
   },
   {
+    id: "roses", topic: "his-roses", title: "The Wars of the Roses", place: "Bosworth, Leicestershire, England", lat: 52.61, lon: -1.41,
+    ago: 541, calendar: "22 August AD 1485", agoText: "541 years ago",
+    arrive: "You have arrived in the English countryside, 541 years ago. Two armies face each other. One carries a white rose and the other a red rose.",
+    sources: [
+      { id: "WIKI-BOSWORTH", text: "Wikipedia, Battle of Bosworth Field: 22 August 1485 near Market Bosworth, Leicestershire; the exact site is disputed (checked 22 Dec 2026).", url: "https://en.wikipedia.org/wiki/Battle_of_Bosworth_Field" }
+    ]
+  },
+  {
     id: "aztec", topic: "his-aztec", title: "The Aztecs", place: "Tenochtitlan, Mexico", lat: 19.43, lon: -99.13,
     ago: 525, calendar: "about AD 1500", agoText: "about 525 years ago",
     arrive: "You have arrived in Tenochtitlan, in Mexico. It is about 525 years ago, and the great island city is full of canals and floating gardens.",
