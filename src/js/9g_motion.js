@@ -205,14 +205,19 @@ function motionStart(svg) {
   motionPins(svg.parentNode);
 }
 
-// Look-closer pins appear once the picture has settled.
+// Look-closer pins appear once the picture has finished building (never later than 7 seconds in).
 function motionPins(stage) {
   try {
     if (!stage || !motionAllowed()) return;
     const svg = stage.querySelector("svg");
     if (!svg || !svg.__m || !svg.animate) return;
+    let end = 1700;
+    svg.__m.anims.forEach(function (a) {
+      try { const t = a.effect.getComputedTiming(); if (isFinite(t.endTime)) end = Math.max(end, t.endTime); } catch (e) { /* ignore */ }
+    });
+    end = Math.min(end, 7000);
     Array.prototype.forEach.call(stage.querySelectorAll(".pin"), function (pin, k) {
-      svg.__m.anims.push(pin.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500, delay: 1700 + k * 120, easing: "ease-out", fill: "backwards" }));
+      svg.__m.anims.push(pin.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500, delay: end - 400 + k * 120, easing: "ease-out", fill: "backwards" }));
     });
   } catch (e) { /* ignore */ }
 }

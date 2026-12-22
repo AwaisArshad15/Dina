@@ -57,9 +57,9 @@ function floodDraw(el) {
 }
 
 function twoLandsSVG() {
-  const crops = [140, 156, 172, 228, 244, 260].map(function (x) {
+  const crops = '<g data-grow="0.05" data-bx="0" data-by="120" data-delay="1800" data-ms="2200">' + [140, 156, 172, 228, 244, 260].map(function (x) {
     return '<path d="M' + x + ' 120V104" stroke="#4f9a3a" stroke-width="3" stroke-linecap="round"/><ellipse cx="' + x + '" cy="102" rx="4" ry="7" fill="#d8b23a" stroke="#1d2b3a" stroke-width="1.5"/>';
-  }).join("");
+  }).join("") + "</g>";
   return '<svg viewBox="0 0 400 210" role="img" aria-label="A cross-section: red desert on both sides, a strip of black fertile land with crops, and the river in the middle. Tombs stand in the desert.">' +
     '<rect x="0" y="0" width="400" height="210" rx="8" fill="#eaf4f8"/>' +
     '<rect x="0" y="120" width="120" height="90" fill="#d9a066"/><rect x="280" y="120" width="120" height="90" fill="#d9a066"/>' +
@@ -68,9 +68,9 @@ function twoLandsSVG() {
     crops +
     '<path d="M316 120L338 82L360 120Z" fill="#e8c26a" stroke="#1d2b3a" stroke-width="2.5" stroke-linejoin="round"/>' +
     '<text class="svgt" x="338" y="140" text-anchor="middle" style="font-size:14px;fill:#1d2b3a">tombs</text>' +
-    '<text class="svgt" x="60" y="52" text-anchor="middle" style="font-size:17px;fill:#a3481f">Deshret</text><text class="svgt" x="60" y="72" text-anchor="middle" style="font-size:15px">the Red Land</text>' +
-    '<text class="svgt" x="200" y="52" text-anchor="middle" style="font-size:17px;fill:#1d2b3a">Kemet</text><text class="svgt" x="200" y="72" text-anchor="middle" style="font-size:15px">the Black Land</text>' +
-    '<text class="svgt" x="340" y="52" text-anchor="middle" style="font-size:17px;fill:#a3481f">Deshret</text><text class="svgt" x="340" y="72" text-anchor="middle" style="font-size:15px">the Red Land</text>' +
+    '<g data-at="Kemet" data-rise="10" data-ms="700"><text class="svgt" x="200" y="52" text-anchor="middle" style="font-size:17px;fill:#1d2b3a">Kemet</text><text class="svgt" x="200" y="72" text-anchor="middle" style="font-size:15px">the Black Land</text></g>' +
+    '<g data-at="Deshret" data-rise="10" data-ms="700"><text class="svgt" x="60" y="52" text-anchor="middle" style="font-size:17px;fill:#a3481f">Deshret</text><text class="svgt" x="60" y="72" text-anchor="middle" style="font-size:15px">the Red Land</text>' +
+    '<text class="svgt" x="340" y="52" text-anchor="middle" style="font-size:17px;fill:#a3481f">Deshret</text><text class="svgt" x="340" y="72" text-anchor="middle" style="font-size:15px">the Red Land</text></g>' +
     '<text class="svgt" x="200" y="196" text-anchor="middle" style="font-size:14px;fill:#fbfbf4">Nile</text>' +
     '</svg>';
 }
@@ -107,14 +107,14 @@ function nilometerSVG(frac, cap) {
 function mythEvidenceSVG() {
   const ink = "#1d2b3a";
   return '<svg viewBox="0 0 400 210" role="img" aria-label="A story told long afterwards compared with evidence found at Giza">' +
-    '<rect x="10" y="12" width="180" height="170" rx="10" fill="#f3d9d9" stroke="' + ink + '" stroke-width="2.5"/>' +
+    '<g data-seq="0/2" data-rise="14" data-ms="900"><rect x="10" y="12" width="180" height="170" rx="10" fill="#f3d9d9" stroke="' + ink + '" stroke-width="2.5"/>' +
     '<text class="svgt" x="100" y="40" text-anchor="middle" style="font-size:18px">The story</text>' +
     '<text class="svgt" x="100" y="70" text-anchor="middle" style="font-size:15px">Told long afterwards</text><text class="svgt" x="100" y="92" text-anchor="middle" style="font-size:15px">and in films</text>' +
-    '<text class="svgt" x="100" y="126" text-anchor="middle" style="font-size:15px">Says: slaves</text><text class="svgt" x="100" y="148" text-anchor="middle" style="font-size:15px">built the pyramids</text>' +
-    '<rect x="210" y="12" width="180" height="170" rx="10" fill="#d9eee4" stroke="' + ink + '" stroke-width="2.5"/>' +
+    '<text class="svgt" x="100" y="126" text-anchor="middle" style="font-size:15px">Says: slaves</text><text class="svgt" x="100" y="148" text-anchor="middle" style="font-size:15px">built the pyramids</text></g>' +
+    '<g data-seq="1/2" data-rise="14" data-ms="900"><rect x="210" y="12" width="180" height="170" rx="10" fill="#d9eee4" stroke="' + ink + '" stroke-width="2.5"/>' +
     '<text class="svgt" x="300" y="40" text-anchor="middle" style="font-size:18px">The evidence</text>' +
     '<text class="svgt" x="300" y="70" text-anchor="middle" style="font-size:15px">Found at Giza</text>' +
-    '<text class="svgt" x="300" y="100" text-anchor="middle" style="font-size:15px">Proper tombs</text><text class="svgt" x="300" y="122" text-anchor="middle" style="font-size:15px">Bread and beer jars</text><text class="svgt" x="300" y="144" text-anchor="middle" style="font-size:15px">Hard work in the bones</text>' +
+    '<text class="svgt" x="300" y="100" text-anchor="middle" style="font-size:15px">Proper tombs</text><text class="svgt" x="300" y="122" text-anchor="middle" style="font-size:15px">Bread and beer jars</text><text class="svgt" x="300" y="144" text-anchor="middle" style="font-size:15px">Hard work in the bones</text></g>' +
     '<text class="svgt" x="200" y="202" text-anchor="middle" style="font-size:15px">Always check the story against the evidence</text></svg>';
 }
 
