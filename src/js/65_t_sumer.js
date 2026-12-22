@@ -6,7 +6,7 @@ defTopic({
   year: 4,
   strand: "Earliest civilisations",
   title: "Ancient Sumer",
-  status: "draft",
+  status: "complete",
   sources: [
     { id: "NC-Y56-HIS", text: "National Curriculum in England, history, key stage 2: the achievements of the earliest civilisations, with Ancient Sumer as one of four depth-study options (checked 21 Dec 2026).", url: "https://www.gov.uk/government/publications/national-curriculum-in-england-history-programmes-of-study/national-curriculum-in-england-history-programmes-of-study" },
     { id: "NG-SUMER", text: "National Geographic, The invention of Sumer: writing, laws, cities and science came from Sumer, the land between the Tigris and Euphrates rivers, some 5,000 years ago; the Sumerians built an irrigation system of canals (checked 21 Dec 2026).", url: "https://www.nationalgeographic.com/premium/article/invention-sumer-cradle-civilization-tigris-euphrates" },

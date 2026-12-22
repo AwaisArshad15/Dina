@@ -160,7 +160,7 @@ const { newApp, check, summary, drive } = require("./helpers");
     (app.d.getElementById("back") || app.d.getElementById("home")).click();
     const rest = [
       { id: "his-indus", title: "The Indus Valley", month: "04", gates: (n) => n[2].sortDone && n[3].lessonBeats >= 5 && n[4].claimQs === 3 && n[5].explainDone },
-      { id: "his-sumer", title: "Ancient Sumer", month: "05", gates: (n) => n[2].sortDone && n[3].lessonBeats >= 4 && n[4].claimQs === 3 && n[5].explainDone },
+      { id: "his-sumer", title: "Ancient Sumer", month: "05", long: true, gates: (n) => n[2].sortDone && n[3].lessonBeats >= 4 && n[4].claimQs === 3 && n[5].explainDone },
       { id: "his-shang", title: "Shang China", month: "06", gates: (n) => n[2].sortDone && n[3].lessonBeats >= 4 && n[4].claimQs === 3 && n[5].explainDone },
       { id: "his-maya", title: "The Maya", month: "07", gates: (n) => n[2].sortDone && n[3].lessonBeats >= 6 && n[4].claimQs === 3 && n[5].explainDone },
       { id: "his-early", title: "Early humans", month: "09", reset: true, gates: (n) => n[2].sortDone && n[3].lessonBeats >= 3 && n[4].claimQs === 3 && n[5].explainDone },
@@ -188,11 +188,13 @@ const { newApp, check, summary, drive } = require("./helpers");
         seen[day] = drive(app, tp, "strong");
       }
       const SR = app.dl.S();
-      expectStars += 15;
+      expectStars += r.long ? 18 : 15;
       check(r.id + " six days: sort, predict, claims and join-up all played", r.gates(seen), JSON.stringify(seen));
-      check(r.id + " six days: all five levels finished and the end page shows", SR.topics[r.id].lvl === 6 && /finished every level/.test(app.d.getElementById("app").textContent), "lvl=" + SR.topics[r.id].lvl);
+      if (r.long) check(r.id + " six days: five levels passed and level 6 played (a longer topic, so no end page yet)", SR.topics[r.id].lvl === 6, "lvl=" + SR.topics[r.id].lvl);
+      else check(r.id + " six days: all five levels finished and the end page shows", SR.topics[r.id].lvl === 6 && /finished every level/.test(app.d.getElementById("app").textContent), "lvl=" + SR.topics[r.id].lvl);
       check(r.id + " six days: stars add up", SR.stars === expectStars, "stars=" + SR.stars + " want " + expectStars);
-      app.d.getElementById("back").click();
+      if (r.long) { SR.topics[r.id].lvl = tp.levels.length + 1; SR.topics[r.id].verify = null; }
+      (app.d.getElementById("back") || app.d.getElementById("home")).click();
     }
     // English: Year 4 grammar topic, five levels over six days.
     const ef = app.dl.TOPICS.filter((x) => x.id === "eng4-fronted")[0];
