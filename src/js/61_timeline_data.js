@@ -108,6 +108,20 @@ const TIMELINE = [
     ]
   },
   {
+    id: "hastings", y: 1066, label: "Battle of Hastings", sub: "Sussex, England", calendar: "14 October AD 1066", color: "#c8432f",
+    icon: '<path d="M50 12L82 26V52Q82 76 50 90Q18 76 18 52V26Z" fill="#c8432f" stroke="#1d2b3a" stroke-width="4"/><path d="M50 30V72M36 48H64" stroke="#efe4c6" stroke-width="5"/>',
+    sources: [
+      { id: "WIKI-HASTINGS", text: "Wikipedia, Battle of Hastings: fought on 14 October 1066 (checked 22 Dec 2026).", url: "https://en.wikipedia.org/wiki/Battle_of_Hastings" }
+    ]
+  },
+  {
+    id: "tower", y: 1078, label: "Tower of London begun", sub: "London, England", calendar: "about AD 1078", color: "#17856b",
+    icon: '<rect x="28" y="30" width="44" height="52" fill="#d8d2c0" stroke="#1d2b3a" stroke-width="4"/><path d="M28 30V20H38V30M44 30V20H56V30M62 30V20H72V30" fill="none" stroke="#1d2b3a" stroke-width="4"/><path d="M42 82V58Q50 48 58 58V82Z" fill="#3b2a14"/>',
+    sources: [
+      { id: "WIKI-TOWER", text: "Wikipedia, Tower of London: the White Tower is usually considered to have begun in 1078 (checked 22 Dec 2026).", url: "https://en.wikipedia.org/wiki/Tower_of_London" }
+    ]
+  },
+  {
     id: "machu", y: 1450, label: "Machu Picchu built", sub: "The Incas", calendar: "about AD 1450", color: "#17856b",
     icon: '<path d="M6 84L26 64H46L60 46H78L94 30V84Z" fill="#8b8372"/><path d="M12 76H40M30 58H58M52 42H80" stroke="#8fbf6a" stroke-width="6"/>',
     sources: [

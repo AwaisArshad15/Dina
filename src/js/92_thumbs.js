@@ -16,6 +16,8 @@ function stopThumb(id) {
     terracotta: function () { return czArmySVG("", 1); },
     heian: function () { return jpCourtSVG("", 1); },
     moscow: function () { return ruDomesSVG("", 1); },
+    hastings: function () { return nmHillSVG("", 2); },
+    tower: function () { return ctCastleSVG("", 2); },
     mustfarm: function () { return bnStiltSVG("", 2); },
     egypt: function () { return workersSVG(""); },
     indus: function () { return citadelSVG(); },

@@ -138,6 +138,22 @@ const STOPS = [
     ]
   },
   {
+    id: "hastings", topic: "his-normans", title: "The Norman Conquest", place: "Battle, East Sussex, England", lat: 50.91, lon: 0.49,
+    ago: 960, calendar: "14 October AD 1066", agoText: "960 years ago",
+    arrive: "You have arrived on a hill in Sussex, 960 years ago. English soldiers stand in a long shield wall while Norman horsemen gather below.",
+    sources: [
+      { id: "WIKI-HASTINGS", text: "Wikipedia, Battle of Hastings: fought on 14 October 1066 near present-day Battle, East Sussex (checked 22 Dec 2026).", url: "https://en.wikipedia.org/wiki/Battle_of_Hastings" }
+    ]
+  },
+  {
+    id: "tower", topic: "his-castles", title: "Castles", place: "Tower of London, England", lat: 51.51, lon: -0.08,
+    ago: 950, calendar: "about AD 1078", agoText: "about 950 years ago",
+    arrive: "You have arrived beside the river Thames in London, about 950 years ago. A great new white tower is rising above the city.",
+    sources: [
+      { id: "WIKI-TOWER", text: "Wikipedia, Tower of London: the White Tower is usually considered to have begun in 1078 under Bishop Gundulf (checked 22 Dec 2026).", url: "https://en.wikipedia.org/wiki/Tower_of_London" }
+    ]
+  },
+  {
     id: "inca", topic: "his-inca", title: "The Incas", place: "Machu Picchu, Peru", lat: -13.16, lon: -72.55,
     ago: 575, calendar: "about AD 1450", agoText: "about 575 years ago",
     arrive: "You have arrived at Machu Picchu, in Peru. It is about 575 years ago, and the Inca are building a city in the clouds.",
