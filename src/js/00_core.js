@@ -1,4 +1,4 @@
-const APP_BUILD = 44;
+const APP_BUILD = 45;
 const STORE_KEY = "dinaLearnV1";
 
 const SUBJECTS = [
