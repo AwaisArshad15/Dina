@@ -115,6 +115,11 @@ const { newApp, check, summary, drive } = require("./helpers");
     app.d.querySelector('#tma [data-go="maya"]').click();
     check("social: choosing the Maya sets the pod destination", /The Maya/.test(app.d.querySelector(".tm-guide").textContent) && /The Maya/.test(app.d.querySelector("#tma .dest.on").textContent));
     check("social: picker: no script errors", app.errors.length === 0, app.errors.join(" | "));
+    app.d.querySelector('#tma [data-view="geo"]').click();
+    check("geography: the Geography view lists Map skills as step 1", app.d.querySelectorAll("#tma .dest.geo").length === 1 && /Map skills/.test(app.d.querySelector("#tma .dest.geo").textContent) && /Start here/.test(app.d.querySelector("#tma .dest.geo").textContent));
+    app.d.querySelector('#tma [data-geo="geo-mapskills"]').click();
+    check("geography: choosing Map skills starts level 1 without the time tunnel", !!app.d.querySelector(".stage") && app.d.querySelector(".lh h2").textContent === "Map skills");
+    check("geography: no script errors", app.errors.length === 0, app.errors.join(" | "));
   }
   {
     // Social studies opens with the time machine, then lands on the stop.

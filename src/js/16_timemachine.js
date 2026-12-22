@@ -119,8 +119,16 @@ function runTimeTravel(stop, done) {
   function drawDests() {
     const avail = STOPS.filter(function (x) { return !!stopTopic(x); });
     const britain = BRITAIN_TRACK.map(function (id) { return avail.filter(function (x) { return x.id === id; })[0]; }).filter(Boolean);
-    let h = '<div class="dview"><button class="btn sm ' + (destView === "world" ? "" : "plain") + '" data-view="world">The whole world</button><button class="btn sm ' + (destView === "britain" ? "" : "plain") + '" data-view="britain">Britain\'s story, step by step</button></div>';
-    if (destView === "britain") {
+    let h = '<div class="dview"><button class="btn sm ' + (destView === "world" ? "" : "plain") + '" data-view="world">The whole world</button><button class="btn sm ' + (destView === "britain" ? "" : "plain") + '" data-view="britain">Britain\'s story, step by step</button><button class="btn sm ' + (destView === "geo" ? "" : "plain") + '" data-view="geo">Geography: maps and places</button></div>';
+    if (destView === "geo") {
+      const gl = TOPICS.filter(function (t) { return t.geo; });
+      const gnext = gl.filter(unfinished)[0];
+      h += '<p class="dnote">Lessons about maps and places. Follow them in order.</p><div class="dests">' + gl.map(function (t, i) {
+        const ts = topicState(t), open = ts.verify || levelOf(t, ts.lvl);
+        const note = !open ? "All levels done" : ts.plays === 0 ? "New" : "Level " + Math.min(ts.lvl, t.levels.length) + " next";
+        return '<button class="btn dest geo plain" data-geo="' + t.id + '"><span class="dthumb">' + topicThumb(t.id) + '</span><span class="dstep">Step ' + (i + 1) + " of " + gl.length + (gnext && gnext.id === t.id ? " · Start here" : "") + "</span><b>" + esc(t.title) + "</b><br><small>" + esc(t.strand) + " · " + note + "</small></button>";
+      }).join("") + "</div>";
+    } else if (destView === "britain") {
       const next = britain.filter(function (x) { const t = stopTopic(x), ts = topicState(t); return ts.verify || levelOf(t, ts.lvl); })[0];
       h += '<p class="dnote">Follow these in order, from the oldest to the newest. Each one is a step in the story of Britain.</p><div class="dests">' + britain.map(function (x, i) {
         return destButton(x, "Step " + (i + 1) + " of " + britain.length + (next && next.id === x.id ? " · Start here" : "") + (BRITAIN_NOTE[x.id] ? " · " + BRITAIN_NOTE[x.id] : ""));
@@ -140,6 +148,9 @@ function runTimeTravel(stop, done) {
     document.getElementById("tma").innerHTML = h;
     Array.prototype.forEach.call(document.querySelectorAll("#tma [data-go]"), function (b) {
       b.addEventListener("click", function () { const id = b.getAttribute("data-go"); cleanup(); startJourney(id); });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("#tma [data-geo]"), function (b) {
+      b.addEventListener("click", function () { const id = b.getAttribute("data-geo"); cleanup(); startTopic(TOPICS.filter(function (t) { return t.id === id; })[0]); });
     });
     Array.prototype.forEach.call(document.querySelectorAll("#tma [data-view]"), function (b) {
       b.addEventListener("click", function () { destView = b.getAttribute("data-view"); drawDests(); });
