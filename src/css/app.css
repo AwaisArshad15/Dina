@@ -167,3 +167,9 @@ h1,h2{font-family:var(--font-hand);font-weight:400;margin:0}
 @keyframes mfly{from{transform:translateX(-120px)}to{transform:translateX(520px)}}
 .stage svg{cursor:pointer}
 @media (prefers-reduced-motion:reduce){.mflap,.mfly{animation:none}}
+
+/* Step player and sledge toy (build 26) */
+.stp-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.stp-cap{flex:1 1 100%;margin:0;font:700 17px var(--font-body);color:var(--ink)}
+.sl-c{margin-top:8px}.sl-c input[type=range]{width:100%;height:36px}
+.sl-m{margin:4px 0;font:700 17px var(--font-body);color:var(--ink)}.sl-n{margin:0;font-size:14px;color:#4a5a6a}

@@ -231,6 +231,7 @@ function motionPlay(stage, b, idx) {
     m.b = b || null;
     m.idx = idx || 0;
     motionStart(svg);
+    if (typeof softSound === "function") softSound(svg, b);
   } catch (e) { /* motion must never break a lesson */ }
 }
 

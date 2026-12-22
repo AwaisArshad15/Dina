@@ -15,6 +15,7 @@ function runLesson(topic, level, done, opts) {
 
   function render() {
     leaveBeat();
+    SOFT_ID = topic && topic.id;
     const b = beats[i];
     const dots = beats.map(function (_, k) {
       return '<span class="dot' + (k === i ? " on" : k < i ? " past" : "") + '"></span>';
