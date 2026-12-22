@@ -241,6 +241,14 @@ const STOPS = [
     sources: [
       { id: "OU-ALLY", text: "Open University Library, history of Alexandra Palace: on 2 November 1936 the world's first regular high-definition public television broadcast took place from the BBC studios at Alexandra Palace (checked 22 Dec 2026).", url: "https://www.open.ac.uk/library/digital-archive/exhibition/101/theme/1/page/2" }
     ]
+  },
+  {
+    id: "battleofbritain", topic: "his-battleofbritain", title: "The Battle of Britain", place: "Bentley Priory, Stanmore, London, England", lat: 51.6155, lon: -0.3300,
+    ago: 86, calendar: "10 July to 31 October AD 1940", agoText: "about 86 years ago",
+    arrive: "You have arrived at Bentley Priory, the headquarters of RAF Fighter Command, about 86 years ago. An air battle is being fought over southern England.",
+    sources: [
+      { id: "IWM-BOB", text: "Imperial War Museums, Battle of Britain: a major air campaign over southern England from 10 July to 31 October 1940 (checked 22 Dec 2026).", url: "https://www.iwm.org.uk/history/battle-of-britain" }
+    ]
   }
 ];
 

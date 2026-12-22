@@ -24,6 +24,7 @@ function stopThumb(id) {
     stuarts: function () { return stHallSVG("", 2); },
     crime: function () { return pcConstableSVG("", 2); },
     leisure: function () { return lzScreenSVG("", 2); },
+    battleofbritain: function () { return bpPlaneSVG("", 2); },
     victorians: function () { return vcCrystalSVG("", 2); },
     mustfarm: function () { return bnStiltSVG("", 2); },
     egypt: function () { return workersSVG(""); },

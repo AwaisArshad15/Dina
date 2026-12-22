@@ -213,6 +213,13 @@ const TIMELINE = [
     ]
   },
   {
+    id: "battleofbritain", y: 1940, label: "Battle of Britain, Fighter Command", sub: "Bentley Priory, London", calendar: "10 July to 31 October AD 1940", color: "#8a4a9e",
+    icon: '<path d="M18 52Q40 44 70 48L84 52L70 58Q40 62 18 52Z" fill="#6f7f5a" stroke="#1d2b3a" stroke-width="3"/><path d="M44 50L36 30L52 50ZM44 54L36 74L52 56Z" fill="#6f7f5a" stroke="#1d2b3a" stroke-width="2.4"/>',
+    sources: [
+      { id: "IWM-BOB", text: "Imperial War Museums, Battle of Britain: a major air campaign over southern England from 10 July to 31 October 1940 (checked 22 Dec 2026).", url: "https://www.iwm.org.uk/history/battle-of-britain" }
+    ]
+  },
+  {
     id: "today", y: 2026, label: "Today", sub: "You are here", calendar: "2026", color: "#2f5fd0",
     icon: '<rect x="34" y="12" width="32" height="76" rx="7" fill="#1d2b3a"/><rect x="38" y="20" width="24" height="56" rx="2" fill="#8ec9e8"/><circle cx="50" cy="82" r="3" fill="#fbfbf4"/>',
     sources: []
