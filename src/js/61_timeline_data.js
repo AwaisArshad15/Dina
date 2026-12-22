@@ -185,6 +185,13 @@ const TIMELINE = [
     ]
   },
   {
+    id: "stuarts", y: 1649, label: "Charles I and Parliament", sub: "Whitehall, London", calendar: "about AD 1649", color: "#8a4a9e",
+    icon: '<path d="M26 66L32 34L44 50L50 28L56 50L68 34L74 66Z" fill="#f0b429" stroke="#1d2b3a" stroke-width="3"/><rect x="26" y="66" width="48" height="10" fill="#8a4a9e" stroke="#1d2b3a" stroke-width="3"/>',
+    sources: [
+      { id: "HRP-BANQ", text: "Historic Royal Palaces, Banqueting House: Charles I executed there on 30 January 1649 (checked 22 Dec 2026).", url: "https://hrp.org.uk/banqueting-house/history-and-stories/the-story-of-banqueting-house/" }
+    ]
+  },
+  {
     id: "today", y: 2026, label: "Today", sub: "You are here", calendar: "2026", color: "#2f5fd0",
     icon: '<rect x="34" y="12" width="32" height="76" rx="7" fill="#1d2b3a"/><rect x="38" y="20" width="24" height="56" rx="2" fill="#8ec9e8"/><circle cx="50" cy="82" r="3" fill="#fbfbf4"/>',
     sources: []

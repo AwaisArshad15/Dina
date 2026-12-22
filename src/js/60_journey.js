@@ -209,6 +209,14 @@ const STOPS = [
     sources: [
       { id: "WIKI-IVAN", text: "Wikipedia, Ivan the Terrible: crowned first Tsar of all Russia on 16 January 1547 (checked 22 Dec 2026).", url: "https://en.wikipedia.org/wiki/Ivan_the_Terrible" }
     ]
+  },
+  {
+    id: "stuarts", topic: "his-stuarts", title: "The Stuarts and the Civil War", place: "Banqueting House, Whitehall, London, England", lat: 51.5046, lon: -0.1262,
+    ago: 377, calendar: "about AD 1649", agoText: "about 377 years ago",
+    arrive: "You have arrived in Whitehall, London, about 377 years ago. The Stuarts rule, Parliament and the king have fallen out, and the Banqueting House stands by the road.",
+    sources: [
+      { id: "HRP-BANQ", text: "Historic Royal Palaces, Banqueting House: completed in 1622 and the site of Charles I's execution on 30 January 1649 (checked 22 Dec 2026).", url: "https://hrp.org.uk/banqueting-house/history-and-stories/the-story-of-banqueting-house/" }
+    ]
   }
 ];
 
