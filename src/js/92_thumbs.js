@@ -23,6 +23,7 @@ function stopThumb(id) {
     tudors: function () { return tdFleetSVG("", 2); },
     stuarts: function () { return stHallSVG("", 2); },
     crime: function () { return pcConstableSVG("", 2); },
+    leisure: function () { return lzScreenSVG("", 2); },
     victorians: function () { return vcCrystalSVG("", 2); },
     mustfarm: function () { return bnStiltSVG("", 2); },
     egypt: function () { return workersSVG(""); },

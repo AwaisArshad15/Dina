@@ -206,6 +206,13 @@ const TIMELINE = [
     ]
   },
   {
+    id: "leisure", y: 1936, label: "Television begins, Alexandra Palace", sub: "North London", calendar: "2 November AD 1936", color: "#2f5fd0",
+    icon: '<rect x="22" y="30" width="56" height="40" rx="8" fill="#6b4a2a" stroke="#1d2b3a" stroke-width="3"/><rect x="30" y="38" width="32" height="24" rx="4" fill="#cfd8dc" stroke="#1d2b3a" stroke-width="2"/><circle cx="70" cy="44" r="3" fill="#f0b429"/><circle cx="70" cy="56" r="3" fill="#f0b429"/>',
+    sources: [
+      { id: "OU-ALLY", text: "Open University Library, history of Alexandra Palace: on 2 November 1936 the world's first regular high-definition public television broadcast took place from the BBC studios at Alexandra Palace (checked 22 Dec 2026).", url: "https://www.open.ac.uk/library/digital-archive/exhibition/101/theme/1/page/2" }
+    ]
+  },
+  {
     id: "today", y: 2026, label: "Today", sub: "You are here", calendar: "2026", color: "#2f5fd0",
     icon: '<rect x="34" y="12" width="32" height="76" rx="7" fill="#1d2b3a"/><rect x="38" y="20" width="24" height="56" rx="2" fill="#8ec9e8"/><circle cx="50" cy="82" r="3" fill="#fbfbf4"/>',
     sources: []

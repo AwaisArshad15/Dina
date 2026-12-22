@@ -233,6 +233,14 @@ const STOPS = [
     sources: [
       { id: "RCT-EXHIB", text: "Royal Collection Trust, Great Exhibition of 1851: it opened on 1 May 1851 in the building dubbed the Crystal Palace (checked 22 Dec 2026).", url: "https://www.rct.uk/group/381/content/explore/themes/great-exhibition-of-1851" }
     ]
+  },
+  {
+    id: "leisure", topic: "his-leisure", title: "Leisure in the 20th century", place: "Alexandra Palace, London, England", lat: 51.5942, lon: -0.1301,
+    ago: 90, calendar: "2 November AD 1936", agoText: "about 90 years ago",
+    arrive: "You have arrived at Alexandra Palace in north London, about 90 years ago. The BBC is starting the world's first regular high-definition television service.",
+    sources: [
+      { id: "OU-ALLY", text: "Open University Library, history of Alexandra Palace: on 2 November 1936 the world's first regular high-definition public television broadcast took place from the BBC studios at Alexandra Palace (checked 22 Dec 2026).", url: "https://www.open.ac.uk/library/digital-archive/exhibition/101/theme/1/page/2" }
+    ]
   }
 ];
 
