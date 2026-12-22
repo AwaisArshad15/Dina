@@ -19,22 +19,22 @@ function caveSVG(mode, cap) {
       '<path d="M120 190V118Q150 98 200 108Q250 96 280 116V190Z" fill="#6aa65c"/><path d="M120 140Q170 120 200 130Q240 116 280 138V190H120Z" fill="#4d8a4a"/><path d="M130 100Q150 80 170 96M230 90Q250 72 268 92" stroke="#fff" stroke-width="5" opacity=".35" stroke-linecap="round"/>' +
       '<path d="M0 190H400V210H0Z" fill="#3d3028"/><ellipse cx="200" cy="196" rx="56" ry="9" fill="#2a2018"/><circle cx="200" cy="170" r="70" fill="url(#' + rid + ')"/>' +
       '<path d="M178 196L200 188L222 196" stroke="#6b4a2f" stroke-width="5" stroke-linecap="round"/>' + kFlame(194, 192, 1.1) + kFlame(208, 192, 0.8) +
-      kFigure(110, 200, 0.62, { robe: "#9a7048", trim: "#6b4a2f", item: "spear", pose: "hold" }) + kFigure(300, 200, 0.62, { robe: "#a98258", trim: "#6b4a2f", dir: -1, skin: "#a56a42" });
+      kFigure(110, 200, 0.62, { robe: "#9a7048", trim: "#6b4a2f", item: "spear", pose: "hold", walk: 44, walkMs: 3000 }) + kFigure(300, 200, 0.62, { robe: "#a98258", trim: "#6b4a2f", dir: -1, skin: "#a56a42", walk: 44, walkMs: 3000, walkDelay: 400 });
   } else if (mode === "pigments") {
     o += '<path d="M0 210V40Q40 8 200 10Q360 8 400 40V210Z" fill="url(#' + wall + ')"/>' + horseShape(250, 40, 1.05, "#a8452f") +
       '<path d="M0 150H400V210H0Z" fill="#4a3a30"/><path d="M0 150Q200 140 400 150" stroke="#2a2018" stroke-width="3" fill="none"/>';
     [["Red", "#b3432a"], ["Yellow", "#e0b445"], ["Black", "#1d1d22"], ["Brown", "#7a5230"]].forEach(function (p, i) {
       const cx = 62 + i * 86;
-      o += '<ellipse cx="' + cx + '" cy="178" rx="30" ry="9" fill="#8a7a6a"/><path d="M' + (cx - 24) + " 176Q" + cx + " " + (146 - (i % 2) * 6) + " " + (cx + 24) + ' 176Z" fill="' + p[1] + '"/><ellipse cx="' + cx + '" cy="176" rx="24" ry="5" fill="' + p[1] + '"/>' +
-        '<rect x="' + (cx - 21) + '" y="194" width="42" height="14" rx="7" fill="#fbfbf4" opacity="0.92"/><text class="svgt" x="' + cx + '" y="205" text-anchor="middle" style="font-size:12px">' + p[0] + "</text>";
+      o += '<g data-seq="' + i + '/4" data-rise="12" data-ms="800"><ellipse cx="' + cx + '" cy="178" rx="30" ry="9" fill="#8a7a6a"/><path d="M' + (cx - 24) + " 176Q" + cx + " " + (146 - (i % 2) * 6) + " " + (cx + 24) + ' 176Z" fill="' + p[1] + '"/><ellipse cx="' + cx + '" cy="176" rx="24" ry="5" fill="' + p[1] + '"/>' +
+        '<rect x="' + (cx - 21) + '" y="194" width="42" height="14" rx="7" fill="#fbfbf4" opacity="0.92"/><text class="svgt" x="' + cx + '" y="205" text-anchor="middle" style="font-size:12px">' + p[0] + "</text></g>";
     });
     o += '<ellipse cx="330" cy="168" rx="22" ry="7" fill="#9a8a7a"/><rect x="326" y="150" width="30" height="8" rx="4" transform="rotate(-24 340 154)" fill="#7a6a5a"/>';
   } else {
     o += '<path d="M0 210V50Q60 6 200 8Q340 6 400 50V210Z" fill="url(#' + wall + ')"/>';
     for (let i = 0; i < 46; i++) o += '<circle cx="' + ((i * 83) % 400) + '" cy="' + (20 + ((i * 47) % 150)) + '" r="' + (1 + (i % 3) * 0.6) + '" fill="#000" opacity="0.14"/>';
-    o += '<circle cx="70" cy="150" r="110" fill="url(#' + rid + ')"/>' + horseShape(86, 62, 1.45, "#c8761f") + horseShape(196, 84, 1.25, "#1d1d22") + horseShape(300, 56, 1.35, "#a8452f", -1) +
+    o += '<circle cx="70" cy="150" r="110" fill="url(#' + rid + ')"/>' + '<g data-seq="0/3" data-rise="8" data-ms="1400">' + horseShape(86, 62, 1.45, "#c8761f") + '</g><g data-seq="1/3" data-rise="8" data-ms="1400">' + horseShape(196, 84, 1.25, "#1d1d22") + '</g><g data-seq="2/3" data-rise="8" data-ms="1400">' + horseShape(300, 56, 1.35, "#a8452f", -1) + "</g>" +
       '<path d="M150 150Q164 126 190 134L218 126" fill="none" stroke="#e0b445" stroke-width="5" stroke-linecap="round"/><path d="M232 150q8 -6 16 0t16 0t16 0" stroke="#fbfbf4" stroke-width="3.5" fill="none" opacity="0.7"/>' +
-      '<path d="M0 186H400V210H0Z" fill="#3d3028"/>' + kFigure(60, 204, 0.7, { robe: "#9a7048", trim: "#6b4a2f", item: "torch", pose: "up" }) + kFigure(120, 206, 0.55, { robe: "#a98258", trim: "#6b4a2f", skin: "#a56a42" });
+      '<path d="M0 186H400V210H0Z" fill="#3d3028"/>' + kFigure(60, 204, 0.7, { robe: "#9a7048", trim: "#6b4a2f", item: "torch", pose: "up", walk: 46, walkMs: 3000 }) + kFigure(120, 206, 0.55, { robe: "#a98258", trim: "#6b4a2f", skin: "#a56a42", walk: 40, walkMs: 3000, walkDelay: 500 });
   }
   return o + kCap(cap);
 }

@@ -22,7 +22,8 @@ function runLesson(topic, level, done, opts) {
     show(
       '<div class="lesson" style="--c:' + sub.color + '">' +
       '<header class="lh"><button class="btn plain sm" id="lx">Leave</button><h2>' + esc(opts.title || topic.title) + '</h2>' +
-      '<button class="btn plain sm" id="lvn">Change voice</button><button class="btn plain sm" id="lv">Voice ' + (S.settings.voice ? "on" : "off") + '</button></header>' +
+      '<button class="btn plain sm" id="lvn">Change voice</button><button class="btn plain sm" id="lv">Voice ' + (S.settings.voice ? "on" : "off") + '</button>' +
+      '<button class="btn plain sm" id="lmo">Motion ' + (S.settings.motion === false ? "off" : "on") + '</button></header>' +
       '<div class="dots" aria-hidden="true">' + dots + '</div>' +
       '<div class="stage" id="stage"></div>' +
       '<p class="cap" id="cap">' + esc(b.say) + '</p><div id="extra"></div>' +
@@ -35,6 +36,7 @@ function runLesson(topic, level, done, opts) {
     if (b.reveal && answered[i]) stage.innerHTML = b.reveal;
     else if (b.svg) stage.innerHTML = b.svg;
     else if (b.draw) cleanup = b.draw(stage) || null;
+    if (!b.draw || (b.reveal && answered[i])) motionPlay(stage, b, i);
 
     const nx = document.getElementById("nx");
     const spots = b.spots || [];
@@ -67,9 +69,16 @@ function runLesson(topic, level, done, opts) {
       if (!S.settings.voice) stopSpeech();
       this.textContent = "Voice " + (S.settings.voice ? "on" : "off");
     });
+    document.getElementById("lmo").addEventListener("click", function () {
+      S.settings.motion = S.settings.motion === false;
+      saveState();
+      this.textContent = "Motion " + (S.settings.motion === false ? "off" : "on");
+      if (S.settings.motion === false) motionStop(document.getElementById("stage")); else motionReplay(document.getElementById("stage"));
+    });
     document.getElementById("bk").addEventListener("click", function () { if (i > 0) { i--; render(); } });
     document.getElementById("again").addEventListener("click", function () {
       speak(b.say + (b.predict && !answered[i] ? " " + b.predict.q : ""));
+      motionReplay(document.getElementById("stage"));
     });
     nx.addEventListener("click", function () {
       sfx.tap();
@@ -98,7 +107,7 @@ function runLesson(topic, level, done, opts) {
         if (!ok) btn.classList.add("wrong");
         ok ? sfx.good() : sfx.nope();
         document.getElementById("pfb").innerHTML = '<p class="why">' + (ok ? "Yes. " : "Good try. ") + esc(p.why) + "</p>";
-        if (b.reveal) { if (cleanup) { cleanup(); cleanup = null; } document.getElementById("stage").innerHTML = b.reveal; if (b.spots && b.spots.length) renderExtras(b, document.getElementById("stage"), found[i], function () { curGate(); }); }
+        if (b.reveal) { if (cleanup) { cleanup(); cleanup = null; } document.getElementById("stage").innerHTML = b.reveal; motionPlay(document.getElementById("stage"), b, i); if (b.spots && b.spots.length) renderExtras(b, document.getElementById("stage"), found[i], function () { curGate(); }); }
         if (curGate) curGate(); else nx.disabled = false;
       });
     });
@@ -131,6 +140,7 @@ function renderExtras(b, stage, seen, onChange) {
     };
     window.addEventListener("resize", place);
     setTimeout(place, 0);
+    motionPins(stage);
   }
   if (b.fact) h += '<div class="fact"><b>Key fact</b><span>' + esc(b.fact) + "</span></div>";
   if (b.words) h += '<div class="words"><b>Key words</b>' + b.words.map(function (w, k) { return '<button class="wd" data-w="' + k + '">' + esc(w[0]) + "</button>"; }).join("") + '<p class="wdef" id="wdef"></p></div>';

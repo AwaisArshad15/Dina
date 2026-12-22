@@ -159,3 +159,11 @@ h1,h2{font-family:var(--font-hand);font-weight:400;margin:0}
 .journal{background:#fbfbf4;border:2px solid var(--ink);border-radius:12px;padding:12px 18px;height:100%;overflow:auto;background-image:repeating-linear-gradient(transparent 0 27px,#d9e0cc 27px 28px)}.journal h3{font-family:'Patrick Hand',cursive;font-size:26px;margin:0 0 6px;color:var(--c)}.journal ul{margin:0;padding-left:20px;font-size:17px;line-height:28px}.jw{font-size:16px;line-height:1.4}
 .stage svg{max-height:38vh}.fact,.lookc,.words{font-size:16px}.lesson .cap{margin-bottom:6px}
 @media (max-height:800px){.stage svg{max-height:34vh}}
+
+/* Motion layer (see 9g_motion.js). Ambient loops stop for people who ask for less movement. */
+.mflap{transform-box:fill-box;transform-origin:50% 100%;animation:mflap .55s ease-in-out infinite alternate}
+@keyframes mflap{from{transform:scaleY(1)}to{transform:scaleY(-.7)}}
+.mfly{animation:mfly 24s linear infinite}
+@keyframes mfly{from{transform:translateX(-120px)}to{transform:translateX(520px)}}
+.stage svg{cursor:pointer}
+@media (prefers-reduced-motion:reduce){.mflap,.mfly{animation:none}}

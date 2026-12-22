@@ -64,7 +64,8 @@ function kFigure(x, y, s, o) {
   let g = '<g transform="translate(' + x + "," + y + ") scale(" + s * d + "," + s + ')">';
   g += '<ellipse cx="0" cy="1" rx="13" ry="2.5" fill="#000" opacity=".16"/>';
   if (o.item === "spear") g += '<path d="M15 2L17 -84" stroke="#7a5a3a" stroke-width="2.2"/><path d="M17 -84L14 -92L20 -92Z" fill="#9aa0a6" stroke="' + ink + '" stroke-width="1"/>';
-  g += '<path d="M-6 -27L-8 -3L-2 -3L0 -27Z M0 -27L2 -3L8 -3L6 -27Z" fill="' + skin + '"/><path d="M-10 -3H-1V1H-11Z M1 -3H10V1H0Z" fill="#5a3f28"/>';
+  g += '<g class="mleg" data-hip="-3,-27" data-ph="0"><path d="M-6 -27L-8 -3L-2 -3L0 -27Z" fill="' + skin + '"/><path d="M-10 -3H-1V1H-11Z" fill="#5a3f28"/></g>' +
+    '<g class="mleg" data-hip="3,-27" data-ph="1"><path d="M0 -27L2 -3L8 -3L6 -27Z" fill="' + skin + '"/><path d="M1 -3H10V1H0Z" fill="#5a3f28"/></g>';
   g += '<path d="M-10 -54L10 -54L14 -22L-14 -22Z" fill="' + robe + '" stroke="' + ink + '" stroke-width="1.6" stroke-linejoin="round"/>';
   g += '<path d="M-4 -52L-6 -24M3 -52L5 -24M9 -50L11 -26" stroke="' + ink + '" stroke-width="1" opacity=".22"/>';
   g += '<path d="M-11 -40H11" stroke="' + trim + '" stroke-width="3.2"/><path d="M-10 -54L10 -54L9 -50L-9 -50Z" fill="' + trim + '" opacity=".85"/>';
@@ -81,7 +82,20 @@ function kFigure(x, y, s, o) {
   else if (o.hat === "cap") g += '<path d="M-9 -66Q-9 -76 0 -76Q9 -76 9 -66Q4 -70 0 -70Q-4 -70 -9 -66Z" fill="' + (o.hatCol || "#d8c9a4") + '" stroke="' + ink + '" stroke-width="1.2"/>';
   else g += '<path d="M-8.5 -66Q-9 -75 0 -75Q9 -75 8.5 -66Q4 -70 0 -70Q-4 -70 -8.5 -66Z" fill="' + hair + '"/>';
   g += '<circle cx="3.6" cy="-65" r="1.1" fill="' + ink + '"/>';
-  return g + "</g>";
+  g += "</g>";
+  // o.walk = units the figure walks, in the way it faces, to arrive at (x,y). o.walkMs and o.walkDelay tune it.
+  if (o.walk) return '<g class="mwalk" data-walk="' + o.walk + '" data-dir="' + d + '"' + (o.walkMs ? ' data-ms="' + o.walkMs + '"' : "") + (o.walkDelay ? ' data-delay="' + o.walkDelay + '"' : "") + ">" + g + "</g>";
+  return g;
+}
+
+// A small river boat with a sail, resting with its keel at (x,y). Face right when dir is 1.
+function kBoat(x, y, s, dir) {
+  return '<g transform="translate(' + x + "," + y + ") scale(" + (s || 1) * (dir || 1) + "," + (s || 1) + ')"><path d="M-13 0Q0 7 13 0L10 -4H-10Z" fill="#8a5a33" stroke="#1d2b3a" stroke-width="1.4" stroke-linejoin="round"/><path d="M0 -4V-24" stroke="#1d2b3a" stroke-width="1.6"/><path d="M1 -23L11 -6H1Z" fill="#fbfbf4" stroke="#1d2b3a" stroke-width="1.3" stroke-linejoin="round"/><path d="M-1 -20L-8 -6H-1Z" fill="#efe3c4" stroke="#1d2b3a" stroke-width="1.1" stroke-linejoin="round"/></g>';
+}
+
+// A bird that crosses the sky again and again. Wings flap with CSS.
+function kBird(x, y, s, delay) {
+  return '<g transform="translate(' + x + "," + y + ") scale(" + (s || 1) + ')"><g class="mfly" style="animation-delay:' + (delay || 0) + 's"><g class="mflap"><path d="M-7 0Q-3.5 -5 0 0Q3.5 -5 7 0" stroke="#1d2b3a" stroke-width="1.5" fill="none" stroke-linecap="round"/></g></g></g>';
 }
 
 function kColumn(x, y, w, h, gid) {

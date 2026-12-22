@@ -14,17 +14,18 @@ function nileMapSVG(towns) {
     '<rect x="0" y="0" width="400" height="36" rx="8" fill="#8ec9e8"/><rect x="0" y="20" width="400" height="16" fill="#8ec9e8"/>' +
     '<text class="svgt" x="20" y="26" style="font-size:16px">Mediterranean Sea</text>' +
     '<path d="M215 112L135 36H295Z" fill="#8fbf6a" stroke="#1d2b3a" stroke-width="2" stroke-linejoin="round"/>' +
-    '<path d="M215 112L165 36M215 112V36M215 112L265 36" stroke="#5fb3e6" stroke-width="4" fill="none"/>' +
+    '<path class="mdraw" data-ms="1500" d="M215 112L165 36M215 112V36M215 112L265 36" stroke="#5fb3e6" stroke-width="4" fill="none"/>' +
     '<rect x="185" y="112" width="60" height="118" fill="#8fbf6a" stroke="#1d2b3a" stroke-width="2"/>' +
-    '<path d="M215 230V112" stroke="#5fb3e6" stroke-width="9"/>' +
+    '<path class="mdraw" data-ms="2400" d="M215 230V112" stroke="#5fb3e6" stroke-width="9" fill="none"/>' +
     '<path d="M215 158L207 174H223Z" fill="#1d2b3a"/><path d="M215 204L207 220H223Z" fill="#1d2b3a"/>' +
+    '<path id="nlg" d="M215 230V114" fill="none" stroke="none"/><g class="mride" data-path="#nlg" data-ms="11000" data-delay="2400" data-loop="1" data-rest="0.45">' + kBoat(215, 178, 0.8) + "</g>" +
     houses +
     '<path d="M148 108L158 92L168 108Z" fill="#e8c26a" stroke="#1d2b3a" stroke-width="2" stroke-linejoin="round"/>' +
     '<text class="svgt" x="142" y="106" text-anchor="end" style="font-size:16px">Giza</text>' +
     '<text class="svgt" x="274" y="86" style="font-size:16px">Delta</text>' +
-    '<text class="svgt" x="256" y="190" style="font-size:16px">River Nile</text>' +
-    '<text class="svgt" x="22" y="160" style="font-size:18px;fill:#8a6a3a">Desert</text>' +
-    '<text class="svgt" x="324" y="160" style="font-size:18px;fill:#8a6a3a">Desert</text>' +
+    '<text class="svgt" data-at="the Nile" x="256" y="190" style="font-size:16px">River Nile</text>' +
+    '<text class="svgt" data-at="desert" x="22" y="160" style="font-size:18px;fill:#8a6a3a">Desert</text>' +
+    '<text class="svgt" data-at="desert" x="324" y="160" style="font-size:18px;fill:#8a6a3a">Desert</text>' +
     '<path d="M376 82V54M369 62L376 52L383 62" stroke="#1d2b3a" stroke-width="3" fill="none"/><text class="svgt" x="376" y="102" text-anchor="middle" style="font-size:16px">N</text>' +
     '<text x="12" y="62" style="font:600 12px var(--font-body);fill:#4a5a6a">Simple sketch,</text><text x="12" y="77" style="font:600 12px var(--font-body);fill:#4a5a6a">not an exact map</text></svg>';
 }
@@ -92,11 +93,11 @@ function nilometerSVG(frac, cap) {
   }
   return '<svg viewBox="0 0 400 210" role="img" aria-label="' + esc(cap) + '">' +
     '<rect x="0" y="0" width="400" height="210" rx="8" fill="#eaf4f8"/>' + blocks +
-    '<rect x="170" y="' + wy + '" width="60" height="' + (bot - wy) + '" fill="#5fb3e6"/>' + marks +
+    '<g data-grow="0.04" data-bx="0" data-by="' + bot + '" data-delay="900" data-ms="2200"><rect x="170" y="' + wy + '" width="60" height="' + (bot - wy) + '" fill="#5fb3e6"/></g>' + marks +
     '<path d="M170 ' + goodY + 'H290" stroke="#f0b429" stroke-width="4" stroke-dasharray="8 5"/>' +
     '<text class="svgt" x="296" y="' + (goodY + 5) + '" style="font-size:15px">Good flood</text>' +
-    '<text class="svgt" x="110" y="' + (wy + 5) + '" text-anchor="end" style="font-size:15px">Water now</text>' +
-    '<path d="M114 ' + wy + 'H122" stroke="' + ink + '" stroke-width="3"/>' +
+    '<g data-rise="' + Math.round((bot - wy) * 0.96) + '" data-fade="0" data-delay="900" data-ms="2200"><text class="svgt" x="110" y="' + (wy + 5) + '" text-anchor="end" style="font-size:15px">Water now</text>' +
+    '<path d="M114 ' + wy + 'H122" stroke="' + ink + '" stroke-width="3"/></g>' +
     '<text class="svgt" x="200" y="22" text-anchor="middle" style="font-size:18px">' + esc(cap) + "</text></svg>";
 }
 
