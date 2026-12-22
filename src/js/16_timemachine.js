@@ -99,6 +99,53 @@ function runTimeTravel(stop, done) {
     document.getElementById("tx").addEventListener("click", leave);
   }
 
+  // Where-to list: the whole world by era, or Britain's own story in order.
+  const BRITAIN_TRACK = ["skara", "mustfarm", "rome", "suttonhoo", "lindisfarne", "hastings", "tower", "magna", "roses", "tudors", "stuarts", "victorians", "crime", "leisure", "battleofbritain"];
+  const BRITAIN_NOTE = { rome: "Romans in Britain", skara: "Stone Age Britain", mustfarm: "Bronze and Iron Age Britain" };
+  const ERAS = [
+    { max: Infinity, min: 10000, title: "Deep time and the first people", sub: "More than 10,000 years ago" },
+    { max: 10000, min: 2800, title: "First farmers and first cities", sub: "About 10,000 to 2,800 years ago" },
+    { max: 2800, min: 1700, title: "Greece, China and Rome", sub: "About 2,800 to 1,700 years ago" },
+    { max: 1700, min: 1000, title: "The early Middle Ages", sub: "About 1,700 to 1,000 years ago" },
+    { max: 1000, min: 0, title: "1066 and after", sub: "Less than 1,000 years ago" }
+  ];
+  let destView = "world";
+  function destButton(x, extra) {
+    const t = stopTopic(x), ts = topicState(t);
+    const open = ts.verify || levelOf(t, ts.lvl);
+    const note = !open ? "All levels done" : ts.plays === 0 ? "New" : "Level " + Math.min(ts.lvl, t.levels.length) + " next";
+    return '<button class="btn dest' + (x.id === stop.id ? " on" : " plain") + '" data-go="' + x.id + '">' + '<span class="dthumb">' + stopThumb(x.id) + '</span>' + (extra ? '<span class="dstep">' + extra + "</span>" : "") + '<b>' + esc(x.title) + "</b><br><small>" + esc(x.agoText) + " · " + note + "</small></button>";
+  }
+  function drawDests() {
+    const avail = STOPS.filter(function (x) { return !!stopTopic(x); });
+    const britain = BRITAIN_TRACK.map(function (id) { return avail.filter(function (x) { return x.id === id; })[0]; }).filter(Boolean);
+    let h = '<div class="dview"><button class="btn sm ' + (destView === "world" ? "" : "plain") + '" data-view="world">The whole world</button><button class="btn sm ' + (destView === "britain" ? "" : "plain") + '" data-view="britain">Britain\'s story, step by step</button></div>';
+    if (destView === "britain") {
+      const next = britain.filter(function (x) { const t = stopTopic(x), ts = topicState(t); return ts.verify || levelOf(t, ts.lvl); })[0];
+      h += '<p class="dnote">Follow these in order, from the oldest to the newest. Each one is a step in the story of Britain.</p><div class="dests">' + britain.map(function (x, i) {
+        return destButton(x, "Step " + (i + 1) + " of " + britain.length + (next && next.id === x.id ? " · Start here" : "") + (BRITAIN_NOTE[x.id] ? " · " + BRITAIN_NOTE[x.id] : ""));
+      }).join("") + "</div>";
+    } else {
+      h += '<div class="dests">';
+      ERAS.forEach(function (e) {
+        const list = avail.filter(function (x) { return x.ago >= e.min && x.ago < e.max; });
+        if (!list.length) return;
+        h += '<div class="dera"><b>' + esc(e.title) + "</b><small>" + esc(e.sub) + "</small></div>" + list.map(function (x) {
+          const bi = britain.indexOf(x);
+          return destButton(x, bi >= 0 ? "Britain · step " + (bi + 1) : "");
+        }).join("");
+      });
+      h += "</div>";
+    }
+    document.getElementById("tma").innerHTML = h;
+    Array.prototype.forEach.call(document.querySelectorAll("#tma [data-go]"), function (b) {
+      b.addEventListener("click", function () { const id = b.getAttribute("data-go"); cleanup(); startJourney(id); });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("#tma [data-view]"), function (b) {
+      b.addEventListener("click", function () { destView = b.getAttribute("data-view"); drawDests(); });
+    });
+  }
+
   // Phase 1: the pod and the lever.
   function ready() {
     phase = "ready";
@@ -107,15 +154,7 @@ function runTimeTravel(stop, done) {
     stage.innerHTML = '<div class="tm-ready"><div class="tm-guide"><div class="bubble sm">Destination: <b>' + esc(stop.title) + '</b>. Pick any place below, then pull the lever!</div><div class="guide mid">' + guideSVG() + "</div></div>" + podSVG(String(nowYear)) + "</div>";
     document.getElementById("tmc").textContent = "Choose where to go. Then drag the red lever down.";
     const suggested = pickStop();
-    document.getElementById("tma").innerHTML = '<div class="dests">' + STOPS.filter(function (x) { return !!stopTopic(x); }).map(function (x) {
-      const t = stopTopic(x), ts = topicState(t);
-      const open = ts.verify || levelOf(t, ts.lvl);
-      const note = !open ? "All levels done" : ts.plays === 0 ? "New" : "Level " + Math.min(ts.lvl, t.levels.length) + " next";
-      return '<button class="btn dest' + (x.id === stop.id ? " on" : " plain") + '" data-go="' + x.id + '"><span class="dthumb">' + stopThumb(x.id) + '</span><b>' + esc(x.title) + "</b><br><small>" + esc(x.agoText) + " · " + note + "</small></button>";
-    }).join("") + "</div>";
-    Array.prototype.forEach.call(document.querySelectorAll("#tma [data-go]"), function (b) {
-      b.addEventListener("click", function () { const id = b.getAttribute("data-go"); cleanup(); startJourney(id); });
-    });
+    drawDests();
     speak("Where shall we go? Tap a place, then pull the lever to start the time machine. You are going to " + stop.title + ".");
     const lever = document.getElementById("lever");
     const svg = document.getElementById("pod");

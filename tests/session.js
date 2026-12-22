@@ -110,7 +110,7 @@ const { newApp, check, summary, drive } = require("./helpers");
     const app = await newApp();
     app.d.querySelector('[data-start="social"]').click();
     const pk = app.d.getElementById("pick");
-    check("social: the pod lists every stop with lessons as choices", app.d.querySelectorAll("#tma .dest").length === 24);
+    check("social: the pod lists every stop with lessons as choices", app.d.querySelectorAll("#tma .dest").length === 25);
     check("social: the first stop (deep time) is marked as the chosen destination", /Dinosaurs/.test(app.d.querySelector("#tma .dest.on").textContent));
     app.d.querySelector('#tma [data-go="maya"]').click();
     check("social: choosing the Maya sets the pod destination", /The Maya/.test(app.d.querySelector(".tm-guide").textContent) && /The Maya/.test(app.d.querySelector("#tma .dest.on").textContent));
@@ -120,7 +120,7 @@ const { newApp, check, summary, drive } = require("./helpers");
     // Social studies opens with the time machine, then lands on the stop.
     const app = await newApp();
     const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-    ["his-deep", "his-early", "his-skara", "his-bronze-iron", "his-baghdad", "his-russia", "his-japan", "his-china", "his-vikings", "his-anglosaxon", "his-benin", "his-normans", "his-castles", "his-magna", "his-roses", "his-greece", "his-rome", "his-inca", "his-aztec"].forEach((id) => { app.dl.S().topics[id] = { lvl: 13, verify: null, plays: 0, hist: [] }; });
+    ["his-deep", "his-early", "his-skara", "his-bronze-iron", "his-baghdad", "his-russia", "his-japan", "his-china", "his-vikings", "his-anglosaxon", "his-benin", "his-normans", "his-castles", "his-magna", "his-roses", "his-tudors", "his-greece", "his-rome", "his-inca", "his-aztec"].forEach((id) => { app.dl.S().topics[id] = { lvl: 13, verify: null, plays: 0, hist: [] }; });
     app.d.querySelector('[data-start="social"]').click();
     check("social: opens the time machine pod with a lever", !!app.d.getElementById("pod") && !!app.d.getElementById("lever"));
     check("social: the pod shows the stop to travel to", /Ancient Egypt/.test(app.d.querySelector(".tm-guide").textContent));
@@ -181,7 +181,8 @@ const { newApp, check, summary, drive } = require("./helpers");
       { id: "his-normans", title: "The Norman Conquest", year: "2098", month: "09", long: true, reset: true, gates: (n) => n[2].sortDone && n[3].lessonBeats >= 3 && n[4].claimQs === 3 && n[5].explainDone },
       { id: "his-castles", title: "Castles", year: "2098", month: "10", long: true, reset: true, gates: (n) => n[2].sortDone && n[3].lessonBeats >= 3 && n[4].claimQs === 3 && n[5].explainDone },
       { id: "his-magna", title: "Magna Carta and King John", year: "2098", month: "11", long: true, reset: true, gates: (n) => n[2].sortDone && n[3].lessonBeats >= 3 && n[4].claimQs === 3 && n[5].explainDone },
-      { id: "his-roses", title: "The Wars of the Roses", year: "2098", month: "12", long: true, reset: true, gates: (n) => n[2].sortDone && n[3].lessonBeats >= 3 && n[4].claimQs === 3 && n[5].explainDone }
+      { id: "his-roses", title: "The Wars of the Roses", year: "2098", month: "12", long: true, reset: true, gates: (n) => n[2].sortDone && n[3].lessonBeats >= 3 && n[4].claimQs === 3 && n[5].explainDone },
+      { id: "his-tudors", title: "The Tudors", year: "2100", month: "01", long: true, reset: true, gates: (n) => n[2].sortDone && n[3].lessonBeats >= 3 && n[4].claimQs === 3 && n[5].explainDone }
     ];
     let expectStars = 18;
     for (const r of rest) {

@@ -195,6 +195,14 @@ const STOPS = [
     ]
   },
   {
+    id: "tudors", topic: "his-tudors", title: "The Tudors", place: "Hampton Court Palace, Surrey, England", lat: 51.40, lon: -0.34,
+    ago: 486, calendar: "about AD 1540", agoText: "about 486 years ago",
+    arrive: "You have arrived at a great red-brick palace by the Thames, about 486 years ago. King Henry VIII is at court and a new Church of England is taking shape.",
+    sources: [
+      { id: "WIKI-HENRY8", text: "Wikipedia, Henry VIII: king from 22 April 1509 to 28 January 1547; he improved Hampton Court Palace (checked 22 Dec 2026).", url: "https://en.wikipedia.org/wiki/Henry_VIII" }
+    ]
+  },
+  {
     id: "moscow", topic: "his-russia", title: "Russia: Rus to Catherine", place: "Moscow, Russia", lat: 55.75, lon: 37.62,
     ago: 480, calendar: "AD 1547", agoText: "about 480 years ago",
     arrive: "You have arrived in Moscow on 16 January 1547, about 480 years ago. A young ruler named Ivan is being crowned the first Tsar of all Russia.",

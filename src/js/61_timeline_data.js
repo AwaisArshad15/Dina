@@ -171,6 +171,13 @@ const TIMELINE = [
     ]
   },
   {
+    id: "tudors", y: 1540, label: "Henry VIII's court", sub: "Hampton Court, England", calendar: "about AD 1540", color: "#c8432f",
+    icon: '<circle cx="50" cy="50" r="30" fill="#c8432f" stroke="#1d2b3a" stroke-width="4"/><circle cx="50" cy="50" r="17" fill="#fbfbf4" stroke="#1d2b3a" stroke-width="3"/><circle cx="50" cy="50" r="7" fill="#f0b429" stroke="#1d2b3a" stroke-width="3"/>',
+    sources: [
+      { id: "WIKI-HENRY8", text: "Wikipedia, Henry VIII: king from 1509 to 1547 (checked 22 Dec 2026).", url: "https://en.wikipedia.org/wiki/Henry_VIII" }
+    ]
+  },
+  {
     id: "moscow", y: 1547, label: "Ivan crowned first Tsar, Moscow", sub: "Russia", calendar: "16 January AD 1547", color: "#c8432f",
     icon: '<path d="M50 14Q30 34 34 46H66Q70 34 50 14Z" fill="#c8432f" stroke="#1d2b3a" stroke-width="3"/><rect x="34" y="46" width="32" height="38" fill="#e9dcc0" stroke="#1d2b3a" stroke-width="3"/>',
     sources: [

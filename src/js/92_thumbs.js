@@ -20,6 +20,7 @@ function stopThumb(id) {
     tower: function () { return ctCastleSVG("", 2); },
     magna: function () { return mgMeadowSVG("", 2); },
     roses: function () { return wrRosesSVG("", 2); },
+    tudors: function () { return tdFleetSVG("", 2); },
     mustfarm: function () { return bnStiltSVG("", 2); },
     egypt: function () { return workersSVG(""); },
     indus: function () { return citadelSVG(); },
