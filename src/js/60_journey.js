@@ -154,6 +154,14 @@ const STOPS = [
     ]
   },
   {
+    id: "magna", topic: "his-magna", title: "Magna Carta and King John", place: "Runnymede, Surrey, England", lat: 51.44, lon: -0.56,
+    ago: 811, calendar: "15 June AD 1215", agoText: "811 years ago",
+    arrive: "You have arrived in a water-meadow by the River Thames, 811 years ago. A king and his rebel barons are about to agree a charter.",
+    sources: [
+      { id: "WIKI-MAGNA", text: "Wikipedia, Magna Carta: sealed on 15 June 1215 at Runnymede near Windsor (checked 22 Dec 2026).", url: "https://en.wikipedia.org/wiki/Magna_Carta" }
+    ]
+  },
+  {
     id: "inca", topic: "his-inca", title: "The Incas", place: "Machu Picchu, Peru", lat: -13.16, lon: -72.55,
     ago: 575, calendar: "about AD 1450", agoText: "about 575 years ago",
     arrive: "You have arrived at Machu Picchu, in Peru. It is about 575 years ago, and the Inca are building a city in the clouds.",

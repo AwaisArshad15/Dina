@@ -18,6 +18,7 @@ function stopThumb(id) {
     moscow: function () { return ruDomesSVG("", 1); },
     hastings: function () { return nmHillSVG("", 2); },
     tower: function () { return ctCastleSVG("", 2); },
+    magna: function () { return mgMeadowSVG("", 2); },
     mustfarm: function () { return bnStiltSVG("", 2); },
     egypt: function () { return workersSVG(""); },
     indus: function () { return citadelSVG(); },

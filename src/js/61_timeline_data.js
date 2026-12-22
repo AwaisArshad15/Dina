@@ -122,6 +122,13 @@ const TIMELINE = [
     ]
   },
   {
+    id: "magna", y: 1215, label: "Magna Carta sealed", sub: "Runnymede, England", calendar: "15 June AD 1215", color: "#2f5fd0",
+    icon: '<rect x="24" y="18" width="52" height="64" rx="3" fill="#fbf6e4" stroke="#1d2b3a" stroke-width="4"/><path d="M34 34H66M34 46H66M34 58H54" stroke="#1d2b3a" stroke-width="3"/><circle cx="62" cy="68" r="9" fill="#b8321f" stroke="#1d2b3a" stroke-width="3"/>',
+    sources: [
+      { id: "WIKI-MAGNA", text: "Wikipedia, Magna Carta: sealed on 15 June 1215 (checked 22 Dec 2026).", url: "https://en.wikipedia.org/wiki/Magna_Carta" }
+    ]
+  },
+  {
     id: "machu", y: 1450, label: "Machu Picchu built", sub: "The Incas", calendar: "about AD 1450", color: "#17856b",
     icon: '<path d="M6 84L26 64H46L60 46H78L94 30V84Z" fill="#8b8372"/><path d="M12 76H40M30 58H58M52 42H80" stroke="#8fbf6a" stroke-width="6"/>',
     sources: [
