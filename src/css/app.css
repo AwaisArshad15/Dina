@@ -25,6 +25,7 @@ h1,h2{font-family:var(--font-hand);font-weight:400;margin:0}
 .soon .tab{display:inline-block;background:var(--c);color:#fff;font-family:var(--font-hand);font-size:30px;padding:6px 24px;border-radius:8px;margin-bottom:18px}
 @media (prefers-reduced-motion:reduce){.hoop{animation:none}}
 .btn:disabled{opacity:.45;cursor:default}
+.btn.muted{background:#f0b429;border-color:var(--ink)}
 .btn.sm{min-height:44px;padding:0 18px;font-size:16px}
 .lesson{max-width:760px;margin:0 auto}
 .lh{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}

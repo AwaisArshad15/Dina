@@ -23,7 +23,7 @@ function runLesson(topic, level, done, opts) {
     show(
       '<div class="lesson" style="--c:' + sub.color + '">' +
       '<header class="lh"><button class="btn plain sm" id="lx">Leave</button><h2>' + esc(opts.title || topic.title) + '</h2>' +
-      '<button class="btn plain sm" id="lvn">Change voice</button><button class="btn plain sm" id="lv">Voice ' + (S.settings.voice ? "on" : "off") + '</button>' +
+      '<button class="btn plain sm" id="lvn">Change voice</button><button class="btn plain sm' + (S.settings.voice ? "" : " muted") + '" id="lv" aria-pressed="' + (S.settings.voice ? "false" : "true") + '">' + (S.settings.voice ? "Mute voice" : "Unmute voice") + '</button>' +
       '<button class="btn plain sm" id="lmo">Motion ' + (S.settings.motion === false ? "off" : "on") + '</button></header>' +
       '<div class="dots" aria-hidden="true">' + dots + '</div>' +
       '<div class="stage" id="stage"></div>' +
@@ -61,14 +61,17 @@ function runLesson(topic, level, done, opts) {
       S.settings.voiceName = n;
       S.settings.voice = true;
       saveState();
-      document.getElementById("lv").textContent = "Voice on";
+      const mb = document.getElementById("lv");
+      mb.textContent = "Mute voice"; mb.classList.remove("muted"); mb.setAttribute("aria-pressed", "false");
       speak("Hello, I am your guide. Shall we explore?");
     });
     document.getElementById("lv").addEventListener("click", function () {
       S.settings.voice = !S.settings.voice;
       saveState();
       if (!S.settings.voice) stopSpeech();
-      this.textContent = "Voice " + (S.settings.voice ? "on" : "off");
+      this.textContent = S.settings.voice ? "Mute voice" : "Unmute voice";
+      this.classList.toggle("muted", !S.settings.voice);
+      this.setAttribute("aria-pressed", S.settings.voice ? "false" : "true");
     });
     document.getElementById("lmo").addEventListener("click", function () {
       S.settings.motion = S.settings.motion === false;
