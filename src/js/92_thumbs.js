@@ -68,7 +68,11 @@ function topicThumb(topicId) {
       "geo-amazon": function () { return gaAmazonSVG("The Amazon", 0); },
       "geo-rockcycle": function () { return gbRockSVG("The rock cycle", 0); },
       "geo-weathering": function () { return gcWeatherSVG("Weathering and erosion", 0); },
-      "geo-coasts": function () { return gdCoastSVG("Coasts", 0); }
+      "geo-coasts": function () { return gdCoastSVG("Coasts", 0); },
+      "cit-council": function () { return ctArt("Local government", "hall"); },
+      "cit-rights": function () { return ctArt("Rights and laws", "law"); },
+      "cit-money": function () { return ctArt("Money", "coins"); },
+      "cit-consumer": function () { return ctArt("Fair trade", "stall"); }
     };
     return m[topicId] ? stripCap(m[topicId]()).replace("<svg ", '<svg aria-hidden="true" ') : "";
   } catch (e) { return ""; }
