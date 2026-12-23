@@ -53,7 +53,8 @@ function topicThumb(topicId) {
       "geo-rivers": function () { return gvRiverSVG("Rivers and mountains", 2); },
       "geo-settlements": function () { return gsLadderSVG("Settlements", 4); },
       "geo-uk": function () { return gkUKSVG("United Kingdom", 2); },
-      "geo-lakes": function () { return gqLakeSVG("Lake District", 0); }
+      "geo-lakes": function () { return gqLakeSVG("Lake District", 0); },
+      "geo-europe": function () { return gzEuropeSVG("Europe and Russia", 0); }
     };
     return m[topicId] ? stripCap(m[topicId]()).replace("<svg ", '<svg aria-hidden="true" ') : "";
   } catch (e) { return ""; }
