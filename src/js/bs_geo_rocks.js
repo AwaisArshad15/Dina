@@ -51,7 +51,7 @@ function gbRockSVG(cap, n) {
   const SORTCFG = { prompt: "Tap an item. Then tap where it belongs.", afterPick: "Now tap where it belongs.", afterPick0: "Tap an item first." };
 
   defTopic({
-    id: "geo-rockcycle", subject: "social", geo: true, year: 5, strand: "Geology: The rock cycle", title: "The rock cycle", status: "complete", sources: SRC,
+    id: "geo-rockcycle", subject: "social", geo: true, group: "rocks", year: 5, strand: "Geology: The rock cycle", title: "The rock cycle", status: "complete", sources: SRC,
     levels: [
       lv(1, "place", "three-kinds-of-rock", [
         { say: "Rock occurs naturally. People use rock for many different purposes.", svg: gbRockSVG("Rock", 0), fact: "Rock occurs naturally and can be used for different purposes (Oak National Academy).", words: [["rock", "a hard natural material made of grains or crystals"], ["geology", "the study of rocks and how Earth is made"]] },

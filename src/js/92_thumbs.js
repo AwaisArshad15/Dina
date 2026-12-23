@@ -46,6 +46,7 @@ function topicThumb(topicId) {
       "sci4-states": function () { return statesPanelsSVG(); },
       "sci4-changing": function () { return stateChangeSVG("all", ""); },
       "sci4-watercycle": function () { return waterCycleSVG("all", ""); },
+      "sci3-rocks": function () { return gfSoilSVG("Rocks, soils and fossils", 0); },
       "eng4-fronted": function () { return sentenceSVG([{ t: "Suddenly", k: "adv" }, { t: ",", k: "comma" }, { t: "the" }, { t: "door" }, { t: "opened" }], "Fronted adverbials"); },
       "eng4-prefixes": function () { return wordSVG("un", "happy", "Prefixes"); },
       "geo-mapskills": function () { return gmGridSVG("Map skills", 2, [18, 50]); },
@@ -65,7 +66,9 @@ function topicThumb(topicId) {
       "geo-trade": function () { return giTradeSVG("Trade", 1); },
       "geo-italy": function () { return gpItalySVG("Northern Italy", 0); },
       "geo-amazon": function () { return gaAmazonSVG("The Amazon", 0); },
-      "geo-rockcycle": function () { return gbRockSVG("The rock cycle", 0); }
+      "geo-rockcycle": function () { return gbRockSVG("The rock cycle", 0); },
+      "geo-weathering": function () { return gcWeatherSVG("Weathering and erosion", 0); },
+      "geo-coasts": function () { return gdCoastSVG("Coasts", 0); }
     };
     return m[topicId] ? stripCap(m[topicId]()).replace("<svg ", '<svg aria-hidden="true" ') : "";
   } catch (e) { return ""; }

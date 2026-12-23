@@ -123,11 +123,18 @@ function runTimeTravel(stop, done) {
     if (destView === "geo") {
       const gl = TOPICS.filter(function (t) { return t.geo; });
       const gnext = gl.filter(unfinished)[0];
-      h += '<p class="dnote">Lessons about maps and places. Follow them in order.</p><div class="dests">' + gl.map(function (t, i) {
-        const ts = topicState(t), open = ts.verify || levelOf(t, ts.lvl);
-        const note = !open ? "All levels done" : ts.plays === 0 ? "New" : "Level " + Math.min(ts.lvl, t.levels.length) + " next";
-        return '<button class="btn dest geo plain" data-geo="' + t.id + '"><span class="dthumb">' + topicThumb(t.id) + '</span><span class="dstep">Step ' + (i + 1) + " of " + gl.length + (gnext && gnext.id === t.id ? " · Start here" : "") + "</span><b>" + esc(t.title) + "</b><br><small>" + esc(t.strand) + " · " + note + "</small></button>";
-      }).join("") + "</div>";
+      const GROUPS = [{ id: "maps", title: "Maps and places", sub: "Follow these in order." }, { id: "rocks", title: "Rocks and landscapes", sub: "How Earth's rocks form and change the land." }, { id: "citizen", title: "Citizenship", sub: "How people live and decide things together." }];
+      h += '<p class="dnote">Lessons about maps, places and the world around us. Follow them in order within each group.</p><div class="dests">';
+      GROUPS.forEach(function (g) {
+        const list = gl.filter(function (t) { return (t.group || "maps") === g.id; });
+        if (!list.length) return;
+        h += '<div class="dera"><b>' + esc(g.title) + "</b><small>" + esc(g.sub) + "</small></div>" + list.map(function (t, i) {
+          const ts = topicState(t), open = ts.verify || levelOf(t, ts.lvl);
+          const note = !open ? "All levels done" : ts.plays === 0 ? "New" : "Level " + Math.min(ts.lvl, t.levels.length) + " next";
+          return '<button class="btn dest geo plain" data-geo="' + t.id + '"><span class="dthumb">' + topicThumb(t.id) + '</span><span class="dstep">Step ' + (i + 1) + " of " + list.length + (gnext && gnext.id === t.id ? " · Start here" : "") + "</span><b>" + esc(t.title) + "</b><br><small>" + esc(t.strand) + " · " + note + "</small></button>";
+        }).join("");
+      });
+      h += "</div>";
     } else if (destView === "britain") {
       const next = britain.filter(function (x) { const t = stopTopic(x), ts = topicState(t); return ts.verify || levelOf(t, ts.lvl); })[0];
       h += '<p class="dnote">Follow these in order, from the oldest to the newest. Each one is a step in the story of Britain.</p><div class="dests">' + britain.map(function (x, i) {
