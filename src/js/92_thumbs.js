@@ -61,7 +61,8 @@ function topicThumb(topicId) {
       "geo-americas": function () { return gjAmericasSVG("The Americas", 1); },
       "geo-climate": function () { return guClimateSVG("Climate zones", 1); },
       "geo-biomes": function () { return gtBiomesSVG("Biomes", 1); },
-      "geo-resources": function () { return ghResourcesSVG("Resources", 0); }
+      "geo-resources": function () { return ghResourcesSVG("Resources", 0); },
+      "geo-trade": function () { return giTradeSVG("Trade", 1); }
     };
     return m[topicId] ? stripCap(m[topicId]()).replace("<svg ", '<svg aria-hidden="true" ') : "";
   } catch (e) { return ""; }
