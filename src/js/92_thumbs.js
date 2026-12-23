@@ -64,7 +64,8 @@ function topicThumb(topicId) {
       "geo-resources": function () { return ghResourcesSVG("Resources", 0); },
       "geo-trade": function () { return giTradeSVG("Trade", 1); },
       "geo-italy": function () { return gpItalySVG("Northern Italy", 0); },
-      "geo-amazon": function () { return gaAmazonSVG("The Amazon", 0); }
+      "geo-amazon": function () { return gaAmazonSVG("The Amazon", 0); },
+      "geo-rockcycle": function () { return gbRockSVG("The rock cycle", 0); }
     };
     return m[topicId] ? stripCap(m[topicId]()).replace("<svg ", '<svg aria-hidden="true" ') : "";
   } catch (e) { return ""; }
