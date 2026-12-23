@@ -57,7 +57,8 @@ function topicThumb(topicId) {
       "geo-europe": function () { return gzEuropeSVG("Europe and Russia", 0); },
       "geo-volcanoes": function () { return gyVolcSVG("Volcanoes", 1); },
       "geo-latlong": function () { return gwGlobeSVG("Latitude and longitude", 2); },
-      "geo-timezones": function () { return gxZonesSVG("Time zones", 1); }
+      "geo-timezones": function () { return gxZonesSVG("Time zones", 1); },
+      "geo-americas": function () { return gjAmericasSVG("The Americas", 1); }
     };
     return m[topicId] ? stripCap(m[topicId]()).replace("<svg ", '<svg aria-hidden="true" ') : "";
   } catch (e) { return ""; }
