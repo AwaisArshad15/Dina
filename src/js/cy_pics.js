@@ -396,3 +396,56 @@ function pxPatchAll4() {
   pxPatchBeat("his-stuarts", "A man calling himself John Johnson", function () { return pxCellarSVG("Found in the cellar"); }, null);
   pxPatchBeat("his-magna", "The defenders held out for weeks.", function () { return pxSiegeFireSVG("Siege fire"); }, null);
 }
+
+// ================= Batch 5 (Build 70) =================
+function pxScholarDeskSVG(cap) {
+  let s = tpBg(cap, "#efe6d2", "#c8a878") + '<rect x="40" y="130" width="320" height="16" rx="4" fill="#8a5f3c" stroke="' + INK + '" stroke-width="2.4"/><path d="M60 146V190M340 146V190" stroke="' + INK + '" stroke-width="6" stroke-linecap="round"/>';
+  s += pxSeq(0, 3, '<rect x="70" y="118" width="70" height="12" fill="#f4eedc" stroke="' + INK + '" stroke-width="1.8"/><rect x="74" y="108" width="66" height="10" fill="#fbf6e6" stroke="' + INK + '" stroke-width="1.8"/><rect x="72" y="98" width="68" height="10" fill="#f4eedc" stroke="' + INK + '" stroke-width="1.8"/>' + pxLabel(105, 82, "Paper from a Baghdad mill", 11), 6);
+  s += pxSeq(1, 3, kFigure(210, 136, 0.62, { robe: "#2f6a8a", trim: "#1d3f55", hat: "cap", hatCol: "#f0e8d0", pose: "hold" }), 6);
+  s += pxSeq(2, 3, '<path d="M262 128L292 120L322 128V112L292 104L262 112Z" fill="#fbf6e6" stroke="' + INK + '" stroke-width="1.8"/><path d="M292 104V120M270 114L286 110M270 120L286 116M298 110L314 114M298 116L314 120" stroke="#8a7a60" stroke-width="1.3"/>' + pxLabel(292, 92, "Book, copied by hand", 11), 6);
+  return s + kCap(cap);
+}
+function pxMachinesSVG(cap) {
+  let s = tpBg(cap, "#e3ecef", "#c9b98f") + '<rect x="20" y="164" width="360" height="26" fill="#b5a47a" stroke="' + INK + '" stroke-width="2"/>';
+  s += pxSeq(0, 2, '<path d="M60 164Q60 138 100 138H160Q200 138 200 164Z" fill="#6aa0c8" stroke="' + INK + '" stroke-width="2.4"/><rect x="124" y="104" width="12" height="34" fill="#9aa0a6" stroke="' + INK + '" stroke-width="1.6"/><path d="M130 104Q108 76 90 100M130 104Q130 70 130 62M130 104Q152 76 170 100" stroke="#4a8ac8" stroke-width="3" fill="none"/>' + pxLabel(130, 194, "Fountain: water pressure", 11), 6);
+  s += pxSeq(1, 2, '<rect x="276" y="150" width="40" height="14" rx="3" fill="#b88a3a" stroke="' + INK + '" stroke-width="2"/><path d="M296 150V110" stroke="' + INK + '" stroke-width="3"/><path d="M284 110H308L304 90H288Z" fill="#e8b93c" stroke="' + INK + '" stroke-width="2"/><path d="M296 90Q290 76 296 66Q302 76 296 90Z" fill="#f0b429" stroke="' + INK + '" stroke-width="1.4"/>' + pxLabel(296, 194, "Lamp: self-trimming", 11), 6);
+  return s + kCap(cap);
+}
+function pxBeardTaxSVG(cap) {
+  let s = tpBg(cap, "#dfe5ea", "#9fb0a0") + '<path d="M0 160H400V210H0Z" fill="#8fa58a"/>';
+  s += pxSeq(0, 3, kFigure(130, 170, 0.78, { robe: "#8a2f3a", trim: "#d9a43a", hat: "cap", hatCol: "#5a2a2a", skin: "#d9a67a" }) + '<path d="M118 98Q130 126 142 98Q130 108 118 98Z" fill="#3a2a22" stroke="' + INK + '" stroke-width="1.4"/>', 6);
+  s += pxSeq(1, 3, '<path d="M214 130Q206 110 226 108Q246 110 238 130Q232 144 214 130Z" fill="#8a6a3a" stroke="' + INK + '" stroke-width="2"/><path d="M220 108Q226 98 232 108" stroke="' + INK + '" stroke-width="2" fill="none"/><circle cx="270" cy="130" r="12" fill="#d9c27a" stroke="' + INK + '" stroke-width="2"/><circle cx="294" cy="140" r="12" fill="#d9c27a" stroke="' + INK + '" stroke-width="2"/><circle cx="256" cy="150" r="12" fill="#d9c27a" stroke="' + INK + '" stroke-width="2"/>' + pxLabel(260, 86, "100 rubles a year for a boyar", 12), 6);
+  s += pxSeq(2, 3, pxLabel(300, 190, "Beard tax, 1698", 12), 4);
+  return s + kCap(cap);
+}
+function pxCinemaSVG(cap) {
+  let s = tpBg(cap, "#2a2f45", "#3a3a44") + '<path d="M0 170H400V210H0Z" fill="#4a4a54"/><rect x="70" y="60" width="260" height="112" fill="#a8483a" stroke="' + INK + '" stroke-width="2.6"/><rect x="60" y="48" width="280" height="18" fill="#6a2a22" stroke="' + INK + '" stroke-width="2.2"/>';
+  s += pxSeq(0, 3, '<rect x="120" y="76" width="160" height="28" rx="4" fill="#f4e7a0" stroke="' + INK + '" stroke-width="2"/><text class="svgt" x="200" y="96" text-anchor="middle" style="font-size:16px;fill:#6a2a22">CINEMA</text>' + [86, 106, 126, 146, 166, 186, 206, 226, 246, 266].map(function (x) { return ""; }).join("") + '<circle cx="86" cy="90" r="4" fill="#f0b429"/><circle cx="314" cy="90" r="4" fill="#f0b429"/>', 6);
+  s += pxSeq(1, 3, '<rect x="170" y="116" width="60" height="56" fill="#3a2a22" stroke="' + INK + '" stroke-width="2"/><rect x="90" y="114" width="40" height="40" fill="#e8d8a8" stroke="' + INK + '" stroke-width="1.8"/><rect x="270" y="114" width="40" height="40" fill="#e8d8a8" stroke="' + INK + '" stroke-width="1.8"/>', 6);
+  s += pxSeq(2, 3, kFigure(150, 196, 0.42, { robe: "#5a8aa8", trim: "#2a4a60", hat: "cap", hatCol: "#2a4a60" }) + kFigure(250, 196, 0.42, { robe: "#a85a7a", trim: "#6a2a44", hat: "none", dir: -1 }) + kFigure(200, 200, 0.42, { robe: "#6a8a4a", trim: "#3a5a2a", hat: "cap", hatCol: "#3a5a2a" }) + pxLabel(334, 200, "1930s and 1940s", 11), 6);
+  return s + kCap(cap);
+}
+function pxObserverPostSVG(cap) {
+  let s = tpBg(cap, "#bcd0e0", "#8fae66") + kCloud(80, 50, 0.9) + kCloud(300, 40, 0.8) + '<path d="M0 160H400V210H0Z" fill="#8fae66"/>';
+  s += pxSeq(0, 3, '<rect x="130" y="130" width="120" height="30" fill="#a8956a" stroke="' + INK + '" stroke-width="2.4"/><path d="M122 130H258L240 116H140Z" fill="#7a6a4a" stroke="' + INK + '" stroke-width="2.2"/><path d="M146 160V176M234 160V176" stroke="' + INK + '" stroke-width="4"/>' + kFigure(190, 150, 0.4, { robe: "#5a6a4a", trim: "#3a4a2a", hat: "cap", hatCol: "#3a4a2a", pose: "up" }), 6);
+  [[300, 70, 1], [340, 96, 1], [270, 100, 1]].forEach(function (a, i) { s += pxSeq(1, 3, '<path d="M' + a[0] + " " + a[1] + "h22M" + (a[0] + 11) + " " + (a[1] - 10) + "v20M" + (a[0] + 6) + " " + (a[1] - 4) + "h10" + '" stroke="#33333f" stroke-width="3" stroke-linecap="round"/>', 4); });
+  s += pxSeq(2, 3, pxLabel(130, 98, "About 30,000 volunteers", 11) + pxLabel(300, 182, "About 1,000 posts", 11), 4);
+  return s + kCap(cap);
+}
+function pxFirstFleetSVG(cap) {
+  let s = tpBg(cap, "#d4e3ee", "#4a86b8") + '<path d="M0 140Q50 132 100 140T200 140T300 140T400 140V210H0Z" fill="#4a86b8"/><path d="M0 160Q50 152 100 160T200 160T300 160T400 160V210H0Z" fill="#3a76a8"/>';
+  function ship(x, y, sc) { return '<g transform="translate(' + x + " " + y + ") scale(" + sc + ')"><path d="M-46 0H46L36 16H-36Z" fill="#7a5030" stroke="' + INK + '" stroke-width="2.2"/><path d="M-14 0V-52M16 0V-44" stroke="' + INK + '" stroke-width="3"/><path d="M-14 -50Q-34 -32 -14 -12Z" fill="#f4eedc" stroke="' + INK + '" stroke-width="1.8"/><path d="M-14 -50Q6 -32 -14 -12Z" fill="#e8e0c8" stroke="' + INK + '" stroke-width="1.8"/><path d="M16 -42Q-2 -26 16 -10Z" fill="#f4eedc" stroke="' + INK + '" stroke-width="1.8"/><path d="M16 -42Q34 -26 16 -10Z" fill="#e8e0c8" stroke="' + INK + '" stroke-width="1.8"/></g>'; }
+  s += pxSeq(0, 3, ship(110, 120, 1) + ship(250, 108, 1.1) + ship(340, 126, 0.8), 6);
+  s += pxSeq(1, 3, pxLabel(110, 196, "Convicts: about 750 to 780", 11), 4);
+  s += pxSeq(2, 3, pxLabel(300, 196, "Others: about 550", 11), 4);
+  return s + kCap(cap);
+}
+
+function pxPatchAll5() {
+  pxPatchBeat("his-baghdad", "A scholar at the House of Wisdom copies", function () { return pxScholarDeskSVG("A scholar's desk"); }, null);
+  pxPatchBeat("his-baghdad", "In the evening the Banu Musa", function () { return pxMachinesSVG("Machines"); }, null);
+  pxPatchBeat("his-russia", "Men who keep their beards must pay.", function () { return pxBeardTaxSVG("A tax"); }, null);
+  pxPatchBeat("his-leisure", "Cinema was very popular in the 1930s", function () { return pxCinemaSVG("Going to the pictures"); }, null);
+  pxPatchBeat("his-battleofbritain", "The Observer Corps watched the sky", function () { return pxObserverPostSVG("Observer Corps"); }, null);
+  pxPatchBeat("his-crime", "The fleet carried convicts", function () { return pxFirstFleetSVG("First Fleet"); }, null);
+}
