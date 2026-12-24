@@ -449,3 +449,92 @@ function pxPatchAll5() {
   pxPatchBeat("his-battleofbritain", "The Observer Corps watched the sky", function () { return pxObserverPostSVG("Observer Corps"); }, null);
   pxPatchBeat("his-crime", "The fleet carried convicts", function () { return pxFirstFleetSVG("First Fleet"); }, null);
 }
+
+// ================= Batch 6 (Build 71): geography pictures =================
+function pxRockBlob(x, y, w, h, fill, inner) {
+  return '<g><path d="M' + (x - w / 2) + " " + y + "Q" + (x - w / 2) + " " + (y - h) + " " + (x - w / 4) + " " + (y - h) + "H" + (x + w / 4) + "Q" + (x + w / 2) + " " + (y - h) + " " + (x + w / 2) + " " + y + 'Z" fill="' + fill + '" stroke="' + INK + '" stroke-width="2.4"/>' + inner + "</g>";
+}
+function pxRockTypesSVG(cap) {
+  let s = tpBg(cap, "#e6ebe0", "#b9c19a") + '<path d="M0 170H400V210H0Z" fill="#a9b488"/>';
+  const ig = Array.from({ length: 14 }, function (_, i) { return '<path d="M' + (62 + (i * 13) % 52) + " " + (96 + (i * 7) % 56) + 'l5 -3l2 5l-5 3Z" fill="' + (i % 2 ? "#f4eedc" : "#33333f") + '"/>'; }).join("");
+  s += pxSeq(0, 3, pxRockBlob(90, 170, 100, 90, "#8a8a92", ig) + pxLabel(90, 196, "Igneous", 12), 8);
+  const sed = [0, 1, 2, 3].map(function (i) { return '<rect x="' + (200 - 46) + '" y="' + (96 + i * 18) + '" width="92" height="18" fill="' + ["#d9b878", "#c8a068", "#e0c488", "#bd9460"][i] + '" stroke="' + INK + '" stroke-width="1.4"/>'; }).join("");
+  s += pxSeq(1, 3, sed + '<rect x="154" y="96" width="92" height="72" fill="none" stroke="' + INK + '" stroke-width="2.4"/>' + pxLabel(200, 196, "Sedimentary", 12), 8);
+  const met = [0, 1, 2, 3, 4].map(function (i) { return '<path d="M' + (264 + i * 2) + " " + (170 - i * 2) + "Q" + (310) + " " + (96 + i * 14) + " " + (356 - i * 2) + " " + (170 - i * 2) + '" fill="none" stroke="' + ["#e8e0d0", "#a89a8a", "#f4eedc", "#8a7a6a", "#e0d4c0"][i] + '" stroke-width="7"/>'; }).join("");
+  s += pxSeq(2, 3, '<path d="M262 170Q262 92 310 92Q358 92 358 170Z" fill="#c8bfae" stroke="' + INK + '" stroke-width="2.4"/>' + met + pxLabel(320, 196, "Metamorphic", 12), 8);
+  return s + kCap(cap);
+}
+function pxSedLayersSVG(cap) {
+  let s = tpBg(cap, "#dfe8ec", "#c8b078") + '<rect x="60" y="60" width="280" height="120" fill="#d9b878" stroke="' + INK + '" stroke-width="2.6"/>';
+  [["#e8d4a0", 60, 24], ["#c8a068", 84, 28], ["#f0ead8", 112, 26], ["#bd9460", 138, 42]].forEach(function (l, i) { s += pxSeq(i, 4, '<rect x="62" y="' + l[1] + '" width="276" height="' + l[2] + '" fill="' + l[0] + '"/>', 6); });
+  s += pxSeq(3, 4, '<path d="M240 126q8 -8 16 0q-8 8 -16 0Z" fill="#fbfbf4" stroke="' + INK + '" stroke-width="1.4"/><path d="M248 120v12" stroke="' + INK + '" stroke-width="1"/>' + pxLabel(120, 50, "Sandstone, limestone, chalk", 11), 4);
+  return s + kCap(cap);
+}
+function pxCrystalsSVG(cap) {
+  let s = tpBg(cap, "#e6ebe0", "#b9c19a");
+  function slab(x, n, sz, seed) { let r = '<rect x="' + x + '" y="84" width="150" height="84" rx="8" fill="#6a6a74" stroke="' + INK + '" stroke-width="2.4"/>'; for (let i = 0; i < n; i++) { const cx = x + 14 + ((i * 37 + seed) % 120), cy = 96 + ((i * 23 + seed * 3) % 62); r += '<path d="M' + cx + " " + (cy - sz) + "l" + sz + " " + sz + "l-" + sz + " " + sz + "l-" + sz + ' -' + sz + 'Z" fill="' + (i % 2 ? "#f4eedc" : "#d8d8e0") + '" stroke="' + INK + '" stroke-width="1"/>'; } return r; }
+  s += pxSeq(0, 2, slab(40, 26, 3, 7) + pxLabel(115, 194, "Small crystals", 12), 8);
+  s += pxSeq(1, 2, slab(210, 5, 9, 11) + pxLabel(285, 194, "Large crystals", 12), 8);
+  s += pxLabel(200, 62, "The rate of cooling decides crystal size", 12);
+  return s + kCap(cap);
+}
+function pxEarthLayersSVG(cap) {
+  let s = tpBg(cap, "#e9e6f0", "#d6d2e4") + '<circle cx="100" cy="128" r="84" fill="#c8761f" stroke="' + INK + '" stroke-width="2.6"/><circle cx="100" cy="128" r="70" fill="#d9542f" stroke="' + INK + '" stroke-width="2"/><circle cx="100" cy="128" r="40" fill="#f0a030" stroke="' + INK + '" stroke-width="2"/><circle cx="100" cy="128" r="20" fill="#fbe08a" stroke="' + INK + '" stroke-width="2"/><circle cx="100" cy="128" r="84" fill="none" stroke="#3a7a3a" stroke-width="5"/>';
+  [["Crust", 177, 78], ["Mantle", 155, 108], ["Outer core", 130, 148], ["Inner core: solid iron, nickel", 100, 178]].forEach(function (l, i) { s += pxSeq(3 - i, 4, '<path d="M' + l[1] + " 128L205 " + l[2] + '" stroke="' + INK + '" stroke-width="1.4"/><circle cx="' + l[1] + '" cy="128" r="3" fill="' + INK + '"/>' + pxLabel(i === 3 ? 300 : 245, l[2], l[0], 11), 4); });
+  return s + kCap(cap);
+}
+function pxVolcanoTypesSVG(cap) {
+  let s = tpBg(cap, "#d8e2ea", "#a9b488") + '<path d="M0 176H400V210H0Z" fill="#8f9a70"/>';
+  s += pxSeq(0, 2, '<path d="M40 176L112 70L130 70L196 176Z" fill="#6a5a4a" stroke="' + INK + '" stroke-width="2.6" stroke-linejoin="round"/><path d="M112 70L121 56L130 70Z" fill="#c8432f"/><path d="M118 64Q112 40 122 24" stroke="#8a8a92" stroke-width="6" fill="none" stroke-linecap="round" opacity=".6"/>' + pxLabel(118, 198, "Composite: classic shape", 11), 8);
+  s += pxSeq(1, 2, '<path d="M214 176Q300 112 386 176Z" fill="#6a5a4a" stroke="' + INK + '" stroke-width="2.6"/><path d="M286 126Q300 120 314 126Q300 132 286 126Z" fill="#c8432f"/>' + pxLabel(300, 198, "Shield: gently sloping", 11), 8);
+  return s + kCap(cap);
+}
+function pxIceCrackSVG(cap) {
+  let s = tpBg(cap, "#dbe6ee", "#9a9a92") + '<rect x="80" y="50" width="240" height="130" fill="#8a8a92" stroke="' + INK + '" stroke-width="2.6"/>';
+  s += pxSeq(0, 2, '<path d="M200 50L190 90L210 120L196 160L202 180" stroke="#1d2b3a" stroke-width="5" fill="none" stroke-linejoin="round"/>' + '<path d="M200 90L190 90L210 120L200 120Z" fill="#cfe6f4" opacity=".9"/><path d="M198 124L210 124L200 156L196 156Z" fill="#cfe6f4" opacity=".9"/>' + pxLabel(330, 120, "Ice in the crack", 12), 6);
+  s += pxSeq(1, 2, '<path d="M190 92H160M210 92H240" stroke="#c8432f" stroke-width="3" stroke-linecap="round"/><path d="M160 92l8 -5M160 92l8 5M240 92l-8 -5M240 92l-8 5" stroke="#c8432f" stroke-width="3" stroke-linecap="round"/>' + pxLabel(200, 198, "Ice forces the crack apart", 12), 6);
+  return s + kCap(cap);
+}
+function pxAcidRainSVG(cap) {
+  let s = tpBg(cap, "#c8d2dc", "#8a8a92") + kCloud(200, 56, 1.1) + '<path d="M0 160H400V210H0Z" fill="#7a7a82"/><path d="M130 160Q150 112 200 108Q250 112 270 160Z" fill="#9a9aa2" stroke="' + INK + '" stroke-width="2.4"/>';
+  s += pxSeq(0, 2, [150, 180, 210, 240].map(function (x) { return '<path d="M' + x + " 86v22M" + (x + 12) + " 92v20" + '" stroke="#4a8ac8" stroke-width="3" stroke-linecap="round"/>'; }).join("") + pxLabel(330, 96, "Acid in rain", 12), 6);
+  s += pxSeq(1, 2, '<path d="M176 130l6 6l-4 6M214 124l-5 7l5 6M236 138l7 3" stroke="#6a6a72" stroke-width="2" fill="none"/>' + pxLabel(200, 186, "Slowly breaks up the rock", 12), 6);
+  return s + kCap(cap);
+}
+function pxRootsSVG(cap) {
+  let s = tpBg(cap, "#dfe8ec", "#8a8a92") + '<rect x="0" y="120" width="400" height="90" fill="#8a8a92"/><path d="M0 120H400" stroke="' + INK + '" stroke-width="2"/>';
+  s += pxSeq(0, 2, kTree(120, 124, 1) + '<path d="M120 124Q112 150 96 172M120 124Q128 154 150 176M120 124V168" stroke="#6b4a2f" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M94 172l-8 8M150 176l8 8" stroke="' + INK + '" stroke-width="2"/>' + pxLabel(120, 198, "Roots in rock", 12), 6);
+  s += pxSeq(1, 2, '<ellipse cx="300" cy="150" rx="40" ry="14" fill="#3a3028" stroke="' + INK + '" stroke-width="2"/><path d="M262 150Q250 120 280 108" stroke="#3a3028" stroke-width="3" fill="none" stroke-dasharray="4 3"/><ellipse cx="270" cy="112" rx="10" ry="7" fill="#b5835a" stroke="' + INK + '" stroke-width="1.8"/><circle cx="264" cy="109" r="1.6" fill="' + INK + '"/>' + pxLabel(300, 198, "Burrowing animals", 12), 6);
+  return s + kCap(cap);
+}
+function pxHardSoftSVG(cap) {
+  let s = tpBg(cap, "#d4e3ee", "#4a86b8") + '<path d="M0 150Q100 142 200 150T400 150V210H0Z" fill="#4a86b8"/>';
+  s += pxSeq(0, 2, '<path d="M20 150V80Q40 70 130 70V150Z" fill="#a89a8a" stroke="' + INK + '" stroke-width="2.6"/><path d="M20 90H130M20 110H130M20 130H130" stroke="#7a6a5a" stroke-width="1.4"/>' + pxLabel(92, 196, "Hard rock: erodes slower", 11), 8);
+  s += pxSeq(1, 2, '<path d="M330 150V100Q330 80 390 78V150Z" fill="#d9b878" stroke="' + INK + '" stroke-width="2.6"/><path d="M130 150Q200 150 330 150" stroke="#d9b878" stroke-width="2"/><path d="M130 70L130 150L150 150L150 120Q200 150 250 140L330 150V100" fill="none"/><path d="M130 86Q160 120 200 134Q250 150 300 150L330 150L330 100Q300 96 290 112Q250 130 210 118Q170 104 150 80Z" fill="#d9b878" stroke="' + INK + '" stroke-width="2.2"/>' + pxLabel(280, 196, "Soft rock: erodes faster", 11), 8);
+  return s + kCap(cap);
+}
+function pxFoldMountainsSVG(cap) {
+  let s = tpBg(cap, "#d8e6f0", "#a9b488") + '<path d="M0 176H400V210H0Z" fill="#8f9a70"/>';
+  [[60, 100, "Himalayas"], [150, 120, "Andes"], [240, 134, "Rockies"], [330, 128, "Alps"]].forEach(function (m, i) { s += pxSeq(i, 4, '<path d="M' + (m[0] - 56) + " 176L" + m[0] + " " + m[1] + "L" + (m[0] + 56) + ' 176Z" fill="#8a8e98" stroke="' + INK + '" stroke-width="2.4" stroke-linejoin="round"/><path d="M' + (m[0] - 14) + " " + (m[1] + 22) + "L" + m[0] + " " + m[1] + "L" + (m[0] + 14) + " " + (m[1] + 22) + 'Q' + m[0] + " " + (m[1] + 14) + " " + (m[0] - 14) + " " + (m[1] + 22) + 'Z" fill="#fbfbf4"/>' + pxLabel(m[0], 198, m[2], 11), 8); });
+  return s + kCap(cap);
+}
+function pxCoalLayersSVG(cap) {
+  let s = tpBg(cap, "#dfe8ec", "#8a6f4a") + '<rect x="0" y="70" width="400" height="140" fill="#9a8a6a"/><path d="M0 70H400" stroke="' + INK + '" stroke-width="2"/><rect x="0" y="40" width="400" height="30" fill="#8fae66"/>';
+  s += pxSeq(0, 2, '<path d="M0 134Q100 120 200 134T400 134V152Q300 166 200 152T0 152Z" fill="#2a2a32" stroke="' + INK + '" stroke-width="2"/>' + pxLabel(90, 124, "Coal: from plants", 12), 6);
+  s += pxSeq(1, 2, '<path d="M250 96Q290 80 330 96Q330 118 290 120Q252 118 250 96Z" fill="#c8761f" opacity=".85" stroke="' + INK + '" stroke-width="2"/>' + pxLabel(290, 80, "Oil and gas", 12), 6);
+  return s + kCap(cap);
+}
+
+function pxPatchAll6() {
+  pxPatchBeat("geo-rockcycle", "There are three types of rock", function () { return pxRockTypesSVG("Three types"); }, null);
+  pxPatchBeat("geo-rockcycle", "Sedimentary rocks form from sediments.", function () { return pxSedLayersSVG("Sedimentary"); }, null);
+  pxPatchBeat("geo-rockcycle", "Some substances form crystals", function () { return pxCrystalsSVG("Crystals"); }, null);
+  pxPatchBeat("geo-volcanoes", "The inner core is at the very centre.", function () { return pxEarthLayersSVG("The centre"); }, null);
+  pxPatchBeat("geo-volcanoes", "There are two main types of volcano.", function () { return pxVolcanoTypesSVG("Two types"); }, null);
+  pxPatchBeat("geo-weathering", "Physical weathering breaks rock", function () { return pxIceCrackSVG("Physical"); }, null);
+  pxPatchBeat("geo-weathering", "Chemical weathering happens when", function () { return pxAcidRainSVG("Chemical"); }, null);
+  pxPatchBeat("geo-weathering", "Biological weathering happens when", function () { return pxRootsSVG("Biological"); }, null);
+  pxPatchBeat("geo-coasts", "Coasts often have both hard rock", function () { return pxHardSoftSVG("Two rocks"); }, null);
+  pxPatchBeat("geo-rivers", "Fold mountains include the Himalayas", function () { return pxFoldMountainsSVG("Fold mountains"); }, null);
+  pxPatchBeat("geo-resources", "Coal, crude oil and natural gas all form", function () { return pxCoalLayersSVG("Underground"); }, null);
+}
