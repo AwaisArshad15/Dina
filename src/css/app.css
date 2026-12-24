@@ -178,3 +178,16 @@ h1,h2{font-family:var(--font-hand);font-weight:400;margin:0}
 .dview{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}.dnote{margin:6px 0;font-size:.95em;opacity:.85}
 .dera{grid-column:1/-1;margin-top:10px;padding:6px 4px 2px;border-bottom:3px solid var(--c,#17856b)}.dera b{display:block;font-size:1.05em}.dera small{opacity:.8}
 .dstep{display:block;font-size:.78em;font-weight:700;margin:0 0 4px;color:var(--c,#17856b)}.dest.on .dstep{color:#fff}
+.bt{background:#fbfbf4;border:2px solid var(--ink);border-radius:12px;padding:14px 18px;height:100%;overflow:auto;display:flex;flex-direction:column;gap:10px}
+.bt-k{font-family:'Patrick Hand',cursive;font-size:24px;color:var(--c);margin:0}
+.bt-q{font-size:22px;font-weight:700;line-height:1.3;margin:0}
+.bt-a{font-size:20px;line-height:1.35;background:#d4efe0;border:2px solid #17856b;border-radius:10px;padding:10px 14px;margin:0}
+.bt-pic{flex:1;min-height:0;display:flex;justify-content:center}.bt-pic svg{max-height:30vh;width:100%}
+.bt-cap{font-size:18px;line-height:1.35;margin:0}
+.bt-nav{display:flex;justify-content:space-between;align-items:center;font-size:15px}
+.bt-line{margin:0;padding-left:22px;font-size:18px;line-height:1.5}
+.bt-pool{display:flex;flex-wrap:wrap;gap:8px}.bt-card{min-height:48px;text-align:left}
+.bt-msg,.bt-why{font-size:18px;line-height:1.35;margin:0}
+.bt-opts{display:flex;flex-direction:column;gap:8px}
+.bt-opt{appearance:none;text-align:left;min-height:52px;padding:10px 16px;border:2px solid var(--ink);border-radius:10px;background:var(--card);color:var(--ink);font:600 18px var(--font-body);cursor:pointer}
+.bt-opt:disabled{cursor:default}.bt-opt.right{background:#d4efe0;border-color:#17856b}.bt-opt.wrong{background:#f6dcdc;border-color:#b23b3b}

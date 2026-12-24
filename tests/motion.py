@@ -21,7 +21,7 @@ with sync_playwright() as p:
                 pg.wait_for_timeout(40)
                 if not pg.query_selector("#stage"): break
                 beats += 1
-                info = pg.evaluate("""()=>{const s=document.querySelector('#stage svg'); if(!s) return null;
+                info = pg.evaluate("""()=>{const s=document.querySelector('#stage svg:not(.bt svg)'); if(!s) return null;
                   const m=s.__m; return {m:!!m, n:m?m.anims.length:0, cap:(document.querySelector('#cap')||{}).textContent||''}}""")
                 if info:
                     svgbeats += 1
@@ -32,6 +32,12 @@ with sync_playwright() as p:
                         if bad: stray.append("%s L%d beat %d: %s" % (tid, lvl, step + 1, bad))
                 if pg.query_selector("#pred .opt"): pg.click("#pred .opt"); pg.wait_for_timeout(30)
                 for pin in pg.query_selector_all(".pin"): pin.click(force=True)
+                for _ in range(10):
+                    cs = pg.query_selector_all(".bt-card")
+                    if not cs: break
+                    cs.sort(key=lambda c: int(c.get_attribute("data-ord"))); cs[0].click(); pg.wait_for_timeout(20)
+                ok = pg.query_selector(".bt-opt[data-ok]")
+                if ok and not ok.is_disabled(): ok.click(); pg.wait_for_timeout(20)
                 nx = pg.query_selector("#nx")
                 if not nx or nx.is_disabled(): break
                 nx.click()

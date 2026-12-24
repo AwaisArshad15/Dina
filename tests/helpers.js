@@ -161,6 +161,12 @@ function drive(app, topic, mode) {
         pick.click();
       }
       Array.from(d.querySelectorAll(".stage .pin")).forEach((pn) => pn.click());
+      for (let g = 0; g < 12 && d.querySelector(".stage .bt-card"); g++) {
+        const cards = Array.from(d.querySelectorAll(".stage .bt-card")).sort((x, y) => Number(x.getAttribute("data-ord")) - Number(y.getAttribute("data-ord")));
+        cards[0].click();
+      }
+      const bo = d.querySelector(".stage .bt-opt[data-ok]");
+      if (bo && !bo.disabled) bo.click();
       d.getElementById("nx").click();
       continue;
     }
