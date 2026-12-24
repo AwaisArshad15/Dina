@@ -154,3 +154,100 @@ function pxPatchAll() {
     if (!hit) throw new Error("px patch: no beat for " + p[1]);
   });
 }
+
+// ================= Batch 2 (Build 67): physical things that were shown as text cards =================
+
+// Trench cutaway. mode "q" shows a question mark, "finds" shows posts, a pot and cloth.
+function pxTrenchSVG(cap, mode, note) {
+  let s = tpBg(cap, "#dfe8ec", "#b5c88a") + kHills(70, 4, 9, "#a9c48a") + '<rect x="0" y="62" width="400" height="148" fill="#9bb87a"/>';
+  s += '<rect x="40" y="66" width="320" height="126" fill="#7a6a4a" stroke="' + INK + '" stroke-width="2.4"/>';
+  [["#8a7a58", 66, 26], ["#6a5a3c", 92, 30], ["#4f4230", 122, 32], ["#3e342a", 154, 38]].forEach(function (l) { s += '<rect x="42" y="' + l[1] + '" width="316" height="' + l[2] + '" fill="' + l[0] + '"/>'; });
+  if (mode === "q") {
+    s += pxSeq(0, 2, '<text class="svgt" x="200" y="150" text-anchor="middle" style="font-size:54px;fill:#fbfbf4;opacity:.85">?</text>', 6);
+    s += pxSeq(1, 2, kFigure(336, 64, 0.42, { robe: "#6aa0c8", trim: "#2f5fd0", pose: "hold", hat: "cap" }) + pxLabel(200, 56, note || "What is left?", 13), 6);
+  } else {
+    s += pxSeq(0, 3, '<path d="M62 108V190M96 104V190M130 108V190" stroke="#1d1a17" stroke-width="8" stroke-linecap="round"/>' + pxLabel(96, 100, "Charred posts", 11), 6);
+    s += pxSeq(1, 3, '<path d="M220 170Q214 152 232 150Q250 152 244 170Q236 178 220 170Z" fill="#b5703a" stroke="' + INK + '" stroke-width="1.6"/><path d="M224 152H240" stroke="' + INK + '" stroke-width="2"/>' + pxLabel(232, 148, "Pot", 11), 6);
+    s += pxSeq(2, 3, '<path d="M290 168Q306 158 322 168Q338 178 352 166V184Q336 192 322 184Q306 176 290 186Z" fill="#d9c9a0" stroke="' + INK + '" stroke-width="1.6"/><path d="M296 172Q312 166 326 174M298 180Q312 174 326 182" stroke="#a8956a" stroke-width="1.2" fill="none"/>' + pxLabel(322, 150, "Cloth", 11), 6);
+    s += pxLabel(200, 56, note || "What the dig found", 13);
+  }
+  return s + kCap(cap);
+}
+
+// Sutton Hoo, May 1939: Basil Brown digs into Mound 1 while the landowner watches.
+function pxSuttonDigSVG(cap) {
+  let s = tpBg(cap, "#e2eaf0", "#b9c98e") + kHills(110, 5, 11, "#a9c48a") + '<path d="M0 150Q200 140 400 150V210H0Z" fill="#a4bd78"/>';
+  s += pxSeq(0, 3, '<path d="M60 160Q200 70 340 160Z" fill="#8fb064" stroke="' + INK + '" stroke-width="2.2"/><path d="M60 160Q200 70 340 160" stroke="#6f9048" stroke-width="3" fill="none"/>' + pxLabel(200, 96, "Mound 1", 13), 8);
+  s += pxSeq(1, 3, '<path d="M190 160L196 124L232 128L238 160Z" fill="#4a3a2a" stroke="' + INK + '" stroke-width="2"/><path d="M196 124H232" stroke="#6b4a2f" stroke-width="3"/>' + kFigure(262, 170, 0.46, { robe: "#8a6a3a", trim: "#5a3f28", pose: "up", hat: "cap", hatCol: "#6b4a2f" }) + '<path d="M276 126L286 168" stroke="#6b4a2f" stroke-width="3"/><path d="M280 166H294L292 172H280Z" fill="#9aa0a6" stroke="' + INK + '" stroke-width="1.2"/>' + pxLabel(262, 196, "Basil Brown, May 1939", 11), 6);
+  s += pxSeq(2, 3, kFigure(96, 176, 0.46, { robe: "#a84a6a", trim: "#6a2a44", hat: "cap", hatCol: "#6a2a44", dir: 1 }) + pxLabel(96, 202, "Edith Pretty, landowner", 11), 6);
+  return s + kCap(cap);
+}
+
+// Iron tools from West Stow.
+function pxToolsSVG(cap) {
+  let s = tpBg(cap, "#efe6d2", "#d8c49a") + '<rect x="24" y="86" width="352" height="96" rx="8" fill="#b08a5a" stroke="' + INK + '" stroke-width="2.2"/><path d="M30 110H370M30 134H370M30 158H370" stroke="#8a6a3a" stroke-width="1.2" opacity=".7"/>';
+  s += pxSeq(0, 2, '<path d="M60 160L100 130Q130 98 90 100Q112 114 74 150Z" fill="#aeb4ba" stroke="' + INK + '" stroke-width="2" stroke-linejoin="round"/><path d="M60 160L48 176" stroke="#6b4a2f" stroke-width="9" stroke-linecap="round"/>' + pxLabel(90, 198, "Reaping hook", 12), 8);
+  s += pxSeq(1, 2, '<path d="M230 104L292 160M292 104L230 160" stroke="#aeb4ba" stroke-width="8" stroke-linecap="round"/><path d="M230 104L292 160M292 104L230 160" stroke="' + INK + '" stroke-width="1.2" opacity=".5"/><circle cx="261" cy="132" r="5" fill="#6e7680" stroke="' + INK + '" stroke-width="1.4"/><circle cx="226" cy="166" r="9" fill="none" stroke="#6b4a2f" stroke-width="5"/><circle cx="296" cy="166" r="9" fill="none" stroke="#6b4a2f" stroke-width="5"/>' + pxLabel(262, 198, "Shears", 12), 8);
+  s += '<text class="svgt" x="378" y="80" text-anchor="end" style="font-size:12px">Iron, from West Stow</text>';
+  return s + kCap(cap);
+}
+
+// A castle with the keep standing out.
+function pxKeepSVG(cap) {
+  let s = tpBg(cap, "#cfe3f0", "#b5c88a") + kSun(48, 56, 11) + kHills(150, 4, 7, "#a9c48a") + '<path d="M0 176H400V210H0Z" fill="#8fae66"/>';
+  s += pxSeq(0, 3, '<rect x="40" y="120" width="320" height="56" fill="#b8b4a6" stroke="' + INK + '" stroke-width="2.2"/><path d="M40 120V112H56V120H72V112H88V120H104V112H120V120M280 120V112H296V120H312V112H328V120H344V112H360V120" stroke="' + INK + '" stroke-width="2" fill="none"/><rect x="40" y="96" width="30" height="80" fill="#a6a294" stroke="' + INK + '" stroke-width="2.2"/><rect x="330" y="96" width="30" height="80" fill="#a6a294" stroke="' + INK + '" stroke-width="2.2"/><path d="M180 176V150Q200 132 220 150V176Z" fill="#4a3a2a" stroke="' + INK + '" stroke-width="2"/>', 8);
+  s += pxSeq(1, 3, '<rect x="150" y="50" width="100" height="126" fill="#cbc7b8" stroke="' + INK + '" stroke-width="2.6"/><path d="M150 50V40H166V50H182V40H198V50H214V40H230V50H246V40H250V50" stroke="' + INK + '" stroke-width="2" fill="none"/><rect x="190" y="74" width="20" height="26" rx="10" fill="#2a2a32" stroke="' + INK + '" stroke-width="1.6"/><rect x="170" y="112" width="12" height="20" rx="6" fill="#2a2a32"/><rect x="218" y="112" width="12" height="20" rx="6" fill="#2a2a32"/>', 10);
+  s += pxSeq(2, 3, pxLabel(322, 62, "Strongest tower", 12) + pxLabel(322, 86, "Last refuge", 12), 4);
+  return s + kCap(cap);
+}
+
+// Three siege machines in front of a wall.
+function pxSiegeSVG(cap) {
+  let s = tpBg(cap, "#d8e6ee", "#b5c88a") + '<path d="M0 160H400V210H0Z" fill="#9aba70"/><rect x="330" y="70" width="70" height="92" fill="#b8b4a6" stroke="' + INK + '" stroke-width="2.4"/><path d="M330 70V62H346V70H362V62H378V70H394" stroke="' + INK + '" stroke-width="2" fill="none"/><path d="M340 162V130Q365 108 390 130V162Z" fill="#4a3a2a" stroke="' + INK + '" stroke-width="2"/>';
+  s += pxSeq(0, 3, '<rect x="278" y="140" width="46" height="8" fill="#6b4a2f" stroke="' + INK + '" stroke-width="1.6"/><path d="M284 140V112L318 112V140" stroke="#6b4a2f" stroke-width="4" fill="none"/><rect x="262" y="120" width="68" height="10" rx="4" fill="#7a5a3a" stroke="' + INK + '" stroke-width="1.8"/><path d="M262 120V130" stroke="#9aa0a6" stroke-width="6"/><circle cx="288" cy="152" r="7" fill="#fbfbf4" stroke="' + INK + '" stroke-width="2"/><circle cx="316" cy="152" r="7" fill="#fbfbf4" stroke="' + INK + '" stroke-width="2"/>' + pxLabel(290, 182, "Battering ram", 11), 8);
+  s += pxSeq(1, 3, '<path d="M170 156V64H214V156" stroke="#6b4a2f" stroke-width="5" fill="none"/><path d="M170 156H214M170 128H214M170 100H214M170 72H214" stroke="#6b4a2f" stroke-width="3"/><path d="M170 64L214 64" stroke="#6b4a2f" stroke-width="6"/><path d="M214 72L246 72L246 66" stroke="#8a6a3a" stroke-width="4" fill="none"/><circle cx="178" cy="162" r="7" fill="#fbfbf4" stroke="' + INK + '" stroke-width="2"/><circle cx="208" cy="162" r="7" fill="#fbfbf4" stroke="' + INK + '" stroke-width="2"/>' + pxLabel(192, 182, "Siege tower", 11), 8);
+  s += pxSeq(2, 3, '<path d="M30 150L58 150L72 100M72 100L40 62" stroke="#6b4a2f" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M40 62Q28 66 30 80" stroke="#1d2b3a" stroke-width="2" fill="none"/><circle cx="30" cy="84" r="6" fill="#9aa0a6" stroke="' + INK + '" stroke-width="1.6"/><path d="M60 150V162M30 150V162" stroke="#6b4a2f" stroke-width="5"/><path d="M96 50Q124 24 152 52" stroke="#1d2b3a" stroke-width="1.4" fill="none" stroke-dasharray="4 4"/><circle cx="154" cy="54" r="5" fill="#9aa0a6" stroke="' + INK + '" stroke-width="1.4"/>' + pxLabel(66, 182, "Trebuchet", 11), 8);
+  return s + kCap(cap);
+}
+
+// Cattle, pigs and sheep, with bones.
+function pxAnimalsSVG(cap) {
+  let s = tpBg(cap, "#dfeaf0", "#b9cf90") + kHills(120, 5, 3, "#a9c48a") + '<path d="M0 140Q200 130 400 140V210H0Z" fill="#a4c47c"/>';
+  s += pxSeq(0, 4, '<g><ellipse cx="86" cy="140" rx="34" ry="18" fill="#c98f5a" stroke="' + INK + '" stroke-width="2"/><path d="M62 150V172M78 152V172M98 152V172M112 150V172" stroke="' + INK + '" stroke-width="4" stroke-linecap="round"/><ellipse cx="46" cy="132" rx="13" ry="10" fill="#c98f5a" stroke="' + INK + '" stroke-width="2"/><path d="M38 124L32 114M54 124L60 114" stroke="' + INK + '" stroke-width="2.4" stroke-linecap="round"/><circle cx="42" cy="132" r="1.6" fill="' + INK + '"/><ellipse cx="90" cy="136" rx="9" ry="6" fill="#f3e3c4" opacity=".7"/></g>', 8);
+  s += pxSeq(1, 4, '<g><ellipse cx="206" cy="148" rx="26" ry="14" fill="#e8b0a4" stroke="' + INK + '" stroke-width="2"/><path d="M190 156V170M204 158V170M218 158V170M230 154V170" stroke="' + INK + '" stroke-width="4" stroke-linecap="round"/><circle cx="178" cy="144" r="10" fill="#e8b0a4" stroke="' + INK + '" stroke-width="2"/><ellipse cx="170" cy="147" rx="5" ry="4" fill="#d9958a" stroke="' + INK + '" stroke-width="1.2"/><path d="M182 134L188 128L190 136Z" fill="#d9958a" stroke="' + INK + '" stroke-width="1"/><circle cx="178" cy="141" r="1.5" fill="' + INK + '"/><path d="M232 146q6 -4 4 -9" stroke="' + INK + '" stroke-width="2" fill="none"/></g>', 8);
+  s += pxSeq(2, 4, '<g><circle cx="306" cy="140" r="12" fill="#f3efe4" stroke="' + INK + '" stroke-width="1.8"/><circle cx="322" cy="136" r="12" fill="#f3efe4" stroke="' + INK + '" stroke-width="1.8"/><circle cx="338" cy="142" r="12" fill="#f3efe4" stroke="' + INK + '" stroke-width="1.8"/><circle cx="322" cy="148" r="13" fill="#f3efe4" stroke="' + INK + '" stroke-width="1.8"/><ellipse cx="290" cy="148" rx="8" ry="9" fill="#d8cdb4" stroke="' + INK + '" stroke-width="1.8"/><path d="M308 158V172M336 158V172" stroke="' + INK + '" stroke-width="3.4" stroke-linecap="round"/></g>', 8);
+  s += pxSeq(3, 4, pxLabel(86, 196, "Cattle", 12) + pxLabel(206, 196, "Pigs", 12) + pxLabel(318, 196, "Sheep", 12) + '<path d="M120 62Q130 56 142 62Q130 70 120 62ZM136 66L150 72" stroke="' + INK + '" stroke-width="2" fill="#f3efe4"/>' + pxLabel(250, 70, "Bones suggest these animals", 12), 4);
+  return s + kCap(cap);
+}
+
+// Three ideas for the roof, none of them known.
+function pxRoofsSVG(cap) {
+  let s = tpBg(cap, "#e3ecf0", "#c8d6a0") + '<path d="M0 168H400V210H0Z" fill="#a9bf80"/>';
+  function wall(x) { return '<rect x="' + x + '" y="118" width="96" height="50" fill="#a8a89a" stroke="' + INK + '" stroke-width="2.2"/><path d="M' + x + " 138H" + (x + 96) + "M" + x + " 152H" + (x + 96) + '" stroke="#6e6e62" stroke-width="1.2" opacity=".6"/><rect x="' + (x + 38) + '" y="140" width="20" height="28" fill="#4a3a2a" stroke="' + INK + '" stroke-width="1.6"/>'; }
+  s += pxSeq(0, 3, wall(16) + '<path d="M8 120L64 76L120 120Z" fill="#d6b45a" stroke="' + INK + '" stroke-width="2.2" stroke-linejoin="round"/><path d="M24 114L64 84M44 116L74 92M64 118L84 100" stroke="#a98a34" stroke-width="1.4"/>' + pxLabel(64, 190, "Thatch", 12), 8);
+  s += pxSeq(1, 3, wall(152) + '<path d="M144 120L200 80L256 120Z" fill="#8a8f98" stroke="' + INK + '" stroke-width="2.2" stroke-linejoin="round"/><path d="M158 114H242M170 104H230M182 94H218" stroke="#5a5f68" stroke-width="1.6"/>' + pxLabel(200, 190, "Stone slabs", 12), 8);
+  s += pxSeq(2, 3, wall(288) + '<path d="M280 120Q336 56 392 120" fill="#efe9dc" stroke="' + INK + '" stroke-width="2.2"/><path d="M296 118Q336 74 376 118M312 118Q336 90 360 118" stroke="#b8ae96" stroke-width="2" fill="none"/>' + pxLabel(336, 190, "Whalebone", 12), 8);
+  s += '<text class="svgt" x="200" y="66" text-anchor="middle" style="font-size:20px;fill:#c8432f">? ? ?</text>' + pxLabel(200, 54, "Ideas, not facts", 12);
+  return s + kCap(cap);
+}
+
+function pxPatchAll2() {
+  [
+    ["his-anglosaxon", "In May 1939 a self-taught excavator", function () { return pxSuttonDigSVG("The dig"); }, null],
+    ["his-anglosaxon", "Farmers use iron reaping hooks and shears.", function () { return pxToolsSVG("Tools"); }, null],
+    ["his-castles", "At the heart stood the keep", function () { return pxKeepSVG("The keep"); }, null],
+    ["his-castles", "Attackers had many tools.", function () { return pxSiegeSVG("Siege tools"); }, null],
+    ["his-skara", "Animal bones suggest they kept cattle, pigs and sheep.", function () { return pxAnimalsSVG("Kept animals"); }, null],
+    ["his-skara", "Idea: the roof was whalebone or thatch.", function () { return pxRoofsSVG("Roof ideas"); }, null]
+  ].forEach(function (p) {
+    const topic = TOPICS.filter(function (t) { return t.id === p[0]; })[0];
+    if (!topic) throw new Error("px patch2: unknown topic " + p[0]);
+    let hit = 0;
+    topic.levels.forEach(function (l) {
+      l.lesson.forEach(function (b) {
+        if (b.say && b.say.indexOf(p[1]) === 0 && typeof b.svg === "string") { b.svg = p[2](); if (p[3] && typeof b.reveal === "string") b.reveal = p[3](); hit++; }
+      });
+    });
+    if (!hit) throw new Error("px patch2: no beat for " + p[1]);
+  });
+}
