@@ -316,3 +316,83 @@ function pxPatchAll3() {
   pxPatchBeat("his-castles", "Claim: if the Tower's ravens leave", function () { return pxRavensSVG("Ravens"); }, null);
   pxPatchBeat("his-skara", "Carved stone objects may have been", function () { return pxCarvedStonesSVG("Carved stones"); }, null);
 }
+
+// ================= Batch 4 (Build 69) =================
+function pxHead(x, y, k) {
+  const hair = ["#2a2a32", "#33302c", "#2a2a32", "#3a332c", "#2a2a32"][k % 5];
+  const ey = 2 + (k % 3), mw = 4 + (k % 2) * 2;
+  return '<g><path d="M' + (x - 22) + " " + (y + 40) + "V" + (y + 56) + "H" + (x + 22) + "V" + (y + 40) + 'Z" fill="#a8977c" stroke="' + INK + '" stroke-width="1.6"/><ellipse cx="' + x + '" cy="' + y + '" rx="' + (19 + (k % 2)) + '" ry="25" fill="#c1ad8c" stroke="' + INK + '" stroke-width="2"/><path d="M' + (x - 20) + " " + (y - 6) + "Q" + x + " " + (y - 40 - k % 3 * 2) + " " + (x + 20) + " " + (y - 6) + "Q" + x + " " + (y - 16) + " " + (x - 20) + " " + (y - 6) + 'Z" fill="' + hair + '"/><path d="M' + (x - 11) + " " + (y - 2 + ey) + "h7M" + (x + 4) + " " + (y - 2 + ey) + 'h7" stroke="' + INK + '" stroke-width="2" stroke-linecap="round"/><path d="M' + x + " " + (y + 2) + "l-2 " + (7 + k % 2 * 2) + "h4" + '" stroke="#8a7a60" stroke-width="1.6" fill="none"/><path d="M' + (x - mw) + " " + (y + 15) + "h" + mw * 2 + '" stroke="' + INK + '" stroke-width="2" stroke-linecap="round"/></g>';
+}
+function pxTerracottaFacesSVG(cap) {
+  let s = tpBg(cap, "#e9e1cf", "#cdb98f") + '<rect x="20" y="152" width="360" height="26" rx="6" fill="#a8956a" stroke="' + INK + '" stroke-width="2"/>';
+  [60, 130, 200, 270, 340].forEach(function (x, i) { s += pxSeq(i, 6, pxHead(x, 106, i), 6); });
+  s += pxSeq(5, 6, pxLabel(200, 62, "At least ten moulds, each face finished by hand", 12), 4);
+  return s + kCap(cap);
+}
+function pxTombWhereSVG(cap) {
+  let s = tpBg(cap, "#dfe8ec", "#b7c58c") + kHills(120, 6, 5, "#a9c48a") + '<path d="M0 150H400V210H0Z" fill="#a4bd78"/>';
+  s += pxSeq(0, 3, '<path d="M30 152Q90 62 150 152Z" fill="#8fb064" stroke="' + INK + '" stroke-width="2.4"/>' + pxLabel(90, 190, "Tomb mound, Mount Li", 11), 8);
+  s += pxSeq(1, 3, '<rect x="250" y="120" width="120" height="50" fill="#a8774a" stroke="' + INK + '" stroke-width="2.4"/><path d="M262 130V162M278 130V162M294 130V162M310 130V162M326 130V162M342 130V162M358 130V162" stroke="#7a5030" stroke-width="5"/>' + pxLabel(310, 190, "The army pits", 11), 8);
+  s += pxSeq(2, 3, '<path d="M154 140H246" stroke="' + INK + '" stroke-width="2.4"/><path d="M154 134V146M246 134V146" stroke="' + INK + '" stroke-width="2.4"/>' + pxLabel(200, 124, "1.5 km east", 11), 4);
+  return s + kCap(cap);
+}
+function pxFourPitsSVG(cap) {
+  let s = tpBg(cap, "#e9e1cf", "#cdb98f");
+  const P = [[28, "Pit 1", 3], [112, "Pit 2", 2], [196, "Pit 3", 1], [280, "Pit 4", 0]];
+  P.forEach(function (p, i) {
+    s += pxSeq(i, 4, '<rect x="' + p[0] + '" y="70" width="76" height="100" fill="#a8774a" stroke="' + INK + '" stroke-width="2.4"/>' + (p[2] === 3 ? '<path d="M38 84H94M38 100H94M38 116H94M38 132H94M38 148H94" stroke="#7a5030" stroke-width="5" stroke-dasharray="4 3"/>' : p[2] === 2 ? '<path d="M122 86H178M122 104H178" stroke="#7a5030" stroke-width="5" stroke-dasharray="4 3"/><circle cx="134" cy="136" r="9" fill="none" stroke="#7a5030" stroke-width="3"/><circle cx="164" cy="136" r="9" fill="none" stroke="#7a5030" stroke-width="3"/><path d="M134 136H164" stroke="#7a5030" stroke-width="3"/>' : p[2] === 1 ? '<path d="M222 120L234 100L246 120L258 100L270 120" stroke="#7a5030" stroke-width="4" fill="none"/><rect x="222" y="124" width="48" height="14" fill="#7a5030"/>' : '<text class="svgt" x="318" y="130" text-anchor="middle" style="font-size:12px;fill:#fbfbf4">empty</text>') + pxLabel(p[0] + 38, 192, p[1], 12), 6);
+  });
+  s += '<text class="svgt" x="200" y="60" text-anchor="middle" style="font-size:11px">Infantry, cavalry and chariots, command post, empty</text>';
+  return s + kCap(cap);
+}
+function pxJomonPotSVG(cap) {
+  let s = tpBg(cap, "#e8e0cf", "#c7b88f");
+  s += pxSeq(0, 2, '<path d="M130 64H270Q290 100 262 150Q240 182 200 182Q160 182 138 150Q110 100 130 64Z" fill="#b5835a" stroke="' + INK + '" stroke-width="2.6"/><ellipse cx="200" cy="64" rx="70" ry="10" fill="#8a5f3c" stroke="' + INK + '" stroke-width="2.2"/>', 8);
+  s += pxSeq(1, 2, '<path d="M136 86Q200 100 264 86M132 104Q200 118 268 104M134 122Q200 136 266 122M142 140Q200 152 258 140M156 158Q200 168 244 158" stroke="#7a5030" stroke-width="2.4" fill="none" stroke-dasharray="6 3"/>' + pxLabel(330, 110, "Cord marks", 12) + pxLabel(200, 200, "Odai Yamamoto I, about 14,500 BCE", 11), 4);
+  return s + kCap(cap);
+}
+function pxPitHouseSVG(cap) {
+  let s = tpBg(cap, "#dfe8ec", "#b7c58c") + '<path d="M0 100H400V210H0Z" fill="#8a6f4a"/><path d="M0 100H400" stroke="' + INK + '" stroke-width="2"/>';
+  s += pxSeq(0, 3, '<path d="M90 100V150Q90 168 110 168H290Q310 168 310 150V100Z" fill="#c9ad80" stroke="' + INK + '" stroke-width="2.4"/>', 6);
+  s += pxSeq(1, 3, '<path d="M80 100L200 40L320 100Z" fill="#d6b45a" stroke="' + INK + '" stroke-width="2.4" stroke-linejoin="round"/><path d="M110 92L200 52M150 94L220 58M190 96L250 66" stroke="#a98a34" stroke-width="1.6"/>', 6);
+  s += pxSeq(2, 3, kFigure(200, 168, 0.4, { robe: "#8a6a4a", trim: "#5a3f28", hat: "none" }) + pxLabel(200, 196, "Partly below ground", 12), 4);
+  return s + kCap(cap);
+}
+function pxBeninPlaqueSVG(cap) {
+  let s = tpBg(cap, "#efe4cf", "#d3b98a") + '<rect x="110" y="40" width="180" height="140" rx="8" fill="#b88a3a" stroke="' + INK + '" stroke-width="2.6"/><rect x="120" y="50" width="160" height="120" rx="5" fill="none" stroke="#8a6410" stroke-width="2.4"/>';
+  s += pxSeq(0, 3, '<circle cx="200" cy="92" r="13" fill="#c99a48" stroke="' + INK + '" stroke-width="2"/><path d="M180 82Q200 60 220 82" fill="#8a6410" stroke="' + INK + '" stroke-width="1.6"/><rect x="186" y="104" width="28" height="50" rx="8" fill="#c99a48" stroke="' + INK + '" stroke-width="2"/><path d="M186 112H214M186 124H214" stroke="#8a6410" stroke-width="1.6"/>' + pxLabel(200, 196, "The Oba", 12), 6);
+  s += pxSeq(1, 3, '<path d="M134 70L150 150M134 150L148 120M146 80L168 76" stroke="#6b4a1a" stroke-width="3.4" stroke-linecap="round"/><path d="M130 66L142 60L146 72Z" fill="#8a6410" stroke="' + INK + '" stroke-width="1.4"/>' + pxLabel(78, 120, "Warriors", 12), 6);
+  s += pxSeq(2, 3, '<path d="M236 148Q250 124 270 132Q276 144 264 150Q250 158 236 148Z" fill="#c99a48" stroke="' + INK + '" stroke-width="1.8"/><path d="M270 132L278 124M252 128L256 120" stroke="' + INK + '" stroke-width="2"/><circle cx="252" cy="138" r="1.6" fill="' + INK + '"/><circle cx="260" cy="142" r="1.6" fill="' + INK + '"/>' + pxLabel(330, 120, "Leopards", 12), 6);
+  return s + kCap(cap);
+}
+function pxStageSVG(cap) {
+  let s = tpBg(cap, "#e9dccb", "#b07a4a") + '<rect x="30" y="60" width="340" height="110" fill="#6b3a2a" stroke="' + INK + '" stroke-width="2.6"/><path d="M30 60Q200 30 370 60" fill="#8a2f2f" stroke="' + INK + '" stroke-width="2.4"/><path d="M60 62V170M110 62V170M290 62V170M340 62V170" stroke="#5a2a1f" stroke-width="3"/><rect x="20" y="170" width="360" height="20" fill="#8a5f3c" stroke="' + INK + '" stroke-width="2.2"/>';
+  s += pxSeq(0, 2, kFigure(120, 176, 0.5, { robe: "#2f5fd0", trim: "#1d2b6a", hat: "cap", hatCol: "#1d2b6a", pose: "up" }) + pxLabel(120, 206, "Shakespeare", 11), 6);
+  s += pxSeq(1, 2, kFigure(280, 176, 0.5, { robe: "#8a4a9e", trim: "#5a2a6a", hat: "cap", hatCol: "#5a2a6a", dir: -1, pose: "hold" }) + pxLabel(280, 206, "Marlowe", 11) + pxLabel(200, 130, "1590s", 12), 6);
+  return s + kCap(cap);
+}
+function pxCellarSVG(cap) {
+  let s = tpBg(cap, "#4a4a54", "#3a342a") + '<rect x="30" y="50" width="340" height="130" fill="#5a4f42" stroke="' + INK + '" stroke-width="2.6"/><path d="M30 80H370M30 110H370M30 140H370M110 50V80M200 80V110M290 50V80M150 110V140" stroke="#463c30" stroke-width="2"/><rect x="30" y="170" width="340" height="14" fill="#2a251e"/>';
+  s += pxSeq(0, 3, '<path d="M170 80Q170 60 190 60Q210 60 210 80V100H170Z" fill="#e8b93c" opacity=".35"/><rect x="180" y="72" width="20" height="28" rx="4" fill="#9aa0a6" stroke="' + INK + '" stroke-width="1.6"/><path d="M190 72V64" stroke="' + INK + '" stroke-width="2"/><circle cx="190" cy="60" r="5" fill="#f0b429"/>', 6);
+  s += pxSeq(1, 3, '<path d="M240 172Q290 150 300 120Q306 108 322 112" stroke="#c8b070" stroke-width="3" fill="none" stroke-dasharray="6 3"/><rect x="236" y="164" width="30" height="8" rx="2" fill="#e8e0c8" stroke="' + INK + '" stroke-width="1.4"/>' + pxLabel(290, 98, "Fuses and matches", 11), 6);
+  s += pxSeq(2, 3, kFigure(100, 180, 0.62, { robe: "#5a5a66", trim: "#33333f", hat: "cap", hatCol: "#33333f", dir: 1 }), 6);
+  return s + kCap(cap);
+}
+function pxSiegeFireSVG(cap) {
+  let s = tpBg(cap, "#d4dde6", "#9aba70") + '<path d="M0 170H400V210H0Z" fill="#9aba70"/><rect x="120" y="60" width="160" height="112" fill="#cbc7b8" stroke="' + INK + '" stroke-width="2.6"/><path d="M120 60V50H136V60H152V50H168V60H184V50H200V60H216" stroke="' + INK + '" stroke-width="2" fill="none"/><rect x="190" y="86" width="20" height="28" rx="10" fill="#2a2a32"/><rect x="146" y="108" width="12" height="20" rx="6" fill="#2a2a32"/>';
+  s += pxSeq(0, 2, '<path d="M236 172Q248 140 262 120Q268 148 280 172Z" fill="#e8742a" stroke="' + INK + '" stroke-width="1.8"/><path d="M248 172Q258 150 266 138Q268 156 274 172Z" fill="#f0b429"/>' + pxLabel(320, 196, "Fire set under the keep", 11), 6);
+  s += pxSeq(1, 2, '<path d="M216 50H280V172H216Z" fill="#9a968a" opacity=".0"/><path d="M216 60L240 90L228 120L252 150L240 172H280V60Z" fill="#8a8678" opacity=".55" stroke="' + INK + '" stroke-width="1.6" stroke-dasharray="5 4"/><rect x="296" y="150" width="14" height="10" fill="#9a968a" stroke="' + INK + '" stroke-width="1.4"/><rect x="312" y="158" width="12" height="8" fill="#9a968a" stroke="' + INK + '" stroke-width="1.4"/>' + pxLabel(330, 60, "A corner falls", 12), 6);
+  return s + kCap(cap);
+}
+
+function pxPatchAll4() {
+  pxPatchBeat("his-china", "Every face is different.", function () { return pxTerracottaFacesSVG("Faces"); }, null);
+  pxPatchBeat("his-china", "The tomb mound is at Mount Li.", function () { return pxTombWhereSVG("Where"); }, null);
+  pxPatchBeat("his-china", "Four main pits.", function () { return pxFourPitsSVG("Four pits"); }, null);
+  pxPatchBeat("his-japan", "Long before, in the Jomon period", function () { return pxJomonPotSVG("Jomon pottery"); }, null);
+  pxPatchBeat("his-japan", "Pit-houses were the most commonly used", function () { return pxPitHouseSVG("Houses"); }, null);
+  pxPatchBeat("his-benin", "The plaques show the Oba", function () { return pxBeninPlaqueSVG("What plaques show"); }, null);
+  pxPatchBeat("his-tudors", "Plays flourished too.", function () { return pxStageSVG("Theatre"); }, null);
+  pxPatchBeat("his-stuarts", "A man calling himself John Johnson", function () { return pxCellarSVG("Found in the cellar"); }, null);
+  pxPatchBeat("his-magna", "The defenders held out for weeks.", function () { return pxSiegeFireSVG("Siege fire"); }, null);
+}
