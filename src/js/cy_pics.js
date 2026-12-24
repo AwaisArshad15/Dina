@@ -251,3 +251,68 @@ function pxPatchAll2() {
     if (!hit) throw new Error("px patch2: no beat for " + p[1]);
   });
 }
+
+// ================= Batch 3 (Build 68) =================
+function pxCoinsSVG(cap, shown) {
+  let s = tpBg(cap, "#efe6d2", "#d8c49a") + '<rect x="30" y="110" width="340" height="72" rx="8" fill="#6b4a2f" stroke="' + INK + '" stroke-width="2.2"/>';
+  [[110, 120], [200, 108], [290, 122]].forEach(function (c, i) {
+    s += pxSeq(i, 3, '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="30" fill="#e8b93c" stroke="' + INK + '" stroke-width="2.4"/><circle cx="' + c[0] + '" cy="' + c[1] + '" r="22" fill="none" stroke="#b8891c" stroke-width="1.6"/><path d="M' + c[0] + " " + (c[1] - 12) + "V" + (c[1] + 12) + "M" + (c[0] - 12) + " " + c[1] + "H" + (c[0] + 12) + '" stroke="#8a6410" stroke-width="3" stroke-linecap="round"/>', 6);
+  });
+  s += shown ? pxSeq(0, 1, pxLabel(200, 66, "610 to 635", 15) + pxLabel(200, 198, "The burial's date", 12), 4) : '<text class="svgt" x="200" y="74" text-anchor="middle" style="font-size:40px;fill:#c8432f">?</text>' + pxLabel(200, 198, "Gold coins from the ship", 12);
+  return s + kCap(cap);
+}
+
+function pxMurderHolesSVG(cap) {
+  let s = tpBg(cap, "#d9e2e8", "#9a9a8c") + '<rect x="40" y="50" width="320" height="140" fill="#b8b4a6" stroke="' + INK + '" stroke-width="2.4"/><rect x="120" y="86" width="160" height="104" fill="#4a4338" stroke="' + INK + '" stroke-width="2.4"/><path d="M40 74H360M40 108H120M280 108H360M40 142H120M280 142H360" stroke="#8a8678" stroke-width="1.2"/>';
+  s += '<rect x="120" y="86" width="160" height="12" fill="#2a251e"/>';
+  [150, 200, 250].forEach(function (x) { s += '<rect x="' + (x - 8) + '" y="86" width="16" height="12" fill="#0f0d0a" stroke="' + INK + '" stroke-width="1.4"/>'; });
+  s += pxSeq(0, 2, '<path d="M150 102V150M200 102V150M250 102V150" stroke="#e8b93c" stroke-width="3" stroke-dasharray="4 5" stroke-linecap="round"/><circle cx="150" cy="154" r="5" fill="#9aa0a6" stroke="' + INK + '" stroke-width="1.2"/><circle cx="250" cy="154" r="5" fill="#9aa0a6" stroke="' + INK + '" stroke-width="1.2"/>' + kFigure(200, 188, 0.46, { robe: "#6a7a8a", trim: "#3a4a5a", hat: "helmet", hatCol: "#9aa0a6", item: "shield" }), 6);
+  s += pxSeq(1, 2, pxLabel(100, 70, "Holes in the roof", 11) + pxLabel(304, 70, "Boiling oil: a myth", 11), 4);
+  return s + kCap(cap);
+}
+
+function pxRavensSVG(cap) {
+  let s = tpBg(cap, "#d4e0ea", "#a4bd78") + '<path d="M0 170H400V210H0Z" fill="#9aba70"/><rect x="130" y="50" width="140" height="120" fill="#d6d2c4" stroke="' + INK + '" stroke-width="2.6"/>';
+  [[130, 50], [262, 50]].forEach(function (t) { s += '<rect x="' + (t[0] - 6) + '" y="' + (t[1] - 16) + '" width="20" height="40" fill="#cbc7b8" stroke="' + INK + '" stroke-width="2.2"/><path d="M' + (t[0] - 6) + " " + (t[1] - 16) + "l10 -12l10 12" + '" fill="#5a6a7a" stroke="' + INK + '" stroke-width="2"/>'; });
+  s += '<path d="M150 50V44H166V50H182V44H198V50H214V44H230V50H246V44H262" stroke="' + INK + '" stroke-width="2" fill="none"/><rect x="190" y="92" width="20" height="28" rx="10" fill="#2a2a32"/><rect x="150" y="110" width="12" height="20" rx="6" fill="#2a2a32"/><rect x="238" y="110" width="12" height="20" rx="6" fill="#2a2a32"/>';
+  function raven(x, y, f) { return '<g transform="translate(' + x + " " + y + ") scale(" + f + ' 1)"><ellipse cx="0" cy="0" rx="11" ry="7" fill="#1d1d26" stroke="' + INK + '" stroke-width="1.2"/><circle cx="-10" cy="-5" r="5.5" fill="#1d1d26"/><path d="M-15 -5L-23 -3L-15 -2Z" fill="#33333f"/><path d="M8 2L22 8L6 6Z" fill="#1d1d26"/><circle cx="-11" cy="-6" r="1.2" fill="#fbfbf4"/><path d="M-3 7V13M3 7V13" stroke="#1d1d26" stroke-width="1.6"/></g>'; }
+  [[40, 168, 1], [78, 176, 1], [300, 170, -1], [338, 178, -1], [110, 186, 1], [362, 190, -1]].forEach(function (r, i) { s += pxSeq(i, 6, raven(r[0], r[1] - 8, r[2]), 6); });
+  s += pxLabel(200, 198, "At least six ravens kept", 12);
+  return s + kCap(cap);
+}
+
+function pxCarvedStonesSVG(cap) {
+  let s = tpBg(cap, "#e6e9dc", "#c9c3a8") + '<rect x="20" y="124" width="360" height="64" rx="8" fill="#8f8a7c" stroke="' + INK + '" stroke-width="2.2"/>';
+  s += pxSeq(0, 3, '<circle cx="110" cy="116" r="40" fill="#a9a496" stroke="' + INK + '" stroke-width="2.4"/><circle cx="96" cy="104" r="9" fill="#8f8a7c" stroke="' + INK + '" stroke-width="1.6"/><circle cx="124" cy="104" r="9" fill="#8f8a7c" stroke="' + INK + '" stroke-width="1.6"/><circle cx="110" cy="130" r="9" fill="#8f8a7c" stroke="' + INK + '" stroke-width="1.6"/><circle cx="82" cy="124" r="7" fill="#8f8a7c" stroke="' + INK + '" stroke-width="1.4"/><circle cx="138" cy="124" r="7" fill="#8f8a7c" stroke="' + INK + '" stroke-width="1.4"/>', 8);
+  s += pxSeq(1, 3, '<rect x="206" y="82" width="76" height="70" rx="8" fill="#a9a496" stroke="' + INK + '" stroke-width="2.4"/><path d="M222 100Q244 88 266 100Q244 112 222 100ZM222 124Q244 112 266 124Q244 136 222 124Z" fill="none" stroke="#6e6a5c" stroke-width="2.4"/><path d="M244 88V136" stroke="#6e6a5c" stroke-width="2"/>', 8);
+  s += pxSeq(2, 3, pxLabel(110, 176, "Found: carved stones", 11) + pxLabel(290, 176, "Idea: rituals?", 11) + '<text class="svgt" x="330" y="104" text-anchor="middle" style="font-size:34px;fill:#c8432f">?</text>', 4);
+  return s + kCap(cap);
+}
+
+// Patch beats in lesson arrays and in predict-engine configs.
+function pxPatchBeat(topicId, prefix, svgFn, revealFn) {
+  const topic = TOPICS.filter(function (t) { return t.id === topicId; })[0];
+  if (!topic) throw new Error("px patch3: unknown topic " + topicId);
+  let hit = 0;
+  function fix(b) {
+    if (b && b.say && b.say.indexOf(prefix) === 0 && typeof b.svg === "string") {
+      if (svgFn) b.svg = svgFn();
+      if (revealFn && typeof b.reveal === "string") b.reveal = revealFn();
+      hit++;
+    }
+  }
+  topic.levels.forEach(function (l) {
+    (l.lesson || []).forEach(fix);
+    if (l.do && l.do.cfg && l.do.cfg.beats) l.do.cfg.beats.forEach(fix);
+  });
+  if (!hit) throw new Error("px patch3: no beat for " + prefix);
+}
+
+function pxPatchAll3() {
+  pxPatchBeat("his-bronze-iron", "Archaeologists dig 3,000 years later.", function () { return pxTrenchSVG("Digging", "q", "What is left?"); }, function () { return pxTrenchSVG("The dig", "finds", "What the dig found"); });
+  pxPatchBeat("his-bronze-iron", "What caused the fire?", function () { return bnStiltSVG("The fire", 2); }, null);
+  pxPatchBeat("his-anglosaxon", "The coins give a date.", function () { return pxCoinsSVG("Coins", false); }, function () { return pxCoinsSVG("Coins", true); });
+  pxPatchBeat("his-castles", "Claim: murder holes poured boiling oil", function () { return pxMurderHolesSVG("Murder holes"); }, null);
+  pxPatchBeat("his-castles", "Claim: if the Tower's ravens leave", function () { return pxRavensSVG("Ravens"); }, null);
+  pxPatchBeat("his-skara", "Carved stone objects may have been", function () { return pxCarvedStonesSVG("Carved stones"); }, null);
+}
