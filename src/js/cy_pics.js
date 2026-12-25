@@ -538,3 +538,69 @@ function pxPatchAll6() {
   pxPatchBeat("geo-rivers", "Fold mountains include the Himalayas", function () { return pxFoldMountainsSVG("Fold mountains"); }, null);
   pxPatchBeat("geo-resources", "Coal, crude oil and natural gas all form", function () { return pxCoalLayersSVG("Underground"); }, null);
 }
+
+// ================= Batch 7 (Build 72): coasts =================
+function pxStageShape(x, type) {
+  const base = '<path d="M' + (x - 38) + ' 160V150H' + (x + 38) + 'V160Z" fill="#a89a8a" stroke="' + INK + '" stroke-width="2"/>';
+  const f = "#b5a692", st = 'stroke="' + INK + '" stroke-width="2.4" stroke-linejoin="round"';
+  if (type === "headland") return '<path d="M' + (x - 36) + " 152V84Q" + (x - 36) + " 74 " + (x - 24) + " 74H" + (x + 24) + "Q" + (x + 36) + " 74 " + (x + 36) + " 84V152Z" + '" fill="' + f + '" ' + st + "/>";
+  if (type === "crack") return '<path d="M' + (x - 36) + " 152V84Q" + (x - 36) + " 74 " + (x - 24) + " 74H" + (x + 24) + "Q" + (x + 36) + " 74 " + (x + 36) + " 84V152Z" + '" fill="' + f + '" ' + st + '/><path d="M' + (x - 36) + " 130L" + (x - 14) + " 128L" + (x - 22) + " 122L" + (x + 2) + " 120" + '" stroke="#1d2b3a" stroke-width="3" fill="none" stroke-linejoin="round"/>';
+  if (type === "cave") return '<path d="M' + (x - 36) + " 152V84Q" + (x - 36) + " 74 " + (x - 24) + " 74H" + (x + 24) + "Q" + (x + 36) + " 74 " + (x + 36) + " 84V152Z" + '" fill="' + f + '" ' + st + '/><path d="M' + (x - 36) + " 152V132Q" + (x - 20) + " 122 " + (x - 6) + ' 134V152Z" fill="#2a2520"/>';
+  if (type === "arch") return '<path d="M' + (x - 36) + " 152V84Q" + (x - 36) + " 74 " + (x - 24) + " 74H" + (x + 24) + "Q" + (x + 36) + " 74 " + (x + 36) + " 84V152H" + (x + 14) + "V126Q" + x + " 108 " + (x - 14) + " 126V152Z" + '" fill="' + f + '" ' + st + "/>";
+  if (type === "stack") return '<path d="M' + (x - 14) + " 152V88Q" + (x - 14) + " 78 " + (x - 6) + " 78H" + (x + 6) + "Q" + (x + 14) + " 78 " + (x + 14) + " 88V152Z" + '" fill="' + f + '" ' + st + "/>";
+  return '<path d="M' + (x - 16) + " 152V138Q" + (x - 16) + " 130 " + (x - 8) + " 130H" + (x + 8) + "Q" + (x + 16) + " 130 " + (x + 16) + " 138V152Z" + '" fill="' + f + '" ' + st + "/>";
+}
+function pxCoastStagesSVG(cap, stages) {
+  const names = { headland: "Headland", crack: "Crack widens", cave: "Cave", arch: "Arch", stack: "Stack", stump: "Stump" };
+  let s = tpBg(cap, "#d4e3ee", "#4a86b8") + '<path d="M0 150Q100 144 200 150T400 150V210H0Z" fill="#4a86b8"/>';
+  const xs = stages.length === 2 ? [120, 280] : [70, 200, 330];
+  stages.forEach(function (t, i) {
+    s += pxSeq(i, stages.length, pxStageShape(xs[i], t) + pxLabel(xs[i], 190, names[t], 12), 8);
+    if (i) s += pxSeq(i, stages.length, '<path d="M' + (xs[i] - (xs[i] - xs[i - 1]) / 2 - 14) + ' 118h28M' + (xs[i] - (xs[i] - xs[i - 1]) / 2 + 8) + ' 112l8 6l-8 6" stroke="' + INK + '" stroke-width="2.4" fill="none" stroke-linecap="round"/>', 4);
+  });
+  return s + kCap(cap);
+}
+function pxHydraulicSVG(cap) {
+  let s = tpBg(cap, "#d4e3ee", "#4a86b8") + '<path d="M0 150Q100 144 200 150T400 150V210H0Z" fill="#4a86b8"/><path d="M250 56H370V160H250Z" fill="#b5a692" stroke="' + INK + '" stroke-width="2.6"/><path d="M250 124L290 120L284 116L320 112" stroke="#1d2b3a" stroke-width="3" fill="none"/>';
+  s += pxSeq(0, 3, '<path d="M60 150Q110 90 180 118Q226 128 250 124V150Z" fill="#6aa0d8" stroke="' + INK + '" stroke-width="2.2"/>' + pxLabel(130, 82, "Wave hits cliff", 12), 6);
+  s += pxSeq(1, 3, '<path d="M262 124h22M262 130h22" stroke="#fbfbf4" stroke-width="3" stroke-dasharray="3 4"/>' + pxLabel(318, 44, "Air squeezed into crack", 11), 6);
+  s += pxSeq(2, 3, '<path d="M316 112l8 -8l6 10l8 -6" stroke="#c8432f" stroke-width="3" fill="none"/>' + pxLabel(310, 190, "Rock breaks over time", 11), 6);
+  return s + kCap(cap);
+}
+function pxAttritionSolutionSVG(cap) {
+  let s = tpBg(cap, "#dce8ee", "#c9b98f");
+  s += pxSeq(0, 2, '<rect x="30" y="80" width="160" height="94" rx="10" fill="#6aa0d8" opacity=".5" stroke="' + INK + '" stroke-width="2.4"/><circle cx="90" cy="124" r="16" fill="#a89a8a" stroke="' + INK + '" stroke-width="2"/><circle cx="126" cy="130" r="14" fill="#b5a692" stroke="' + INK + '" stroke-width="2"/><path d="M70 100l10 12M146 104l-10 14" stroke="' + INK + '" stroke-width="2.4" stroke-linecap="round"/>' + pxLabel(110, 196, "Attrition", 11), 8);
+  s += pxSeq(1, 2, '<rect x="210" y="80" width="160" height="94" rx="10" fill="#6aa0d8" opacity=".5" stroke="' + INK + '" stroke-width="2.4"/><path d="M270 156V132Q270 120 290 120T310 132V156Z" fill="#e8e0d0" stroke="' + INK + '" stroke-width="2"/><circle cx="326" cy="124" r="2.5" fill="#fbfbf4"/><circle cx="334" cy="134" r="2" fill="#fbfbf4"/><circle cx="322" cy="144" r="2" fill="#fbfbf4"/>' + pxLabel(290, 196, "Solution", 11), 8);
+  return s + kCap(cap);
+}
+function pxPatchAll7() {
+  pxPatchBeat("geo-coasts", "Waves attack a crack and widen it.", function () { return pxCoastStagesSVG("Crack to cave", ["headland", "crack", "cave"]); }, null);
+  pxPatchBeat("geo-coasts", "A cave that breaks through the headland", function () { return pxCoastStagesSVG("Cave, arch, stack", ["cave", "arch", "stack"]); }, null);
+  pxPatchBeat("geo-coasts", "A stack keeps eroding.", function () { return pxCoastStagesSVG("Stack to stump", ["stack", "stump"]); }, null);
+  pxPatchBeat("geo-coasts", "Hydraulic power means waves compress air", function () { return pxHydraulicSVG("Hydraulic power"); }, null);
+  pxPatchBeat("geo-coasts", "Attrition is rocks knocking", function () { return pxAttritionSolutionSVG("More types"); }, null);
+}
+
+// ---- Batch 7b: rivers ----
+function pxRiverRocksSVG(cap) {
+  let s = tpBg(cap, "#d9e8ef", "#8fb87a") + '<path d="M0 96L400 150V210H0Z" fill="#6aa0d8" stroke="' + INK + '" stroke-width="2.2"/>';
+  const rocks = [[50, 100, 22], [130, 116, 14], [215, 134, 8], [300, 150, 4], [360, 158, 2.5]];
+  rocks.forEach(function (r, i) {
+    s += pxSeq(i, 5, '<circle cx="' + r[0] + '" cy="' + (r[1] + 6) + '" r="' + r[2] + '" fill="#a89a8a" stroke="' + INK + '" stroke-width="2"/>', 6);
+  });
+  s += pxLabel(84, 190, "Big rocks near the source", 11) + pxLabel(316, 190, "Small pieces near the mouth", 11);
+  return s + kCap(cap);
+}
+function pxRiverGrowSVG(cap) {
+  let s = tpBg(cap, "#d9e8ef", "#8fb87a");
+  const sec = [[68, 12, 14], [200, 30, 28], [332, 52, 44]], nm = ["Source: small", "Downstream", "Mouth: widest"];
+  sec.forEach(function (c, i) {
+    const x = c[0], w = c[1], d = c[2];
+    s += pxSeq(i, 3, '<path d="M' + (x - 60) + ' 90H' + (x + 60) + 'V140H' + (x - 60) + 'Z" fill="#8a6b4a" stroke="' + INK + '" stroke-width="2"/><path d="M' + (x - w) + ' 90H' + (x + w) + 'V' + (90 + d) + 'Q' + x + " " + (90 + d + 8) + " " + (x - w) + " " + (90 + d) + 'Z" fill="#6aa0d8" stroke="' + INK + '" stroke-width="2"/>' + pxLabel(x, 168, nm[i], 11), 8);
+  });
+  return s + kCap(cap);
+}
+function pxPatchAll7b() {
+  pxPatchBeat("geo-rivers", "The river gets wider and deeper as it flows downstream.", function () { return pxRiverGrowSVG("Wider and deeper"); }, null);
+  pxPatchBeat("geo-rivers", "The rocks in the river usually get smaller", function () { return pxRiverRocksSVG("Rocks get smaller"); }, null);
+}
