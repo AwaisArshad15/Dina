@@ -604,3 +604,90 @@ function pxPatchAll7b() {
   pxPatchBeat("geo-rivers", "The river gets wider and deeper as it flows downstream.", function () { return pxRiverGrowSVG("Wider and deeper"); }, null);
   pxPatchBeat("geo-rivers", "The rocks in the river usually get smaller", function () { return pxRiverRocksSVG("Rocks get smaller"); }, null);
 }
+
+// ================= Batch 8 (Build 73): rocks, poles, biomes =================
+function pxSample(x, y, w, h, fill, inner, name) {
+  return pxRockBlob(x, y, w, h, fill, inner) + pxLabel(x, y + 24, name, 12);
+}
+function pxDots(x0, y0, w, h, n, cols, seed, r) {
+  let s = "";
+  for (let i = 0; i < n; i++) s += '<circle cx="' + (x0 + 6 + ((i * 37 + seed * 11) % (w - 12))) + '" cy="' + (y0 + 6 + ((i * 23 + seed * 7) % (h - 12))) + '" r="' + (r || 2.4) + '" fill="' + cols[i % cols.length] + '"/>';
+  return s;
+}
+function pxIgneousExSVG(cap) {
+  let s = tpBg(cap, "#e6ebe0", "#b9c19a");
+  s += pxSeq(0, 3, pxSample(80, 160, 96, 76, "#3a3a44", pxDots(32, 90, 96, 70, 8, ["#555562"], 2, 2), "Basalt"), 8);
+  s += pxSeq(1, 3, pxSample(200, 160, 96, 76, "#c9b9b0", pxDots(152, 90, 96, 70, 30, ["#3a3a44", "#fbf4ea", "#b5736a"], 3, 2.6), "Granite"), 8);
+  s += pxSeq(2, 3, pxSample(320, 160, 96, 76, "#15151c", '<path d="M296 112Q312 98 330 108" stroke="#8fa0c8" stroke-width="3" fill="none" stroke-linecap="round"/>', "Obsidian"), 8);
+  return s + kCap(cap);
+}
+function pxSedimentaryExSVG(cap) {
+  let s = tpBg(cap, "#e6ebe0", "#b9c19a");
+  const bands = function (x, cols) { return cols.map(function (c, i) { return '<rect x="' + (x - 48) + '" y="' + (94 + i * 16) + '" width="96" height="16" fill="' + c + '"/>'; }).join(""); };
+  s += pxSeq(0, 3, pxSample(80, 160, 96, 76, "#d9b878", bands(80, ["#d9b878", "#c8a068", "#e0c488", "#bd9460"]) + pxDots(32, 94, 96, 64, 14, ["#a07c4c"], 1, 1.5), "Sandstone"), 8);
+  s += pxSeq(1, 3, pxSample(200, 160, 96, 76, "#cfcab8", '<path d="M170 120l16 4M210 108l18 6M186 140l14-3M222 136l12 4" stroke="#8f8a78" stroke-width="2"/>', "Limestone"), 8);
+  s += pxSeq(2, 3, pxSample(320, 160, 96, 76, "#f4f1e8", '<path d="M292 120h28M310 138h30" stroke="#d6d0bd" stroke-width="2"/>', "Chalk"), 8);
+  return s + kCap(cap);
+}
+function pxSedClueSVG(cap) {
+  let s = tpBg(cap, "#e6ebe0", "#b9c19a");
+  s += pxSeq(0, 2, pxRockBlob(110, 166, 150, 96, "#d9b878", '<path d="M78 120q10-14 24 0q-10 10-24 0ZM126 134q10-14 24 0q-10 10-24 0Z" fill="#f4f1e8" stroke="' + INK + '" stroke-width="1.6"/><path d="M92 124l10-4M138 138l10-4" stroke="' + INK + '" stroke-width="1.4"/>') + pxLabel(110, 190, "Shell pieces", 12), 8);
+  s += pxSeq(1, 2, pxRockBlob(290, 166, 150, 96, "#c8a068", ["#8a7a68", "#b5a692", "#6f655a", "#a89a8a", "#8a7a68"].map(function (c, i) { return '<circle cx="' + (250 + (i * 26) % 80) + '" cy="' + (126 + (i * 17) % 30) + '" r="' + (8 + i % 3 * 3) + '" fill="' + c + '" stroke="' + INK + '" stroke-width="1.6"/>'; }).join("")) + pxLabel(290, 190, "Pebbles cemented together", 12), 8);
+  return s + kCap(cap);
+}
+function pxCrystalDirSVG(cap, aligned, name, fill) {
+  let s = tpBg(cap, "#e6ebe0", "#b9c19a") + '<rect x="110" y="70" width="180" height="96" rx="10" fill="' + fill + '" stroke="' + INK + '" stroke-width="2.6"/>';
+  for (let i = 0; i < 18; i++) {
+    const cx = 126 + (i % 6) * 30, cy = 90 + Math.floor(i / 6) * 28, a = aligned ? 20 : (i * 67) % 180;
+    s += pxSeq(i % 3, 3, '<rect x="' + (cx - 9) + '" y="' + (cy - 3) + '" width="18" height="6" rx="2" fill="#fbf4ea" stroke="' + INK + '" stroke-width="1.2" transform="rotate(' + a + " " + cx + " " + cy + ')"/>', 4);
+  }
+  return s + pxLabel(200, 192, name, 12) + kCap(cap);
+}
+function pxPolesSVG(cap) {
+  let s = tpBg(cap, "#dde8f0", "#c9d6de");
+  s += pxSeq(0, 2, '<circle cx="110" cy="116" r="66" fill="#8fb87a" stroke="' + INK + '" stroke-width="2.4"/><circle cx="110" cy="116" r="38" fill="#6aa0d8" stroke="' + INK + '" stroke-width="2.4"/>' + pxLabel(110, 200, "Arctic: ocean", 11), 8);
+  s += pxSeq(1, 2, '<circle cx="290" cy="116" r="66" fill="#6aa0d8" stroke="' + INK + '" stroke-width="2.4"/><circle cx="290" cy="116" r="38" fill="#f4f6f8" stroke="' + INK + '" stroke-width="2.4"/>' + pxLabel(290, 200, "Antarctica: land", 11), 8);
+  return s + kCap(cap);
+}
+function pxBeltSVG(cap) {
+  let s = tpBg(cap, "#d8e6ee", "#b9c19a") + '<rect x="0" y="96" width="140" height="114" fill="#e6c98a"/><rect x="140" y="96" width="120" height="114" fill="#c9c870"/><rect x="260" y="96" width="140" height="114" fill="#4d9a58"/>';
+  s += pxSeq(0, 3, '<path d="M0 176Q50 130 110 176Z" fill="#d9b878" stroke="#8f7a3a" stroke-width="2.4"/>' + pxLabel(70, 192, "Desert", 12), 8);
+  s += pxSeq(1, 3, kTree(170, 172, 1.5, "acacia") + kTree(225, 176, 1.1, "acacia") + pxLabel(200, 198, "Savannah", 12), 8);
+  s += pxSeq(2, 3, kTree(290, 176, 1.8, "round") + kTree(335, 178, 1.8, "round") + kTree(376, 174, 1.6, "round") + pxLabel(330, 198, "Rainforest", 12), 8);
+  return s + kCap(cap);
+}
+function pxForestLayersSVG(cap, hi) {
+  let s = tpBg(cap, "#d8e6ee", "#2f5a34") + '<rect x="0" y="176" width="400" height="34" fill="#4a3a28"/>';
+  const em = function (x) { return '<rect x="' + (x - 4) + '" y="84" width="8" height="94" fill="#6b4f35"/><circle cx="' + x + '" cy="80" r="26" fill="#4d8a4a" stroke="' + INK + '" stroke-width="2.4"/>'; };
+  s += pxSeq(0, 3, em(100) + em(300), 6);
+  s += pxSeq(1, 3, '<ellipse cx="200" cy="124" rx="196" ry="16" fill="#3f8a4a" stroke="' + INK + '" stroke-width="2"/>', 6);
+  s += pxSeq(2, 3, kTree(50, 176, .9, "round") + kTree(200, 176, .8, "round") + kTree(350, 176, .9, "round") + '<path d="M130 172l6-6l6 6M270 172l6-6l6 6" stroke="#6b4f35" stroke-width="3" fill="none"/>', 6);
+  s += hi ? pxLabel(125, 150, "Understory", 11) : pxLabel(200, 70, "Emergent: up to 60 m", 11);
+  if (hi) s += pxLabel(200, 198, "Floor: dark, decaying", 11);
+  return s + kCap(cap);
+}
+function pxTundraDesertSVG(cap) {
+  let s = tpBg(cap, "#e8dcc0", "#e6c98a") + '<rect x="200" y="0" width="200" height="210" fill="#dde8f0"/><rect x="200" y="132" width="200" height="14" fill="#f4f6f8"/><rect x="200" y="146" width="200" height="64" fill="#9bb4c8"/>';
+  s += pxSeq(0, 2, '<path d="M60 170V130M60 150h-12v-14M60 144h12v-10" stroke="#3f8a4a" stroke-width="6" stroke-linecap="round" fill="none"/><circle cx="60" cy="64" r="16" fill="#f0b429"/>' + pxLabel(100, 196, "Desert: little water", 12), 8);
+  s += pxSeq(1, 2, '<ellipse cx="245" cy="131" rx="10" ry="6" fill="#6b8a4a"/><ellipse cx="305" cy="131" rx="12" ry="7" fill="#6b8a4a"/><ellipse cx="360" cy="131" rx="9" ry="5" fill="#6b8a4a"/>' + pxLabel(300, 176, "Tundra: frozen soil", 12), 8);
+  return s + kCap(cap);
+}
+function pxCoastInlandSVG(cap) {
+  let s = tpBg(cap, "#d8e6ee", "#b9c19a") + '<path d="M0 120H170Q200 150 170 210H0Z" fill="#6aa0d8"/><path d="M170 120H400V210H170Q200 150 170 120Z" fill="#a9b488"/>';
+  s += pxSeq(0, 2, '<rect x="100" y="84" width="12" height="40" rx="6" fill="#fbfbf4" stroke="' + INK + '" stroke-width="2"/><rect x="104" y="100" width="4" height="22" fill="#c8432f"/>' + pxLabel(96, 196, "Coast: warmer winters", 11), 8);
+  s += pxSeq(1, 2, '<rect x="300" y="84" width="12" height="40" rx="6" fill="#fbfbf4" stroke="' + INK + '" stroke-width="2"/><rect x="304" y="112" width="4" height="10" fill="#2f5fd0"/>' + pxLabel(310, 196, "Inland: colder winters", 11), 8);
+  return s + kCap(cap);
+}
+function pxPatchAll8() {
+  pxPatchBeat("geo-rockcycle", "Igneous rocks are volcanic rocks. Basalt", function () { return pxIgneousExSVG("Igneous examples"); }, null);
+  pxPatchBeat("geo-rockcycle", "Sedimentary rocks form from sediments. Sandstone", function () { return pxSedimentaryExSVG("Sedimentary examples"); }, null);
+  pxPatchBeat("geo-rockcycle", "They may also contain fragments of shell", function () { return pxSedClueSVG("Sedimentary clues"); }, null);
+  pxPatchBeat("geo-rockcycle", "Igneous rocks contain crystals that point", function () { return pxCrystalDirSVG("Igneous clue", false, "Crystals point every way", "#6a6a74"); }, null);
+  pxPatchBeat("geo-rockcycle", "Metamorphic rocks contain crystals that mostly line up", function () { return pxCrystalDirSVG("Metamorphic clue", true, "Crystals mostly line up", "#8e8a98"); }, null);
+  pxPatchBeat("geo-latlong", "The Arctic is an ocean surrounded by land", function () { return pxPolesSVG("Opposite shapes"); }, null);
+  pxPatchBeat("geo-biomes", "Tropical forests are common in equatorial countries", function () { return pxBeltSVG("Desert, savannah, rainforest"); }, null);
+  pxPatchBeat("geo-amazon", "Emergent trees can be as tall as 60 metres", function () { return pxForestLayersSVG("Emergent layer", false); }, null);
+  pxPatchBeat("geo-amazon", "Below are smaller trees and shrubs", function () { return pxForestLayersSVG("Lower layers", true); }, null);
+  pxPatchBeat("geo-biomes", "In the desert life is adapted to a lack of water.", function () { return pxTundraDesertSVG("Two hard places"); }, null);
+  pxPatchBeat("geo-climate", "Coasts tend to have warmer winters", function () { return pxCoastInlandSVG("Coast and inland"); }, null);
+}
