@@ -691,3 +691,101 @@ function pxPatchAll8() {
   pxPatchBeat("geo-biomes", "In the desert life is adapted to a lack of water.", function () { return pxTundraDesertSVG("Two hard places"); }, null);
   pxPatchBeat("geo-climate", "Coasts tend to have warmer winters", function () { return pxCoastInlandSVG("Coast and inland"); }, null);
 }
+
+// ================= Batch 9 (Build 74): fossils, coal, plates, features =================
+function pxTwo(cap, bg, left, right, ll, rl) {
+  return tpBg(cap, bg[0], bg[1]) + pxSeq(0, 2, left + pxLabel(110, 196, ll, 12), 8) + '<path d="M196 118h26M214 110l10 8l-10 8" stroke="' + INK + '" stroke-width="2.6" fill="none" stroke-linecap="round"/>' + pxSeq(1, 2, right + pxLabel(290, 196, rl, 12), 8) + kCap(cap);
+}
+function pxBug(x, y, s) { return '<g transform="translate(' + x + "," + y + ") scale(" + s + ')"><ellipse cx="0" cy="0" rx="7" ry="4" fill="#3a2a1a"/><circle cx="-8" cy="0" r="3" fill="#3a2a1a"/><path d="M-3 -3l-3 -6M2 -3l0 -6M5 -3l3 -5M-3 3l-3 6M2 3l0 6M5 3l3 5" stroke="#3a2a1a" stroke-width="1.2"/></g>'; }
+function pxAmberSVG(cap) {
+  return pxTwo(cap, ["#d8e6ee", "#8fb87a"], '<rect x="86" y="70" width="46" height="106" fill="#6b4a2f" stroke="' + INK + '" stroke-width="2.4"/><path d="M132 110q16 4 10 24q-8 14-10 -2Z" fill="#e0902f" stroke="' + INK + '" stroke-width="2"/>', '<path d="M240 150q0-50 50-50t50 50q-6 24-50 24t-50-24Z" fill="#e0902f" stroke="' + INK + '" stroke-width="2.6"/><path d="M262 120q14-10 30-6" stroke="#fbe4b0" stroke-width="4" fill="none" stroke-linecap="round"/>' + pxBug(296, 142, 1.6), "Tree resin", "Amber");
+}
+function pxResinInsectSVG(cap) {
+  return pxTwo(cap, ["#d8e6ee", "#8fb87a"], '<rect x="74" y="60" width="50" height="116" fill="#6b4a2f" stroke="' + INK + '" stroke-width="2.4"/><path d="M124 100q30 0 24 30q-6 22-24 16Z" fill="#e0902f" opacity=".85" stroke="' + INK + '" stroke-width="2"/>' + pxBug(132, 124, 1.3), '<rect x="254" y="60" width="50" height="116" fill="#6b4a2f" stroke="' + INK + '" stroke-width="2.4"/><path d="M304 100q30 0 24 30q-6 22-24 16Z" fill="#c8761f" stroke="' + INK + '" stroke-width="2.6"/>' + pxBug(312, 124, 1.3), "Insect in resin", "Resin hardens");
+}
+function pxShellBuriedSVG(cap) {
+  const shell = '<path d="M-14 6q0-20 14-20t14 20Z" fill="#f4f1e8" stroke="' + INK + '" stroke-width="2"/><path d="M0 -14v20M-7 -11l2 17M7 -11l-2 17" stroke="' + INK + '" stroke-width="1.2"/>';
+  const seabed = '<rect x="30" y="140" width="150" height="30" fill="#c9b98f"/>';
+  const left = '<rect x="30" y="70" width="150" height="70" fill="#6aa0d8" opacity=".6"/>' + seabed + '<g transform="translate(105,138)">' + shell + "</g>";
+  const right = '<rect x="228" y="70" width="142" height="30" fill="#6aa0d8" opacity=".6"/><rect x="228" y="100" width="142" height="22" fill="#b79f6e"/><rect x="228" y="122" width="142" height="22" fill="#c9b98f"/><rect x="228" y="144" width="142" height="26" fill="#a9916a"/><g transform="translate(299,148)">' + shell + "</g>";
+  return pxTwo(cap, ["#e6ebe0", "#b9c19a"], left, right, "Shell buried", "Sediment and minerals");
+}
+function pxLeafMudSVG(cap) {
+  const leaf = function (x, y, c) { return '<path d="M' + (x - 30) + " " + y + "Q" + x + " " + (y - 26) + " " + (x + 30) + " " + y + "Q" + x + " " + (y + 26) + " " + (x - 30) + " " + y + 'Z" fill="' + c + '" stroke="' + INK + '" stroke-width="2"/><path d="M' + (x - 30) + " " + y + "H" + (x + 30) + '" stroke="' + INK + '" stroke-width="1.4"/>'; };
+  return pxTwo(cap, ["#e6ebe0", "#b9c19a"], '<rect x="40" y="120" width="130" height="50" rx="8" fill="#7a5a3a" stroke="' + INK + '" stroke-width="2.4"/>' + leaf(110, 118, "#4d8a4a"), '<rect x="236" y="120" width="130" height="50" rx="8" fill="#8f6f4f" stroke="' + INK + '" stroke-width="2.4"/><path d="M270 134Q300 112 330 134Q300 156 270 134Z" fill="none" stroke="#5a3f27" stroke-width="3"/><path d="M270 134H330" stroke="#5a3f27" stroke-width="2"/>', "Leaf in mud", "Mud sets");
+}
+function pxImprintsSVG(cap) {
+  let s = tpBg(cap, "#e6ebe0", "#b9c19a") + '<rect x="40" y="70" width="320" height="100" rx="14" fill="#b5a692" stroke="' + INK + '" stroke-width="2.6"/>';
+  s += pxSeq(0, 3, '<path d="M86 140q0-30 24-30t24 30Z" fill="none" stroke="#6f655a" stroke-width="3"/><path d="M110 110v30M98 114l4 26M122 114l-4 26" stroke="#6f655a" stroke-width="2"/>' + pxLabel(110, 190, "Shells", 12), 8);
+  s += pxSeq(1, 3, '<path d="M170 140Q200 100 230 140Q200 170 170 140Z" fill="none" stroke="#6f655a" stroke-width="3"/><path d="M170 140H230" stroke="#6f655a" stroke-width="2"/>' + pxLabel(200, 190, "Leaves", 12), 8);
+  s += pxSeq(2, 3, '<path d="M270 118l50 38" stroke="#6f655a" stroke-width="7" stroke-linecap="round"/><circle cx="266" cy="114" r="7" fill="none" stroke="#6f655a" stroke-width="3"/><circle cx="324" cy="160" r="7" fill="none" stroke="#6f655a" stroke-width="3"/>' + pxLabel(295, 190, "Bones", 12), 8);
+  return s + kCap(cap);
+}
+function pxFossilsMixSVG(cap) {
+  let s = tpBg(cap, "#e6ebe0", "#b9c19a") + '<rect x="40" y="70" width="320" height="100" rx="14" fill="#b5a692" stroke="' + INK + '" stroke-width="2.6"/><path d="M40 108H360M40 140H360" stroke="#a09078" stroke-width="2"/>';
+  s += pxSeq(0, 3, '<path d="M86 140q0-30 24-30t24 30Z" fill="#f4f1e8" stroke="' + INK + '" stroke-width="2"/><path d="M110 110v30M98 114l4 26M122 114l-4 26" stroke="' + INK + '" stroke-width="1.4"/>' + pxLabel(110, 190, "Shell", 11), 8);
+  s += pxSeq(1, 3, '<path d="M200 156V96" stroke="#3f6a3a" stroke-width="4"/><path d="M200 106l-18 8M200 106l18 8M200 122l-22 10M200 122l22 10M200 138l-24 12M200 138l24 12" stroke="#3f6a3a" stroke-width="4" stroke-linecap="round"/>' + pxLabel(200, 190, "Fern: a plant", 11), 8);
+  s += pxSeq(2, 3, '<path d="M262 130h58M262 130l-8-8M262 130l-8 8M320 130l8-8M320 130l8 8" stroke="#f4f1e8" stroke-width="6" stroke-linecap="round"/>' + pxLabel(292, 190, "Bone", 11), 8);
+  return s + kCap(cap);
+}
+function pxWeatherBreakSVG(cap) {
+  const rock = '<path d="M-36 24Q-40 -30 -14 -34H14Q40 -30 36 24Z" fill="#a89a8a" stroke="' + INK + '" stroke-width="2.4"/>';
+  let s = tpBg(cap, "#d8e6ee", "#a9b488");
+  s += pxSeq(0, 3, '<g transform="translate(70,130) scale(1.1)">' + rock + "</g>" + pxLabel(70, 190, "Rock", 12), 8);
+  s += pxSeq(1, 3, '<g transform="translate(200,130) scale(1.1)">' + rock + '<path d="M-6 -34L2 -10L-8 4L4 24" stroke="' + INK + '" stroke-width="2.6" fill="none"/></g>' + pxLabel(200, 190, "Weathering", 12), 8);
+  s += pxSeq(2, 3, [[300, 150, 12], [322, 156, 9], [345, 150, 14], [312, 138, 7], [336, 138, 8], [358, 158, 6]].map(function (r) { return '<circle cx="' + r[0] + '" cy="' + r[1] + '" r="' + r[2] + '" fill="#a89a8a" stroke="' + INK + '" stroke-width="2"/>'; }).join("") + pxLabel(330, 190, "Small pieces", 12), 8);
+  return s + kCap(cap);
+}
+function pxCoalFormSVG(cap) {
+  let s = tpBg(cap, "#e6ebe0", "#b9c19a");
+  const x = [50, 150, 250, 350];
+  s += pxSeq(0, 4, '<rect x="14" y="140" width="72" height="30" fill="#6b5a3a"/>' + kTree(34, 140, .9, "round") + kTree(66, 140, .7, "round") + pxLabel(50, 192, "Dead plants", 11), 6);
+  s += pxSeq(1, 4, '<rect x="114" y="100" width="72" height="26" fill="#b79f6e"/><rect x="114" y="126" width="72" height="44" fill="#6b5a3a"/><path d="M130 150q8-10 16 0M156 156q8-8 14 0" stroke="#3f6a3a" stroke-width="3" fill="none"/>' + pxLabel(150, 192, "Buried", 11), 6);
+  s += pxSeq(2, 4, '<rect x="214" y="104" width="72" height="66" fill="#8a7a58"/><path d="M232 84v18M250 84v18M268 84v18M232 102l-6-8M232 102l6-8M250 102l-6-8M250 102l6-8M268 102l-6-8M268 102l6-8" stroke="#c8432f" stroke-width="3" stroke-linecap="round"/>' + pxLabel(250, 192, "Heat and pressure", 11), 6);
+  s += pxSeq(3, 4, '<path d="M318 160q0-40 20-44t26 6q8 20 0 38Z" fill="#23262c" stroke="' + INK + '" stroke-width="2.4"/><path d="M334 128l8 6M346 140l6 4" stroke="#6a707c" stroke-width="2"/>' + pxLabel(350, 192, "Coal", 11), 6);
+  return s + kCap(cap);
+}
+function pxAshLavaSVG(cap) {
+  let s = tpBg(cap, "#d8e2ea", "#a9b488") + '<path d="M60 176L190 56H210L340 176Z" fill="#8a7a68" stroke="' + INK + '" stroke-width="2.6"/>';
+  [["#bfb8ac", 0], ["#3a3a44", 1], ["#bfb8ac", 2], ["#3a3a44", 3]].forEach(function (c, i) {
+    const y = 176 - (i + 1) * 28;
+    s += pxSeq(i, 4, '<path d="M' + (60 + (176 - y - 28) * 130 / 120 + 0) + " " + (y + 28) + "L" + (60 + (176 - y) * 130 / 120) + " " + y + "H" + (340 - (176 - y) * 130 / 120) + "L" + (340 - (176 - y - 28) * 130 / 120) + " " + (y + 28) + 'Z" fill="' + c[0] + '" stroke="' + INK + '" stroke-width="1.6"/>', 6);
+  });
+  s += pxLabel(332, 70, "Ash settles", 11) + pxLabel(332, 92, "Lava cools to rock", 11);
+  return s + kCap(cap);
+}
+function pxPlatesApartSVG(cap) {
+  let s = tpBg(cap, "#d8e6ee", "#6aa0d8") + '<rect x="0" y="110" width="400" height="100" fill="#6aa0d8" opacity=".35"/>';
+  s += pxSeq(0, 3, '<rect x="20" y="124" width="150" height="50" fill="#b5a692" stroke="' + INK + '" stroke-width="2.6"/><path d="M150 150h-34M126 142l-10 8l10 8" stroke="' + INK + '" stroke-width="3" fill="none"/>' + pxLabel(90, 196, "North American plate", 11), 8);
+  s += pxSeq(1, 3, '<rect x="230" y="124" width="150" height="50" fill="#a89a8a" stroke="' + INK + '" stroke-width="2.6"/><path d="M250 150h34M274 142l10 8l-10 8" stroke="' + INK + '" stroke-width="3" fill="none"/>' + pxLabel(310, 196, "Eurasian plate", 11), 8);
+  s += pxSeq(2, 3, '<path d="M170 174V124H230V174Z" fill="#d9542f" stroke="' + INK + '" stroke-width="2.4"/><path d="M186 124l14-24l14 24" fill="#d9542f" stroke="' + INK + '" stroke-width="2.4"/>' + pxLabel(200, 62, "Mid Atlantic Ridge", 11), 8);
+  return s + kCap(cap);
+}
+function pxHumanFeaturesSVG(cap) {
+  let s = tpBg(cap, "#d8e6ee", "#a9b488") + '<rect x="0" y="150" width="400" height="60" fill="#8f9a70"/>';
+  s += pxSeq(0, 3, '<path d="M0 190H170L190 150H0Z" fill="#4a4f58"/><path d="M0 170H170" stroke="#fbfbf4" stroke-width="2" stroke-dasharray="10 8"/>' + pxLabel(70, 118, "Motorway", 11), 8);
+  s += pxSeq(1, 3, '<rect x="190" y="130" width="100" height="10" fill="#6b4a2f" stroke="' + INK + '" stroke-width="2"/><path d="M196 140v30M284 140v30" stroke="' + INK + '" stroke-width="4"/><rect x="170" y="176" width="140" height="34" fill="#6aa0d8"/>' + pxLabel(240, 108, "Bridge", 11), 8);
+  s += pxSeq(2, 3, '<path d="M310 160V130L335 112L360 130V160Z" fill="#d9a07a" stroke="' + INK + '" stroke-width="2.4"/><rect x="326" y="140" width="14" height="20" fill="#6b4a2f"/>' + pxLabel(335, 100, "Houses", 11), 8);
+  return s + kCap(cap);
+}
+function pxPhysicalFeaturesSVG(cap) {
+  let s = tpBg(cap, "#d8e6ee", "#a9b488");
+  s += pxSeq(0, 3, '<rect x="0" y="130" width="130" height="80" fill="#4a86b8"/><path d="M0 150q16-8 32 0t32 0t32 0t34 0" stroke="#fbfbf4" stroke-width="2" fill="none"/>' + pxLabel(60, 196, "Oceans", 11), 8);
+  s += pxSeq(1, 3, '<path d="M130 210V80H200V130H260V210Z" fill="#b5a692" stroke="' + INK + '" stroke-width="2.6"/><path d="M130 80H200" stroke="#6aa070" stroke-width="6"/>' + pxLabel(195, 196, "Cliffs", 11), 8);
+  s += pxSeq(2, 3, '<rect x="260" y="150" width="140" height="60" fill="#5a8a4a"/>' + kTree(290, 176, 1.1, "round") + kTree(330, 180, 1.2, "round") + kTree(372, 176, 1, "round") + pxLabel(330, 200, "Woodland", 11), 8);
+  return s + kCap(cap);
+}
+function pxPatchAll9() {
+  pxPatchBeat("sci3-rocks", "Sometimes tree resin hardens into amber.", function () { return pxAmberSVG("Amber"); }, null);
+  pxPatchBeat("sci3-rocks", "Some fossils are imprints of parts of living things", function () { return pxImprintsSVG("Imprints"); }, null);
+  pxPatchBeat("sci3-rocks", "A shell is buried under layers of sediment.", function () { return pxShellBuriedSVG("A shell is buried"); }, null);
+  pxPatchBeat("sci3-rocks", "An insect is caught in sticky tree resin.", function () { return pxResinInsectSVG("An insect in resin"); }, null);
+  pxPatchBeat("sci3-rocks", "A leaf presses into soft mud.", function () { return pxLeafMudSVG("A leaf in mud"); }, null);
+  pxPatchBeat("sci3-rocks", "Fossils can come from different plants and animals.", function () { return pxFossilsMixSVG("Fossils"); }, null);
+  pxPatchBeat("sci3-rocks", "Weathering breaks rocks down on Earth", function () { return pxWeatherBreakSVG("Weathering"); }, null);
+  pxPatchBeat("geo-resources", "Coal began as dead plants.", function () { return pxCoalFormSVG("How coal formed"); }, null);
+  pxPatchBeat("geo-volcanoes", "Ash settles in a layer.", function () { return pxAshLavaSVG("Layers alternate"); }, null);
+  pxPatchBeat("geo-volcanoes", "Iceland sits on the Mid Atlantic Ridge.", function () { return pxPlatesApartSVG("Plates move apart"); }, null);
+  pxPatchBeat("geo-uk", "Motorways, bridges and houses are human features.", function () { return pxHumanFeaturesSVG("Human features"); }, null);
+  pxPatchBeat("geo-uk", "Oceans, cliffs and woodland are physical features.", function () { return pxPhysicalFeaturesSVG("Physical features"); }, null);
+}
