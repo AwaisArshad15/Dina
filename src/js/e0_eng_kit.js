@@ -78,3 +78,9 @@ function ESO(title, hint, la, lb, items) {
 }
 // sources: [[id, text, url]] with check date added
 function ESRC(list, date) { return list.map(function (s) { return { id: s[0], text: s[1] + " (checked " + (date || "25 Dec 2026") + ").", url: s[2] }; }); }
+// sort into several bins: bins [label...], items [label, binIndex]
+function ESON(title, hint, bins, items) {
+  const ids = ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l"];
+  return { engine: "sort", cfg: Object.assign({ title: title, hint: hint, bins: bins.map(function (b, i) { return { id: "b" + i, label: b }; }),
+    items: items.map(function (it, i) { return { id: ids[i], label: it[0], icon: "", bin: "b" + it[1] }; }) }, E_SORTCFG) };
+}

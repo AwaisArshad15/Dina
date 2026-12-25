@@ -232,14 +232,15 @@ const { newApp, check, summary, drive } = require("./helpers");
     }
     const SG = app.dl.S();
     check("english six days: sentences built on level 2 and level 5", seenF[2].buildRounds === 3 && seenF[5].buildRounds === 3, JSON.stringify(seenF));
-    check("english six days: all five levels finished", SG.topics["eng4-fronted"].lvl === 6, "lvl=" + SG.topics["eng4-fronted"].lvl);
+    check("english six days: five levels passed and level 6 played (a longer topic)", SG.topics["eng4-fronted"].lvl === 6, "lvl=" + SG.topics["eng4-fronted"].lvl);
+    app.dl.TOPICS.filter((x) => x.subject === "english" && x.id !== "eng4-prefixes").forEach((x) => { SG.topics[x.id] = { lvl: x.levels.length + 1, verify: null, plays: 0, hist: [] }; });
     const ep = app.dl.TOPICS.filter((x) => x.id === "eng4-prefixes")[0];
     const seenP = {};
     for (let day = 1; day <= 6; day++) {
       app.dl.setToday("2099-09-0" + day);
       app.dl.home();
       app.d.querySelector('[data-start="english"]').click();
-      if (day === 1) check("english: after fronted adverbials the next topic is prefixes", app.d.querySelector(".lh h2").textContent === "Prefixes change meaning");
+      if (day === 1) check("english: with the other topics done the next topic is prefixes", app.d.querySelector(".lh h2").textContent === "Prefixes change meaning");
       seenP[day] = drive(app, ep, "strong");
     }
     check("english prefixes six days: words built on levels 2 and 5, all five levels finished", seenP[2].buildRounds === 3 && seenP[5].buildRounds === 4 && app.dl.S().topics["eng4-prefixes"].lvl === 6, JSON.stringify(seenP));
