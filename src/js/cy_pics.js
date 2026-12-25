@@ -97,7 +97,7 @@ function pxStripLengthSVG(cap) {
   s += '<rect x="30" y="96" width="340" height="30" rx="3" fill="#efe3c0" stroke="' + INK + '" stroke-width="2.2"/><path d="M34 102H366M34 120H366" stroke="#a8553a" stroke-width="1.6" stroke-dasharray="5 3"/>';
   [0, 1, 2, 3, 4, 5, 6, 7].forEach(function (i) { s += '<circle cx="' + (58 + i * 42) + '" cy="111" r="5" fill="' + ["#5a7a4a", "#2f5fd0", "#a8553a", "#d9a21f"][i % 4] + '" stroke="' + INK + '" stroke-width="1.2"/>'; });
   s += '<ellipse cx="30" cy="111" rx="6" ry="17" fill="#d9c79a" stroke="' + INK + '" stroke-width="2"/><ellipse cx="370" cy="111" rx="6" ry="17" fill="#d9c79a" stroke="' + INK + '" stroke-width="2"/>';
-  s += '<g data-seq="0/2" data-rise="6" data-ms="520"><path d="M30 74H370M30 68V80M370 68V80" stroke="' + INK + '" stroke-width="2" fill="none"/>' + pxLabel(200, 62, "nearly 70 metres long", 14) + "</g>";
+  s += '<g data-seq="0/2" data-rise="6" data-ms="520"><path d="M30 74H370M30 68V80M370 68V80" stroke="' + INK + '" stroke-width="2" fill="none"/>' + pxLabel(200, 62, "about 68 metres long", 14) + "</g>";
   s += '<g data-seq="1/2" data-rise="6" data-ms="520"><path d="M384 96V126M378 96H390M378 126H390" stroke="' + INK + '" stroke-width="2" fill="none"/>' + pxLabel(300, 152, "about 50 cm high", 13) + '<text class="svgt" x="392" y="204" text-anchor="end" style="font-size:10px">Not to scale</text></g>';
   return s + kCap(cap);
 }
@@ -143,7 +143,7 @@ function pxPatchAll() {
   [
     ["his-vikings", "How do we know about Viking York?", function () { return pxDigSVG("The dig"); }],
     ["his-greece", "Who built it? The architects Ictinus and Callicrates", function () { return pxBuildersSVG("The builders"); }],
-    ["his-normans", "It is nearly 70 metres long and about 50 centimetres high.", function () { return pxStripLengthSVG("Length of the embroidery"); }]
+    ["his-normans", "It is about 68 metres long and 50 centimetres high.", function () { return pxStripLengthSVG("Length of the embroidery"); }]
   ].forEach(function (p) {
     const topic = TOPICS.filter(function (t) { return t.id === p[0]; })[0];
     if (!topic) throw new Error("px patch: unknown topic " + p[0]);
@@ -258,7 +258,7 @@ function pxCoinsSVG(cap, shown) {
   [[110, 120], [200, 108], [290, 122]].forEach(function (c, i) {
     s += pxSeq(i, 3, '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="30" fill="#e8b93c" stroke="' + INK + '" stroke-width="2.4"/><circle cx="' + c[0] + '" cy="' + c[1] + '" r="22" fill="none" stroke="#b8891c" stroke-width="1.6"/><path d="M' + c[0] + " " + (c[1] - 12) + "V" + (c[1] + 12) + "M" + (c[0] - 12) + " " + c[1] + "H" + (c[0] + 12) + '" stroke="#8a6410" stroke-width="3" stroke-linecap="round"/>', 6);
   });
-  s += shown ? pxSeq(0, 1, pxLabel(200, 66, "610 to 635", 15) + pxLabel(200, 198, "The burial's date", 12), 4) : '<text class="svgt" x="200" y="74" text-anchor="middle" style="font-size:40px;fill:#c8432f">?</text>' + pxLabel(200, 198, "Gold coins from the ship", 12);
+  s += shown ? pxSeq(0, 1, pxLabel(200, 66, "Early 7th century", 15) + pxLabel(200, 198, "The burial's date", 12), 4) : '<text class="svgt" x="200" y="74" text-anchor="middle" style="font-size:40px;fill:#c8432f">?</text>' + pxLabel(200, 198, "Gold coins from the ship", 12);
   return s + kCap(cap);
 }
 

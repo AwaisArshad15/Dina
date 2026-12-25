@@ -54,7 +54,7 @@ const TIMELINE = [
     id: "suttonhoo", y: 625, label: "Sutton Hoo ship burial", sub: "Suffolk, England", calendar: "about AD 625", color: "#8a4a9e",
     icon: '<path d="M14 58Q50 90 86 58L80 48Q50 70 20 48Z" fill="#8a6a3a" stroke="#1d2b3a" stroke-width="3"/><path d="M14 58L8 38M86 58L92 38" stroke="#1d2b3a" stroke-width="3"/>',
     sources: [
-      { id: "WIKI-SUTTON", text: "Wikipedia, Sutton Hoo: the burial is dated debatably to the third decade of the 7th century (checked 22 Dec 2026).", url: "https://en.wikipedia.org/wiki/Sutton_Hoo" }
+      { id: "BM-SUTTON", text: "British Museum, Who was buried at Sutton Hoo: the burial is dated to the early 7th century (checked 25 Dec 2026).", url: "https://www.britishmuseum.org/explore/highlights/article_index/w/who_was_buried_at_sutton_hoo.aspx" }
     ]
   },
   {

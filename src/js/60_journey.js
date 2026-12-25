@@ -101,7 +101,7 @@ const STOPS = [
     ago: 1400, calendar: "about AD 625", agoText: "about 1,400 years ago",
     arrive: "You have arrived beside the river Deben in Suffolk, about 1,400 years ago. A great ship lies in a pit, ready for a king's burial.",
     sources: [
-      { id: "WIKI-SUTTON", text: "Wikipedia, Sutton Hoo: near Woodbridge, Suffolk, on the Deben estuary, the burial dated debatably to the 620s with coins pointing to 610 to 635 (checked 22 Dec 2026).", url: "https://en.wikipedia.org/wiki/Sutton_Hoo" }
+      { id: "BM-SUTTON", text: "British Museum, Who was buried at Sutton Hoo: a ship 27 m long was buried with a chamber of treasure at Sutton Hoo in Suffolk, and the burial is dated to the early 7th century (checked 25 Dec 2026).", url: "https://www.britishmuseum.org/explore/highlights/article_index/w/who_was_buried_at_sutton_hoo.aspx" }
     ]
   },
   {

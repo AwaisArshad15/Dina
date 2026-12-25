@@ -103,8 +103,8 @@ BT_SPECS.push({
           ]
         ],
         "caps": [
-          "The embroidery is nearly 70 m long and about 50 cm high, with 58 scenes by the museum's count.",
-          "It shows about 620 human figures, 994 animals, 438 plants, 37 buildings and 41 ships.",
+          "The embroidery is about 68 m long and 50 cm high, with 58 scenes by the museum's count.",
+          "It shows 627 figures, 737 animals, 416 plants, 33 buildings and 37 ships (British Museum count).",
           "Halley's Comet appears in the border of scene 32, the first known picture of the comet."
         ]
       },
@@ -175,7 +175,7 @@ BT_SPECS.push({
         "kind": "guess",
         "at": 4,
         "q": "How far did Harold travel from London to Yorkshire, and how fast?",
-        "a": "About 185 miles in four days, travelling day and night."
+        "a": "Over 175 miles in less than a fortnight."
       }
     },
     "8": {
@@ -241,8 +241,8 @@ BT_SPECS.push({
       "guess": {
         "kind": "guess",
         "at": 0,
-        "q": "When does the story of the arrow in Harold's eye first appear?",
-        "a": "In the 1080s. The Bayeux Tapestry is ambiguous."
+        "q": "When was the arrow on the Bayeux Tapestry probably added?",
+        "a": "In the 19th century. The scene is ambiguous."
       },
       "hist": {
         "skill": "Thinking critically",

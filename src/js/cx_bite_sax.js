@@ -63,8 +63,8 @@ BT_SPECS.push({
           ]
         ],
         "caps": [
-          "The ship was about 27 m long, and there are about 20 mounds at Sutton Hoo.",
-          "A crested, masked helmet was found shattered into hundreds of fragments.",
+          "The ship was about 27 m long and lay under the largest of several mounds at Sutton Hoo.",
+          "A crested, masked helmet was found shattered into many fragments.",
           "Gold and garnet finds include the great buckle, purse lid, shoulder clasps and sword fittings."
         ]
       },
@@ -85,7 +85,7 @@ BT_SPECS.push({
         "kind": "guess",
         "at": 1,
         "q": "What do the Sutton Hoo coins tell us about the date of the burial?",
-        "a": "It was between 610 and 635."
+        "a": "It was in the early 7th century. The exact date is debated."
       },
       "hist": {
         "skill": "Thinking critically",
@@ -122,8 +122,8 @@ BT_SPECS.push({
       "guess": {
         "kind": "guess",
         "at": 3,
-        "q": "When did Augustine land on the Isle of Thanet?",
-        "a": "In 595. He founded the See at Canterbury in 597."
+        "q": "When did Augustine land at Thanet in Kent?",
+        "a": "In 597. He became the first Archbishop of Canterbury."
       },
       "gallery": {
         "refs": [
@@ -143,7 +143,7 @@ BT_SPECS.push({
         "caps": [
           "The traditional Heptarchy was Northumbria, Mercia, East Anglia, Wessex, Kent, Essex and Sussex.",
           "Raedwald, king of East Anglia, is the favoured candidate for Sutton Hoo.",
-          "Augustine landed on the Isle of Thanet in 595 and founded the See at Canterbury in 597."
+          "Augustine landed at Thanet in Kent in 597 and became the first Archbishop of Canterbury."
         ]
       },
       "act": {
@@ -155,19 +155,19 @@ BT_SPECS.push({
             "t": "Settlement begins"
           },
           {
-            "y": "595",
-            "t": "Augustine lands on the Isle of Thanet"
+            "y": "597",
+            "t": "Augustine lands at Thanet in Kent"
           },
           {
-            "y": "597",
-            "t": "Augustine founds the See at Canterbury"
+            "y": "927",
+            "t": "Athelstan rules all England"
           },
           {
             "y": "1066",
             "t": "Edward the Confessor dies"
           }
         ],
-        "why": "Settlement began about 449, Augustine came in 595 and the period ended in 1066."
+        "why": "Settlement began about 449, Augustine came in 597, Athelstan ruled all England from 927 and the period ended in 1066."
       },
       "hist": {
         "skill": "Asking questions",
@@ -190,9 +190,9 @@ BT_SPECS.push({
       },
       "hist": {
         "skill": "Comparing sources",
-        "q": "Experts give the length of Offa's Dyke as 64, 82 or about 150 miles. What should a historian do?",
+        "q": "English Heritage gives 82 miles of dyke along a 149-mile border and Historic England lists about 220 km. What should a historian do?",
         "options": [
-          "Say it depends on the expert and what was counted",
+          "Say it depends on the source and what was counted",
           "Choose one at random",
           "Say the dyke does not exist"
         ],
@@ -254,9 +254,9 @@ BT_SPECS.push({
           ]
         ],
         "caps": [
-          "Offa's Dyke is about 2.5 m high and 20 m wide including the ditch.",
+          "Offa's Dyke has a bank up to 3.5 m high and a ditch up to 18 m wide.",
           "About 70 sunken-featured buildings were found at West Stow.",
-          "Loomweights and pin-beaters for weaving were recovered."
+          "Large numbers of loomweights for weaving were recovered."
         ]
       },
       "hist": {
@@ -313,9 +313,9 @@ BT_SPECS.push({
           ]
         ],
         "caps": [
-          "Loomweights and pin-beaters for weaving were recovered.",
+          "Large numbers of loomweights for weaving were recovered.",
           "Iron reaping hooks and a pair of shears were found.",
-          "Reconstruction began in 1974 and the site opened to the public in 1999."
+          "Reconstruction began about 1974 and the site opened to the public in 1999."
         ]
       },
       "hist": {
