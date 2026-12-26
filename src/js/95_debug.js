@@ -1,4 +1,17 @@
 window.__dl = {
+  atlas: function (c) { return atlasMap(c); },
+  ixStop: function (topic, lvl, prefix, k) {
+    const t = TOPICS.filter(function (x) { return x.id === topic; })[0];
+    const b = t.levels[lvl - 1].lesson.filter(function (x) { return x.ix && x.say.indexOf(prefix) === 0; })[0];
+    const s = b.ix.stops[k]; return typeof s.svg === "function" ? s.svg(k) : s.svg;
+  },
+  zoomScene: function (topic, lvl, id) {
+    const t = TOPICS.filter(function (x) { return x.id === topic; })[0];
+    const b = t.levels[lvl - 1].lesson.filter(function (x) { return x.zoom; })[0];
+    const s = b.zoom.scenes[id];
+    if (s.mapCfg && !s.xy) { const m = atlasMap(s.mapCfg); s.xy = m.xy; s.svg = function () { return m.open + m.close(s.title); }; }
+    return typeof s.svg === "function" ? s.svg(s) : s.svg;
+  },
   S: function () { return S; },
   TOPICS: TOPICS,
   STOPS: STOPS,

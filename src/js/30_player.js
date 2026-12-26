@@ -7,6 +7,9 @@ function runLesson(topic, level, done, opts) {
   const answered = {};
   const res = { pRight: 0, pTotal: 0 };
   let i = 0, cleanup = null;
+  const rkey = topic.id + "|" + level.n;
+  if (S.resume && S.resume[rkey] > 0 && S.resume[rkey] < beats.length - 1) i = S.resume[rkey];
+  function keepPlace() { if (!S.resume) S.resume = {}; if (i > 0 && i < beats.length - 1) S.resume[rkey] = i; else delete S.resume[rkey]; saveState(); }
 
   function leaveBeat() {
     if (cleanup) { cleanup(); cleanup = null; }
@@ -15,6 +18,7 @@ function runLesson(topic, level, done, opts) {
 
   function render() {
     leaveBeat();
+    keepPlace();
     SOFT_ID = topic && topic.id;
     const b = beats[i];
     const dots = beats.map(function (_, k) {
@@ -34,6 +38,7 @@ function runLesson(topic, level, done, opts) {
       '<button class="btn" id="nx">' + (i === beats.length - 1 ? (opts.finish || "Now you try") : "Next") + '</button></nav></div>'
     );
     const stage = document.getElementById("stage");
+    stage.__ixAuto = null;
     if (b.reveal && answered[i]) stage.innerHTML = b.reveal;
     else if (b.svg) stage.innerHTML = b.svg;
     else if (b.draw) cleanup = b.draw(stage) || null;
@@ -87,7 +92,7 @@ function runLesson(topic, level, done, opts) {
     nx.addEventListener("click", function () {
       sfx.tap();
       if (i < beats.length - 1) { i++; render(); }
-      else { leaveBeat(); done(res); }
+      else { leaveBeat(); if (S.resume) { delete S.resume[rkey]; saveState(); } done(res); }
     });
   }
 

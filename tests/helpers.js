@@ -167,6 +167,7 @@ function drive(app, topic, mode) {
       }
       const bo = d.querySelector(".stage .bt-opt[data-ok]");
       if (bo && !bo.disabled) bo.click();
+      { const stg = d.querySelector(".stage"); if (stg && stg.__ixAuto) stg.__ixAuto(); }
       d.getElementById("nx").click();
       continue;
     }

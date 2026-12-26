@@ -38,6 +38,7 @@ with sync_playwright() as p:
                     cs.sort(key=lambda c: int(c.get_attribute("data-ord"))); cs[0].click(); pg.wait_for_timeout(20)
                 ok = pg.query_selector(".bt-opt[data-ok]")
                 if ok and not ok.is_disabled(): ok.click(); pg.wait_for_timeout(20)
+                pg.evaluate("()=>{const s=document.querySelector('.stage');if(s&&s.__ixAuto)s.__ixAuto();}")
                 nx = pg.query_selector("#nx")
                 if not nx or nx.is_disabled(): break
                 nx.click()

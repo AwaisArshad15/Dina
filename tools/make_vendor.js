@@ -9,7 +9,7 @@ const out = path.join(__dirname, "..", "src", "vendor");
 fs.mkdirSync(out, { recursive: true });
 
 const entry = path.join(__dirname, "entry.js");
-fs.writeFileSync(entry, 'export { geoOrthographic, geoPath, geoGraticule10, geoDistance, geoInterpolate } from "d3-geo";\n');
+fs.writeFileSync(entry, 'export { geoOrthographic, geoMercator, geoEquirectangular, geoPath, geoGraticule10, geoDistance, geoInterpolate } from "d3-geo";\n');
 const bundle = esbuild.buildSync({ entryPoints: [entry], bundle: true, minify: true, format: "iife", globalName: "d3geo", write: false });
 const lib = bundle.outputFiles[0].text;
 
