@@ -1,218 +1,254 @@
 {
-  "egypt": {
-    "bbox": [
-      24.0,
-      21.0,
-      37.5,
-      33.5
-    ],
-    "land": "50m",
-    "rivers": "10m",
-    "lakes": "10m",
-    "tol": 0.02
-  },
-  "orkney": {
-    "bbox": [
-      -3.75,
-      58.6,
-      -2.1,
-      59.5
-    ],
-    "land": "10m",
-    "rivers": null,
-    "lakes": null,
-    "tol": 0.004
-  },
-  "britain": {
-    "bbox": [
-      -11.0,
-      49.6,
-      2.6,
-      61.2
-    ],
-    "land": "10m",
-    "rivers": "10m",
-    "lakes": "10m",
-    "tol": 0.012
-  },
-  "northatlantic": {
-    "bbox": [
-      -72.0,
-      43.0,
-      32.0,
-      72.0
-    ],
-    "land": "50m",
-    "rivers": null,
-    "lakes": null,
-    "tol": 0.05
-  },
-  "channel": {
-    "bbox": [
-      -5.5,
-      48.2,
-      3.6,
-      52.6
-    ],
-    "land": "10m",
-    "rivers": "10m",
-    "lakes": null,
-    "tol": 0.006
-  },
-  "dorset": {
-    "bbox": [
-      -3.8,
-      50.35,
-      -1.6,
-      50.95
-    ],
-    "land": "10m",
-    "rivers": null,
-    "lakes": null,
-    "tol": 0.002
-  },
-  "france": {
-    "bbox": [
-      -5.5,
-      41.8,
-      8.6,
-      51.3
-    ],
-    "land": "10m",
-    "rivers": "10m",
-    "lakes": null,
-    "tol": 0.02
-  },
-  "mesopotamia": {
-    "bbox": [
-      40.0,
-      28.5,
-      50.5,
-      37.0
-    ],
-    "land": "10m",
-    "rivers": "10m",
-    "lakes": "10m",
-    "tol": 0.01
-  },
-  "indus": {
-    "bbox": [
-      60.5,
-      20.5,
-      77.5,
-      35.0
-    ],
-    "land": "10m",
-    "rivers": "10m",
-    "lakes": "10m",
-    "tol": 0.015
-  },
-  "china": {
-    "bbox": [
-      103.0,
-      28.0,
-      123.0,
-      41.0
-    ],
-    "land": "10m",
-    "rivers": "10m",
-    "lakes": "10m",
-    "tol": 0.015
-  },
-  "greece": {
-    "bbox": [
-      19.3,
-      35.0,
-      27.8,
-      41.0
-    ],
-    "land": "10m",
-    "rivers": null,
-    "lakes": null,
-    "tol": 0.006
-  },
-  "italy": {
-    "bbox": [
-      6.6,
-      36.6,
-      18.8,
-      47.1
-    ],
-    "land": "10m",
-    "rivers": "10m",
-    "lakes": "10m",
-    "tol": 0.012
-  },
-  "yucatan": {
-    "bbox": [
-      -92.5,
-      17.5,
-      -86.0,
-      22.3
-    ],
-    "land": "10m",
-    "rivers": null,
-    "lakes": null,
-    "tol": 0.006
-  },
-  "mexico": {
-    "bbox": [
-      -102.5,
-      16.0,
-      -93.5,
-      23.0
-    ],
-    "land": "10m",
-    "rivers": null,
-    "lakes": null,
-    "tol": 0.01
-  },
-  "peru": {
-    "bbox": [
-      -82.0,
-      -18.5,
-      -68.0,
-      1.0
-    ],
-    "land": "10m",
-    "rivers": "10m",
-    "lakes": "10m",
-    "tol": 0.012
-  },
-  "westafrica": {
-    "bbox": [
-      1.0,
-      3.8,
-      10.5,
-      10.5
-    ],
-    "land": "10m",
-    "rivers": "10m",
-    "lakes": "10m",
-    "tol": 0.01
-  },
-  "japan": {
-    "bbox": [
-      129.0,
-      31.0,
-      142.5,
-      40.0
-    ],
-    "land": "10m",
-    "rivers": null,
-    "lakes": null,
-    "tol": 0.01
-  },
-  "russia": {
-    "bbox": [
-      18,
-      44,
-      58,
-      63
-    ],
-    "land": "10m",
-    "rivers": "10m",
-    "lakes": "10m",
-    "tol": 0.01
-  }
+ "egypt": {
+  "bbox": [
+   24.0,
+   21.0,
+   37.5,
+   33.5
+  ],
+  "land": "50m",
+  "rivers": "10m",
+  "lakes": "10m",
+  "tol": 0.02
+ },
+ "orkney": {
+  "bbox": [
+   -3.75,
+   58.6,
+   -2.1,
+   59.5
+  ],
+  "land": "10m",
+  "rivers": null,
+  "lakes": null,
+  "tol": 0.004
+ },
+ "britain": {
+  "bbox": [
+   -11.0,
+   49.6,
+   2.6,
+   61.2
+  ],
+  "land": "10m",
+  "rivers": "10m",
+  "lakes": "10m",
+  "tol": 0.012
+ },
+ "northatlantic": {
+  "bbox": [
+   -72.0,
+   43.0,
+   32.0,
+   72.0
+  ],
+  "land": "50m",
+  "rivers": null,
+  "lakes": null,
+  "tol": 0.05
+ },
+ "channel": {
+  "bbox": [
+   -5.5,
+   48.2,
+   3.6,
+   52.6
+  ],
+  "land": "10m",
+  "rivers": "10m",
+  "lakes": null,
+  "tol": 0.006
+ },
+ "dorset": {
+  "bbox": [
+   -3.8,
+   50.35,
+   -1.6,
+   50.95
+  ],
+  "land": "10m",
+  "rivers": null,
+  "lakes": null,
+  "tol": 0.002
+ },
+ "france": {
+  "bbox": [
+   -5.5,
+   41.8,
+   8.6,
+   51.3
+  ],
+  "land": "10m",
+  "rivers": "10m",
+  "lakes": null,
+  "tol": 0.02
+ },
+ "mesopotamia": {
+  "bbox": [
+   40.0,
+   28.5,
+   50.5,
+   37.0
+  ],
+  "land": "10m",
+  "rivers": "10m",
+  "lakes": "10m",
+  "tol": 0.01
+ },
+ "indus": {
+  "bbox": [
+   60.5,
+   20.5,
+   77.5,
+   35.0
+  ],
+  "land": "10m",
+  "rivers": "10m",
+  "lakes": "10m",
+  "tol": 0.015
+ },
+ "china": {
+  "bbox": [
+   103.0,
+   28.0,
+   123.0,
+   41.0
+  ],
+  "land": "10m",
+  "rivers": "10m",
+  "lakes": "10m",
+  "tol": 0.015
+ },
+ "greece": {
+  "bbox": [
+   19.3,
+   35.0,
+   27.8,
+   41.0
+  ],
+  "land": "10m",
+  "rivers": null,
+  "lakes": null,
+  "tol": 0.006
+ },
+ "italy": {
+  "bbox": [
+   6.6,
+   36.6,
+   18.8,
+   47.1
+  ],
+  "land": "10m",
+  "rivers": "10m",
+  "lakes": "10m",
+  "tol": 0.012
+ },
+ "yucatan": {
+  "bbox": [
+   -92.5,
+   17.5,
+   -86.0,
+   22.3
+  ],
+  "land": "10m",
+  "rivers": null,
+  "lakes": null,
+  "tol": 0.006
+ },
+ "mexico": {
+  "bbox": [
+   -102.5,
+   16.0,
+   -93.5,
+   23.0
+  ],
+  "land": "10m",
+  "rivers": null,
+  "lakes": null,
+  "tol": 0.01
+ },
+ "peru": {
+  "bbox": [
+   -82.0,
+   -18.5,
+   -68.0,
+   1.0
+  ],
+  "land": "10m",
+  "rivers": "10m",
+  "lakes": "10m",
+  "tol": 0.012
+ },
+ "westafrica": {
+  "bbox": [
+   1.0,
+   3.8,
+   10.5,
+   10.5
+  ],
+  "land": "10m",
+  "rivers": "10m",
+  "lakes": "10m",
+  "tol": 0.01
+ },
+ "japan": {
+  "bbox": [
+   129.0,
+   31.0,
+   142.5,
+   40.0
+  ],
+  "land": "10m",
+  "rivers": null,
+  "lakes": null,
+  "tol": 0.01
+ },
+ "russia": {
+  "bbox": [
+   18,
+   44,
+   58,
+   63
+  ],
+  "land": "10m",
+  "rivers": "10m",
+  "lakes": "10m",
+  "tol": 0.01
+ },
+ "europe": {
+  "bbox": [
+   -25,
+   34,
+   62,
+   72
+  ],
+  "land": "50m",
+  "rivers": "50m",
+  "lakes": "50m",
+  "tol": 0.04
+ },
+ "americas": {
+  "bbox": [
+   -125,
+   -56,
+   -34,
+   52
+  ],
+  "land": "50m",
+  "rivers": "50m",
+  "lakes": "50m",
+  "tol": 0.06
+ },
+ "amazon": {
+  "bbox": [
+   -76,
+   -12,
+   -46,
+   6
+  ],
+  "land": "10m",
+  "rivers": "50m",
+  "lakes": null,
+  "tol": 0.03
+ }
 }
