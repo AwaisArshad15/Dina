@@ -142,5 +142,77 @@
     "rivers": "10m",
     "lakes": "10m",
     "tol": 0.012
+  },
+  "yucatan": {
+    "bbox": [
+      -92.5,
+      17.5,
+      -86.0,
+      22.3
+    ],
+    "land": "10m",
+    "rivers": null,
+    "lakes": null,
+    "tol": 0.006
+  },
+  "mexico": {
+    "bbox": [
+      -102.5,
+      16.0,
+      -93.5,
+      23.0
+    ],
+    "land": "10m",
+    "rivers": null,
+    "lakes": null,
+    "tol": 0.01
+  },
+  "peru": {
+    "bbox": [
+      -82.0,
+      -18.5,
+      -68.0,
+      1.0
+    ],
+    "land": "10m",
+    "rivers": "10m",
+    "lakes": "10m",
+    "tol": 0.012
+  },
+  "westafrica": {
+    "bbox": [
+      1.0,
+      3.8,
+      10.5,
+      10.5
+    ],
+    "land": "10m",
+    "rivers": "10m",
+    "lakes": "10m",
+    "tol": 0.01
+  },
+  "japan": {
+    "bbox": [
+      129.0,
+      31.0,
+      142.5,
+      40.0
+    ],
+    "land": "10m",
+    "rivers": null,
+    "lakes": null,
+    "tol": 0.01
+  },
+  "russia": {
+    "bbox": [
+      18,
+      44,
+      58,
+      63
+    ],
+    "land": "10m",
+    "rivers": "10m",
+    "lakes": "10m",
+    "tol": 0.01
   }
 }
