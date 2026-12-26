@@ -118,5 +118,29 @@
     "rivers": "10m",
     "lakes": "10m",
     "tol": 0.015
+  },
+  "greece": {
+    "bbox": [
+      19.3,
+      35.0,
+      27.8,
+      41.0
+    ],
+    "land": "10m",
+    "rivers": null,
+    "lakes": null,
+    "tol": 0.006
+  },
+  "italy": {
+    "bbox": [
+      6.6,
+      36.6,
+      18.8,
+      47.1
+    ],
+    "land": "10m",
+    "rivers": "10m",
+    "lakes": "10m",
+    "tol": 0.012
   }
 }
