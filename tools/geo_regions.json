@@ -82,5 +82,41 @@
     "rivers": "10m",
     "lakes": null,
     "tol": 0.02
+  },
+  "mesopotamia": {
+    "bbox": [
+      40.0,
+      28.5,
+      50.5,
+      37.0
+    ],
+    "land": "10m",
+    "rivers": "10m",
+    "lakes": "10m",
+    "tol": 0.01
+  },
+  "indus": {
+    "bbox": [
+      60.5,
+      20.5,
+      77.5,
+      35.0
+    ],
+    "land": "10m",
+    "rivers": "10m",
+    "lakes": "10m",
+    "tol": 0.015
+  },
+  "china": {
+    "bbox": [
+      103.0,
+      28.0,
+      123.0,
+      41.0
+    ],
+    "land": "10m",
+    "rivers": "10m",
+    "lakes": "10m",
+    "tol": 0.015
   }
 }
