@@ -1,7 +1,86 @@
 {
-  "egypt":      { "bbox": [24.0, 21.0, 37.5, 33.5], "land": "50m", "rivers": "10m", "lakes": "10m", "tol": 0.02 },
-  "orkney":     { "bbox": [-3.75, 58.6, -2.1, 59.5], "land": "10m", "rivers": null, "lakes": null, "tol": 0.004 },
-  "britain":    { "bbox": [-11.0, 49.6, 2.6, 61.2], "land": "10m", "rivers": "10m", "lakes": "10m", "tol": 0.012 },
-  "northatlantic": { "bbox": [-72.0, 43.0, 32.0, 72.0], "land": "50m", "rivers": null, "lakes": null, "tol": 0.05 },
-  "channel":    { "bbox": [-5.5, 48.2, 3.6, 52.6], "land": "10m", "rivers": "10m", "lakes": null, "tol": 0.006 }
+  "egypt": {
+    "bbox": [
+      24.0,
+      21.0,
+      37.5,
+      33.5
+    ],
+    "land": "50m",
+    "rivers": "10m",
+    "lakes": "10m",
+    "tol": 0.02
+  },
+  "orkney": {
+    "bbox": [
+      -3.75,
+      58.6,
+      -2.1,
+      59.5
+    ],
+    "land": "10m",
+    "rivers": null,
+    "lakes": null,
+    "tol": 0.004
+  },
+  "britain": {
+    "bbox": [
+      -11.0,
+      49.6,
+      2.6,
+      61.2
+    ],
+    "land": "10m",
+    "rivers": "10m",
+    "lakes": "10m",
+    "tol": 0.012
+  },
+  "northatlantic": {
+    "bbox": [
+      -72.0,
+      43.0,
+      32.0,
+      72.0
+    ],
+    "land": "50m",
+    "rivers": null,
+    "lakes": null,
+    "tol": 0.05
+  },
+  "channel": {
+    "bbox": [
+      -5.5,
+      48.2,
+      3.6,
+      52.6
+    ],
+    "land": "10m",
+    "rivers": "10m",
+    "lakes": null,
+    "tol": 0.006
+  },
+  "dorset": {
+    "bbox": [
+      -3.8,
+      50.35,
+      -1.6,
+      50.95
+    ],
+    "land": "10m",
+    "rivers": null,
+    "lakes": null,
+    "tol": 0.002
+  },
+  "france": {
+    "bbox": [
+      -5.5,
+      41.8,
+      8.6,
+      51.3
+    ],
+    "land": "10m",
+    "rivers": "10m",
+    "lakes": null,
+    "tol": 0.02
+  }
 }

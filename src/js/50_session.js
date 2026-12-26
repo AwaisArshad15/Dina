@@ -37,13 +37,25 @@ function startTopic(t) {
 function playLevel(t, ts) {
   const level = levelOf(t, ts.lvl);
   if (!level) { renderMore(t); return; }
-  runLesson(t, level, function (lres) {
-    runDo(t, level.do, function (sres) {
-      runQuiz(level.quiz, { subject: t.subject, title: "Quiz round" }, function (qres) {
-        finishSession(t, ts, level, lres, sres, qres);
-      });
+  const skey = t.id + "|" + level.n;
+  if (!S.stage) S.stage = {};
+  const saved = S.stage[skey] || null;
+  function mark(st, lres, sres) { S.stage[skey] = { st: st, lres: lres, sres: sres, q: null }; saveState(); }
+  function quizPhase(lres, sres) {
+    const prog = saved && saved.st === "quiz" && saved.q ? saved.q : null;
+    runQuiz(level.quiz, { subject: t.subject, title: "Quiz round", start: prog, save: function (q) {
+      if (S.stage[skey]) { S.stage[skey].q = q; saveState(); }
+    } }, function (qres) {
+      delete S.stage[skey];
+      finishSession(t, ts, level, lres, sres, qres);
     });
-  });
+  }
+  function doPhase(lres) {
+    runDo(t, level.do, function (sres) { mark("quiz", lres, sres); quizPhase(lres, sres); });
+  }
+  if (saved && saved.st === "quiz") { quizPhase(saved.lres, saved.sres); return; }
+  if (saved && saved.st === "do") { doPhase(saved.lres); return; }
+  runLesson(t, level, function (lres) { mark("do", lres, null); doPhase(lres); });
 }
 
 function finishSession(t, ts, level, lres, sres, qres) {

@@ -224,3 +224,7 @@ h1,h2{font-family:var(--font-hand);font-weight:400;margin:0}
 .ix-strip{overflow-x:auto;border-radius:8px;-webkit-overflow-scrolling:touch}
 .ix-spot{cursor:pointer}.ix-spot.seen circle{fill:#17856b}
 @media (prefers-reduced-motion:reduce){.zpin,.cutl,.bld,.dig-c{animation:none;transition:none}}
+.lt-pic{touch-action:none;cursor:none;background:#050403;border-radius:8px}
+.lt-pic .lt-f{transition:opacity .4s}
+.lt-pic .flick{animation:flk .5s infinite alternate}@keyframes flk{from{transform:scale(1)}to{transform:scale(1.12) translateY(-1px)}}
+@media (prefers-reduced-motion:reduce){.lt-pic .flick{animation:none}}

@@ -31,13 +31,23 @@ with sync_playwright() as p:
         pg.wait_for_timeout(100)
         check(pg.query_selector(".zm") is not None, tag + ": zoom beat not reached")
         check(pg.query_selector("#nx").is_disabled(), tag + ": Next should be locked at start")
-        for k in range(nsc - 1):
-            pin = pg.query_selector(".zpin.door")
-            check(pin is not None, tag + ": no door at depth %d" % k)
-            if not pin: break
-            pin.click(force=True)
-            pg.wait_for_timeout(900)
-        for pin in pg.query_selector_all(".zpin.fact"): pin.click(force=True)
+        # depth-first: dive through every door, climb back with the breadcrumb, until every place has been visited
+        seen_titles = set()
+        def title():
+            t = pg.query_selector(".zm-layer:last-child .zm-title, #zm-crumb .cur, .zm-crumb .cur")
+            return pg.evaluate("()=>{const l=document.querySelectorAll('.zm-layer');return l.length?(l[l.length-1].getAttribute('data-scene')||l[l.length-1].getAttribute('aria-label')||''):''}")
+        done_doors = set()
+        for _ in range(nsc * 3):
+            for pin in pg.query_selector_all(".zpin.fact"): pin.click(force=True)
+            doors = [d for d in pg.query_selector_all(".zpin.door") if (d.get_attribute("aria-label") or d.inner_text() or "") not in done_doors]
+            if doors:
+                d = doors[0]
+                done_doors.add(d.get_attribute("aria-label") or d.inner_text() or "")
+                d.click(force=True); pg.wait_for_timeout(900)
+                continue
+            ups = pg.query_selector_all(".zm-up")
+            if not ups or pg.query_selector("#nx").is_enabled(): break
+            ups[-1].click(); pg.wait_for_timeout(900)
         check(pg.query_selector("#nx").is_enabled(), tag + ": Next should unlock after visiting every place")
         first = pg.query_selector(".zm-up")
         if first:

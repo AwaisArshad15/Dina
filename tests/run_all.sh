@@ -12,4 +12,5 @@ if python3 -c "import playwright" 2>/dev/null && [ -x /usr/bin/google-chrome ]; 
   python3 tests/motion.py || exit 1
   python3 tests/zoom.py || exit 1
   python3 tests/ix.py || exit 1
+python3 tests/resume.py || exit 1
 fi

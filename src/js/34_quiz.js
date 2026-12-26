@@ -3,6 +3,11 @@ function runQuiz(qs, opts, done) {
   let i = 0, correct = 0;
   const tags = [];
   const wrongIdx = [];
+  if (opts.start && opts.start.i > 0 && opts.start.i < qs.length) {
+    i = opts.start.i; correct = opts.start.correct || 0;
+    (opts.start.tags || []).forEach(function (x) { tags.push(x); });
+    (opts.start.wrong || []).forEach(function (x) { wrongIdx.push(x); });
+  }
 
   function render() {
     const q = qs[i];
@@ -32,7 +37,7 @@ function runQuiz(qs, opts, done) {
     });
     document.getElementById("qn").addEventListener("click", function () {
       sfx.tap();
-      if (i < qs.length - 1) { i++; render(); }
+      if (i < qs.length - 1) { i++; if (opts.save) opts.save({ i: i, correct: correct, tags: tags.slice(), wrong: wrongIdx.slice() }); render(); }
       else { stopSpeech(); done({ correct: correct, total: qs.length, tags: tags, wrong: wrongIdx }); }
     });
   }

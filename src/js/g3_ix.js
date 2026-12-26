@@ -271,3 +271,69 @@ function ixInsertBefore(topicId, prefix, beat) {
   }
   throw new Error("ixInsertBefore: no beat " + topicId + " '" + prefix + "'");
 }
+
+// ---------- LIGHT ----------
+// cfg: { say, open, base, finds:[{x,y,label,text,frag}], cap, prompt }. A torch follows the finger or mouse (arrow keys also work).
+// The torch shows what is hidden in the dark. Each find is found when the torch is close to it.
+let IX_LIGHT_N = 0;
+function ixLight(cfg) {
+  return {
+    say: cfg.say,
+    ixKind: "light",
+    draw: function (el) {
+      const id = "lt" + (++IX_LIGHT_N), found = {};
+      let tx = 200, ty = 105;
+      const hid = cfg.finds.map(function (f, i) { return '<g class="lt-f" data-i="' + i + '">' + f.frag + "</g>"; }).join("");
+      const body = cfg.open + (cfg.base || "") +
+        '<defs><radialGradient id="' + id + 'g"><stop offset="0" stop-color="#ffd27a" stop-opacity=".55"/><stop offset=".6" stop-color="#ff9a3c" stop-opacity=".22"/><stop offset="1" stop-color="#ff9a3c" stop-opacity="0"/></radialGradient>' +
+        '<clipPath id="' + id + 'c"><circle id="' + id + 'cc" cx="' + tx + '" cy="' + ty + '" r="52"/></clipPath></defs>' +
+        '<g clip-path="url(#' + id + 'c)">' + hid + "</g>" +
+        '<g id="' + id + 'k" opacity=".0">' + hid + "</g>" +
+        '<rect width="400" height="210" fill="#050403" opacity=".0" id="' + id + 'd"/>' +
+        '<circle id="' + id + 'gl" cx="' + tx + '" cy="' + ty + '" r="62" fill="url(#' + id + 'g)"/>' +
+        '<g id="' + id + 'tc" transform="translate(' + tx + "," + ty + ')"><path d="M0 4V18" stroke="#6b4a2f" stroke-width="4" stroke-linecap="round"/><path class="flick" d="M0 4C-7 -4 -3 -10 0 -16C3 -10 7 -4 0 4Z" fill="#f0b429" stroke="#c8432f" stroke-width="1.5"/></g>' +
+        kCap(cfg.cap || "");
+      el.innerHTML = '<div class="ix"><div class="ix-pic lt-pic" id="ix-pic" tabindex="0" role="application" aria-label="Move the torch over the wall. Arrow keys also move it.">' + body + '</div><p class="ix-note" id="ix-n" aria-live="polite">' + esc(cfg.prompt || "Drag the torch across the wall to find what is hidden in the dark.") + '</p><p class="ix-prog" id="ix-pg"></p></div>';
+      const pic = el.querySelector("#ix-pic"), svg = pic.querySelector("svg"), note = el.querySelector("#ix-n"), pg = el.querySelector("#ix-pg");
+      function nFound() { return Object.keys(found).length; }
+      function paintFound() {
+        const k = svg.querySelector("#" + id + "k");
+        Array.prototype.forEach.call(k.querySelectorAll(".lt-f"), function (g) {
+          g.style.opacity = found[g.getAttribute("data-i")] ? "0.55" : "0";
+        });
+        k.setAttribute("opacity", "1");
+      }
+      function reveal(i, say) {
+        if (found[i]) return;
+        found[i] = true; sfx.good(); paintFound();
+        note.innerHTML = "<b>" + esc(cfg.finds[i].label) + ".</b> " + esc(cfg.finds[i].text);
+        if (say) speak(cfg.finds[i].text);
+        pg.textContent = nFound() < cfg.finds.length ? "Found " + nFound() + " of " + cfg.finds.length : "You found everything on the wall.";
+        ixLock(nFound() >= cfg.finds.length);
+      }
+      function move(x, y, say) {
+        tx = Math.max(0, Math.min(400, x)); ty = Math.max(0, Math.min(210, y));
+        svg.querySelector("#" + id + "cc").setAttribute("cx", tx); svg.querySelector("#" + id + "cc").setAttribute("cy", ty);
+        const gl = svg.querySelector("#" + id + "gl"); gl.setAttribute("cx", tx); gl.setAttribute("cy", ty);
+        svg.querySelector("#" + id + "tc").setAttribute("transform", "translate(" + tx + "," + ty + ")");
+        cfg.finds.forEach(function (f, i) { if (Math.hypot(f.x - tx, f.y - ty) < 36) reveal(i, say); });
+      }
+      function at(e) {
+        const r = svg.getBoundingClientRect(), p = e.touches ? e.touches[0] : e;
+        return [(p.clientX - r.left) / r.width * 400, (p.clientY - r.top) / r.height * 210];
+      }
+      let down = false;
+      pic.addEventListener("pointerdown", function (e) { down = true; try { pic.setPointerCapture(e.pointerId); } catch (x) { /* ignore */ } const p = at(e); move(p[0], p[1], true); });
+      pic.addEventListener("pointermove", function (e) { if (down || e.pointerType === "mouse") { const p = at(e); move(p[0], p[1], true); } });
+      pic.addEventListener("pointerup", function () { down = false; });
+      pic.addEventListener("keydown", function (e) {
+        const d = { ArrowLeft: [-20, 0], ArrowRight: [20, 0], ArrowUp: [0, -20], ArrowDown: [0, 20] }[e.key];
+        if (d) { e.preventDefault(); move(tx + d[0], ty + d[1], true); }
+      });
+      el.__ixAuto = function () { cfg.finds.forEach(function (_, i) { reveal(i, false); }); };
+      pg.textContent = "Found 0 of " + cfg.finds.length;
+      ixLock(false);
+      return null;
+    }
+  };
+}

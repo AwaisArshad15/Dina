@@ -1,4 +1,4 @@
-const APP_BUILD = 80;
+const APP_BUILD = 81;
 const STORE_KEY = "dinaLearnV1";
 
 const SUBJECTS = [
@@ -22,7 +22,7 @@ function loadState() {
       if (o && o.v === 1) {
         o.topics = o.topics || {};
         o.days = o.days || {};
-        o.resume = o.resume || {};
+        o.resume = o.resume || {}; o.stage = o.stage || {};
         o.settings = Object.assign({ voice: true, sound: true }, o.settings || {});
         return o;
       }

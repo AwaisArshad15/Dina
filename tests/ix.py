@@ -43,6 +43,11 @@ with sync_playwright() as p:
                 for t in ts:
                     t.click(); pg.wait_for_timeout(30)
                     if len(pg.query_selector_all(".ix-tile")) < n0: break
+        elif kind == "light":
+            bb = pg.query_selector(".lt-pic").bounding_box()
+            for yy in range(8):
+                for xx in range(14):
+                    pg.mouse.move(bb["x"] + bb["width"] * (xx + 0.5) / 14, bb["y"] + bb["height"] * (yy + 0.5) / 8)
         elif kind == "read":
             for g in pg.query_selector_all(".ix-spot"): g.dispatch_event("click")
         if kind != "slide" and pg.query_selector("#nx").is_disabled(): fails.append(tag + ": Next still locked after doing the job (" + kind + ")")
