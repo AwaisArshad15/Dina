@@ -58,6 +58,24 @@ function gkAni(k) {
   if (k === "conifer") {
     return '<rect x="-3" y="12" width="6" height="12" fill="#6b4a2a" ' + S + '/><path d="M0,-24 L-14,-6 H14 Z" fill="#2f7a4a" ' + S + '/><path d="M0,-14 L-18,6 H18 Z" fill="#3a8a52" ' + S + '/><path d="M0,-4 L-22,16 H22 Z" fill="#2f7a4a" ' + S + '/><ellipse cx="-6" cy="8" rx="3" ry="4" fill="#a67c3e" ' + S + "/>";
   }
+  if (k === "tree-autumn") {
+    return '<rect x="-3" y="4" width="6" height="18" fill="#6b4a2a" ' + S + '/><circle cx="0" cy="-8" r="16" fill="#e0903a" ' + S + '/><circle cx="-10" cy="-2" r="9" fill="#c8761f" ' + S + '/><circle cx="-14" cy="24" r="2" fill="#e0903a"/><circle cx="12" cy="22" r="2" fill="#c8761f"/><circle cx="4" cy="26" r="2" fill="#e0903a"/>';
+  }
+  if (k === "tree-bare") {
+    return '<rect x="-3" y="4" width="6" height="18" fill="#6b4a2a" ' + S + "/>" + L("M0,4 L0,-20 M0,-4 L-12,-16 M0,-10 L12,-22 M0,-12 L-8,-24 M-12,-16 L-18,-18 M12,-22 L18,-22");
+  }
+  if (k === "sapling") {
+    return L("M0,22 L0,0") + '<path d="M0,10 Q-12,8 -14,-2 Q-2,-2 0,10 Z" fill="#7fc15a" ' + S + '/><path d="M0,4 Q12,2 14,-8 Q2,-8 0,4 Z" fill="#7fc15a" ' + S + '/><path d="M-14,22 H14" stroke="#6b4a2a" stroke-width="4" stroke-linecap="round"/>';
+  }
+  if (k === "stump") {
+    return '<rect x="-12" y="6" width="24" height="16" fill="#8a6a3a" ' + S + '/><ellipse cx="0" cy="6" rx="12" ry="5" fill="#d9c58a" ' + S + '/><ellipse cx="0" cy="6" rx="6" ry="2.5" fill="none" ' + S + "/>";
+  }
+  if (k === "house") {
+    return '<rect x="-16" y="-2" width="32" height="24" fill="#e6dcc3" ' + S + '/><path d="M-20,-2 L0,-20 L20,-2 Z" fill="#c8432f" ' + S + '/><rect x="-4" y="8" width="8" height="14" fill="#6b4a2a" ' + S + '/><rect x="-13" y="2" width="7" height="7" fill="#8ec9e8" ' + S + '/><rect x="6" y="2" width="7" height="7" fill="#8ec9e8" ' + S + "/>";
+  }
+  if (k === "bin") {
+    return '<rect x="-14" y="-10" width="28" height="32" rx="3" fill="#3a8a52" ' + S + '/><rect x="-16" y="-14" width="32" height="6" rx="2" fill="#2f7a4a" ' + S + "/>" + L("M-6,0 L0,-5 L6,0 M6,6 L0,11 L-6,6 M-8,3 L-8,8");
+  }
   if (k === "tree") {
     return '<rect x="-3" y="4" width="6" height="18" fill="#6b4a2a" ' + S + '/><circle cx="0" cy="-8" r="16" fill="#6aa84f" ' + S + '/><circle cx="-10" cy="-2" r="9" fill="#7fc15a" ' + S + "/>";
   }
@@ -69,12 +87,13 @@ function gkRow(cap, items, top, bottom) {
   const n = items.length;
   const gap = 380 / n;
   const sc = n === 1 ? 2 : n === 2 ? 1.7 : n > 4 ? 0.9 : 1.2;
+  const labY = Math.max(152, Math.round(104 + 26 * sc + 6));
   let s = tpBg(cap, top || "#eaf1f4", bottom || "#e3ecd4");
   items.forEach(function (it, i) {
     const cx = 10 + gap * (i + 0.5);
     s += '<g data-seq="' + i + "/" + n + '" data-rise="8" data-ms="520"><g transform="translate(' + cx + ",104) scale(" + sc + ')">' + gkAni(it.k) + "</g>";
-    s += '<text class="svgt" x="' + cx + '" y="152" text-anchor="middle" style="font-size:' + (n > 4 ? 11 : 13) + 'px">' + it.label + "</text>";
-    if (it.sub) s += '<text class="svgt" x="' + cx + '" y="170" text-anchor="middle" style="font-size:' + (n > 4 ? 9.5 : 11) + 'px">' + it.sub + "</text>";
+    s += '<text class="svgt" x="' + cx + '" y="' + labY + '" text-anchor="middle" style="font-size:' + (n > 4 ? 11 : 13) + 'px">' + it.label + "</text>";
+    if (it.sub) s += '<text class="svgt" x="' + cx + '" y="' + (labY + 17) + '" text-anchor="middle" style="font-size:' + (n > 4 ? 9.5 : 11) + 'px">' + it.sub + "</text>";
     s += "</g>";
   });
   return s + kCap(cap);
