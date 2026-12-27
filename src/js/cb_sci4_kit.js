@@ -98,3 +98,31 @@ function gkSplit(cap, leftTitle, left, rightTitle, right) {
 function gkTopic(id, group, strand, title, sources, levels) {
   defTopic({ id: id, subject: "science", group: group, year: 4, strand: strand, title: title, status: "draft", sources: sources, levels: levels });
 }
+
+// Classification key picture. node = "Leaf" or ["Question?", yesNode, noNode]. Depth shows in turn.
+function gkKey(cap, node, hl) {
+  const leaves = [];
+  const cnt = function (n) { if (typeof n === "string") { leaves.push(n); return 1; } return cnt(n[1]) + cnt(n[2]); };
+  cnt(node);
+  const depthOf = function (n) { return typeof n === "string" ? 0 : 1 + Math.max(depthOf(n[1]), depthOf(n[2])); };
+  const D = depthOf(node);
+  const dy = D > 2 ? 46 : 62;
+  let li = 0, s = tpBg(cap, "#f3ecd8", "#faf4e4"), edges = "", boxes = "";
+  const W = leaves.length;
+  const place = function (n, d, lab) {
+    let x, y = 56 + d * dy;
+    if (typeof n === "string") { x = 40 + (li + 0.5) * (320 / W); li++; }
+    const kids = typeof n === "string" ? [] : [place(n[1], d + 1, "yes"), place(n[2], d + 1, "no")];
+    if (typeof n !== "string") x = (kids[0].x + kids[1].x) / 2;
+    const me = { x: x, y: y, leaf: typeof n === "string", text: typeof n === "string" ? n : n[0], d: d };
+    kids.forEach(function (k, i) {
+      edges += '<g data-seq="' + d + "/" + (D + 1) + '" data-rise="4" data-ms="500"><path d="M' + x + "," + (y + 12) + " L" + k.x + "," + (k.y - 12) + '" stroke="' + INK + '" stroke-width="1.6" fill="none"/><text class="svgt" x="' + ((x + k.x) / 2 + (i ? 9 : -9)) + '" y="' + ((y + k.y) / 2 + 3) + '" text-anchor="middle" style="font-size:9.5px">' + (i ? "no" : "yes") + "</text></g>";
+    });
+    const w = me.leaf ? Math.max(46, Math.min(me.text.length * 6 + 16, 380 / W)) : Math.max(60, me.text.length * 5.1 + 14);
+    const fill = me.leaf ? (hl && hl === me.text ? "#f2e08a" : "#e6efe0") : "#fbfbf4";
+    boxes += '<g data-seq="' + (d + (me.leaf ? 1 : 0)) + "/" + (D + 1) + '" data-rise="6" data-ms="500"><rect x="' + (x - w / 2) + '" y="' + (y - 12) + '" width="' + w + '" height="24" rx="' + (me.leaf ? 12 : 6) + '" fill="' + fill + '" stroke="' + INK + '" stroke-width="1.5"/><text class="svgt" x="' + x + '" y="' + (y + 4) + '" text-anchor="middle" style="font-size:' + (me.leaf ? 10.5 : 9.5) + 'px">' + me.text + "</text></g>";
+    return me;
+  };
+  place(node, 0);
+  return s + edges + boxes + kCap(cap);
+}
