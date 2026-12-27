@@ -33,6 +33,7 @@ const { newApp, check, summary, drive } = require("./helpers");
     const app = await newApp();
     app.dl.only(["sci4-states"]);
     const t = topicOf(app);
+    t.levels = t.levels.slice(0, 5); // this block tests the five-level end message; the topic now has 12 levels
     const kinds = {};
     for (let day = 1; day <= 6; day++) {
       app.dl.setToday("2099-02-" + String(day).padStart(2, "0"));
