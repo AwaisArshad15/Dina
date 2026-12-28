@@ -4,8 +4,11 @@ const { JSDOM, VirtualConsole } = require("jsdom");
 async function newApp() {
   const errors = [];
   const vc = new VirtualConsole();
-  vc.on("jsdomError", (e) => errors.push(e.message));
-  vc.on("error", (e) => errors.push(String(e)));
+  // jsdom has no canvas or WebGL. The 3D pictures fall back to a message there on purpose,
+  // so those two messages are not script errors. Chrome tests (ix3d.py) cover the real pictures.
+  const noGl = (m) => /getContext\(\) method|Error creating WebGL context/.test(m);
+  vc.on("jsdomError", (e) => { if (!noGl(e.message)) errors.push(e.message); });
+  vc.on("error", (e) => { const m = String(e); if (!noGl(m)) errors.push(m); });
   const dom = await JSDOM.fromFile(path.join(__dirname, "..", "build", "learn-debug.html"), {
     runScripts: "dangerously", pretendToBeVisual: true, url: "https://example.test/", virtualConsole: vc,
     beforeParse(win) { win.scrollTo = () => {}; }

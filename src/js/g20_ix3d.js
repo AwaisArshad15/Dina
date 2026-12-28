@@ -24,6 +24,8 @@ function ix3dLabel(T, text, scale, colour) {
   c.width = 256; c.height = 64;
   const g = c.getContext("2d");
   g.font = "800 34px Nunito, sans-serif";
+  const mw = g.measureText(text).width;
+  if (mw > 232) g.font = "800 " + Math.floor(34 * 232 / mw) + "px Nunito, sans-serif";
   g.textAlign = "center"; g.textBaseline = "middle";
   g.lineWidth = 7; g.strokeStyle = "rgba(10,16,34,.9)"; g.lineJoin = "round";
   g.strokeText(text, 128, 34);
@@ -33,6 +35,7 @@ function ix3dLabel(T, text, scale, colour) {
   t.colorSpace = T.SRGBColorSpace;
   const s = new T.Sprite(new T.SpriteMaterial({ map: t, transparent: true, depthTest: false }));
   s.scale.set(4 * (scale || 1), 1 * (scale || 1), 1);
+  s.userData.base = [4 * (scale || 1), 1 * (scale || 1)];
   s.renderOrder = 10;
   return s;
 }
@@ -55,7 +58,7 @@ function ix3d(cfg) {
       let target = cfg.startAt || 0, cur = target, timer = 0, playing = false, dead = false, raf = 0, dirty = true, visible = true, lastT = 0, lastDraw = 0;
       let az = cc.az != null ? cc.az : 0.6, elv = cc.el != null ? cc.el : 0.5, dist = cc.dist || 12;
       const tgt = cc.target || [0, 0, 0];
-      let renderer = null, scene = null, camera = null, model = null, insetBoxes = [];
+      let renderer = null, scene = null, camera = null, model = null, insetBoxes = [], labels = [], curDist = cc.dist || 12;
 
       function count() { return Object.keys(seen).length; }
       function aspect() { return cfg.aspect || 1.7; }
@@ -67,9 +70,15 @@ function ix3d(cfg) {
         dirty = true;
       }
       function placeCam() {
-        const ce = Math.cos(elv);
-        camera.position.set(tgt[0] + dist * Math.sin(az) * ce, tgt[1] + dist * Math.sin(elv), tgt[2] + dist * Math.cos(az) * ce);
-        camera.lookAt(tgt[0], tgt[1], tgt[2]);
+        // each stop may carry its own camera { dist, target } and the camera eases between them
+        const i0 = Math.max(0, Math.min(n - 1, Math.floor(cur))), i1 = Math.min(n - 1, i0 + 1), f = Math.max(0, Math.min(1, cur - i0));
+        const a = cfg.stops[i0].cam || {}, b = cfg.stops[i1].cam || {};
+        const ad = a.dist || dist, bd = b.dist || dist, at = a.target || tgt, bt = b.target || tgt;
+        const d = ad + (bd - ad) * f, ce = Math.cos(elv);
+        const tx = at[0] + (bt[0] - at[0]) * f, ty = at[1] + (bt[1] - at[1]) * f, tz = at[2] + (bt[2] - at[2]) * f;
+        camera.position.set(tx + d * Math.sin(az) * ce, ty + d * Math.sin(elv), tz + d * Math.cos(az) * ce);
+        camera.lookAt(tx, ty, tz);
+        curDist = d;
       }
       function setNote(k, say) {
         const s = cfg.stops[k];
@@ -101,6 +110,8 @@ function ix3d(cfg) {
         if (!renderer) return;
         model.frame(cur, t, dt);
         placeCam();
+        const ratio = curDist / (cc.dist || 12);
+        for (let i = 0; i < labels.length; i++) { const b = labels[i].userData.base; labels[i].scale.set(b[0] * ratio, b[1] * ratio, 1); }
         const W = renderer.domElement.width, H = renderer.domElement.height;
         renderer.setScissorTest(false);
         renderer.setViewport(0, 0, W, H);
@@ -161,7 +172,7 @@ function ix3d(cfg) {
         renderer.autoClear = false;
         scene = new T.Scene();
         camera = new T.PerspectiveCamera(cc.fov || 38, aspect(), 0.1, 400);
-        model = cfg.build({ T: T, scene: scene, camera: camera, tex: function (w, h, f) { return ix3dTex(T, w, h, f); }, label: function (tx, s, c) { return ix3dLabel(T, tx, s, c); }, aspect: aspect() });
+        model = cfg.build({ T: T, scene: scene, camera: camera, renderer: renderer, tex: function (w, h, f) { return ix3dTex(T, w, h, f); }, label: function (tx, s, c) { const l = ix3dLabel(T, tx, s, c); labels.push(l); return l; }, aspect: aspect() });
         (model.insets || []).forEach(function (q) {
           const b = document.createElement("div"); b.className = "ix3-inset"; b.innerHTML = q.title ? "<span>" + esc(q.title) + "</span>" : ""; insEl.appendChild(b); insetBoxes.push(b);
         });
