@@ -15,7 +15,7 @@ function mcGlyphSVG(cap) {
   [[104, 84], [152, 84], [104, 124], [152, 124], [232, 84], [280, 84], [232, 124], [280, 124]].forEach(function (p, i) {
     s += '<g data-seq="' + (i % 4) + '/4" data-rise="4" data-ms="500"><rect x="' + (p[0] - 16) + '" y="' + (p[1] - 16) + '" width="34" height="32" rx="9" fill="#d9bd84" stroke="' + INK + '" stroke-width="2"/><circle cx="' + p[0] + '" cy="' + (p[1] - 2) + '" r="5" fill="' + INK + '"/><path d="M' + (p[0] - 8) + " " + (p[1] + 8) + "q8 6 16 0" + '" fill="none" stroke="' + INK + '" stroke-width="2"/></g>';
   });
-  return s + pill(200, 38, "Glyphs on bark paper", 13) + kCap(cap);
+  return s + pill(200, 50, "Glyphs on bark paper", 12) + kCap(cap);
 }
 
 (function () {

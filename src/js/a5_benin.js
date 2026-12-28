@@ -7,7 +7,7 @@ function bkCitySVG(cap, n) {
   for (let i = 0; i < 9; i++) { const a = i * Math.PI * 2 / 9; s += '<rect x="' + (200 + 86 * Math.cos(a) - 6).toFixed(1) + '" y="' + (108 + 86 * Math.sin(a) - 6).toFixed(1) + '" width="12" height="12" fill="#8a4a9e" stroke="' + INK + '" stroke-width="1.8"/>'; }
   s += "</g>";
   s += '<g data-seq="2/3" data-rise="6" data-ms="520"><rect x="172" y="84" width="56" height="48" fill="#c9a06a" stroke="' + INK + '" stroke-width="2.2"/><path d="M166 86L200 54L234 86Z" fill="#b8793a" stroke="' + INK + '" stroke-width="2.2"/></g>';
-  if (n >= 1) s += '<text class="svgt" x="200" y="26" text-anchor="middle" style="font-size:11px">Nine gates in the wall</text>';
+  if (n >= 1) s += '<text class="svgt" x="4" y="48" text-anchor="start" style="font-size:10px">Nine gates in the wall</text>';
   return s + kCap(cap);
 }
 

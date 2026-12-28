@@ -95,7 +95,7 @@ function allianceSVG(cap) {
     o += '<ellipse cx="' + c[0] + '" cy="' + (c[1] + 6) + '" rx="26" ry="6" fill="#000" opacity=".16"/>';
     for (let t = 0; t < 3; t++) o += '<rect x="' + (c[0] - 22 + t * 5) + '" y="' + (c[1] - 6 - t * 9) + '" width="' + (44 - t * 10) + '" height="9" fill="url(#' + g + ')" stroke="#1d2b3a" stroke-width="1.4"/>';
     o += '<rect x="' + (c[0] - 4) + '" y="' + (c[1] - 32) + '" width="8" height="8" fill="#b3342a" stroke="#1d2b3a" stroke-width="1.2"/>' +
-      '<rect x="' + (c[0] - 44) + '" y="' + (c[1] + (c[1] < 100 ? -52 : 12)) + '" width="88" height="19" rx="9" fill="#fbfbf4" opacity="0.94"/><text class="svgt" x="' + c[0] + '" y="' + (c[1] + (c[1] < 100 ? -38 : 26)) + '" text-anchor="middle" style="font-size:13px">' + c[2] + "</text>";
+      '<rect x="' + (c[1] < 100 ? c[0] + 30 : c[0] - 44) + '" y="' + (c[1] < 100 ? c[1] - 22 : c[1] + 12) + '" width="88" height="19" rx="9" fill="#fbfbf4" opacity="0.94"/><text class="svgt" x="' + (c[1] < 100 ? c[0] + 74 : c[0]) + '" y="' + (c[1] < 100 ? c[1] - 8 : c[1] + 26) + '" text-anchor="middle" style="font-size:13px">' + c[2] + "</text>";
   });
   return o + '<text class="svgt" x="200" y="136" text-anchor="middle" style="font-size:16px">Triple Alliance</text>' + kCap(cap);
 }

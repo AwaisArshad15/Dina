@@ -50,7 +50,13 @@ function tpStrip(cap, from, to, bands, marks) {
     s += '<g data-seq="' + i + "/" + bands.length + '" data-rise="8" data-ms="650"><rect x="' + xOf(b[1]) + '" y="' + y + '" width="' + Math.max(8, xOf(b[2]) - xOf(b[1])) + '" height="26" rx="7" fill="' + b[3] + '" stroke="' + INK + '" stroke-width="2"/><text class="svgt" x="' + (xOf(b[2]) - xOf(b[1]) < 70 ? (xOf(b[1]) < 110 ? xOf(b[2]) + 6 : xOf(b[1]) - 6) : xOf(b[1]) + 8) + '" y="' + (y + 18) + '" text-anchor="' + (xOf(b[2]) - xOf(b[1]) < 70 ? (xOf(b[1]) < 110 ? "start" : "end") : "start") + '" style="font-size:12px;fill:' + (xOf(b[2]) - xOf(b[1]) < 70 ? INK : "#fff") + '">' + b[0] + "</text></g>";
   });
   s += '<path d="M30 190H370" stroke="' + INK + '" stroke-width="2"/>';
-  (marks || []).forEach(function (m) { s += '<path d="M' + xOf(m[1]) + ' 184v12" stroke="' + INK + '" stroke-width="2"/><text class="svgt" x="' + xOf(m[1]) + '" y="181" text-anchor="middle" style="font-size:10px">' + m[0] + "</text>"; });
+  const groups = [];
+  (marks || []).slice().sort(function (a, b) { return xOf(a[1]) - xOf(b[1]); }).forEach(function (m) {
+    s += '<path d="M' + xOf(m[1]) + ' 184v12" stroke="' + INK + '" stroke-width="2"/>';
+    const g = groups[groups.length - 1];
+    if (g && xOf(m[1]) - g.xs[g.xs.length - 1] < 40) { g.xs.push(xOf(m[1])); g.t.push(m[0]); } else groups.push({ xs: [xOf(m[1])], t: [m[0]] });
+  });
+  groups.forEach(function (g) { s += '<text class="svgt" x="' + (g.xs.reduce(function (a, b) { return a + b; }, 0) / g.xs.length) + '" y="207" text-anchor="middle" style="font-size:10px">' + g.t.join("/") + "</text>"; });
   return s + kCap(cap);
 }
 

@@ -108,7 +108,7 @@ function zigLayersSVG() {
   let s = slBase("How the Ziggurat of Ur was built", "#f3e5bd", "#f9efd2") + '<path d="M100 190H300V150H270V114H236V84H164V114H130V150H100Z" fill="#b87850" stroke="' + INK + '" stroke-width="2.2"/>';
   s += '<g data-seq="0/3" data-rise="0" data-ms="700"><path d="M130 150H270V190H130Z" fill="#a8845c" opacity=".55"/></g>';
   s += '<path d="M100 190H300" stroke="#1a1a1a" stroke-width="4"/>';
-  return s + pill(200, 66, "Mud-brick core", 12) + pill(88, 130, "Baked-brick skin", 12) + pill(318, 174, "Bitumen between bricks", 11) + kCap("About 2100 BCE, built by Ur-Nammu for the moon god Nanna");
+  return s + pill(200, 66, "Mud-brick core", 12) + pill(88, 130, "Baked-brick skin", 12) + pill(318, 174, "Bitumen between bricks", 11) + kCap("About 2100 BCE, built for the moon god Nanna");
 }
 
 (function () {

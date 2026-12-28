@@ -7,7 +7,7 @@ function vcCrystalSVG(cap, n) {
   g += '<path d="M40 118H360" stroke="#6a8fa6" stroke-width="1.6"/>';
   s += '<g data-seq="0/3" data-rise="8" data-ms="620">' + g + '</g>';
   if (n >= 1) s += '<g data-seq="1/3" data-rise="6" data-ms="560"><rect x="170" y="130" width="60" height="20" fill="#8a6a3a" stroke="' + INK + '" stroke-width="2"/><text class="svgt" x="200" y="176" text-anchor="middle" style="font-size:12px">Iron frame, glass walls</text></g>';
-  if (n >= 2) s += '<g data-seq="2/3" data-rise="6" data-ms="560"><path d="M20 150H380" stroke="' + INK + '" stroke-width="2.4"/><text class="svgt" x="200" y="30" text-anchor="middle" style="font-size:12px">Hyde Park, 1851</text></g>';
+  if (n >= 2) s += '<g data-seq="2/3" data-rise="6" data-ms="560"><path d="M20 150H380" stroke="' + INK + '" stroke-width="2.4"/><text class="svgt" x="200" y="198" text-anchor="middle" style="font-size:12px">Hyde Park, 1851</text></g>';
   return s + kCap(cap);
 }
 

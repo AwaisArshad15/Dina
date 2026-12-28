@@ -31,5 +31,5 @@ function castilloPlanSVG(cap) {
     o += '<rect x="' + (cx - w / 2) + '" y="' + (cy - h / 2) + '" width="' + w + '" height="' + h + '" fill="#f2ead6" stroke="' + ink + '" stroke-width="2"/>';
     for (let k = 1; k < 4; k++) o += d[0] === 0 ? '<path d="M' + (cx - 15) + " " + (cy - 11 + k * 5.5) + "h30" + '" stroke="' + ink + '" stroke-width="1.2"/>' : '<path d="M' + (cx - 11 + k * 5.5) + " " + (cy - 15) + "v30" + '" stroke="' + ink + '" stroke-width="1.2"/>';
   });
-  return o + pill(60, 90, "A stairway on each side", 12) + pill(340, 160, "365 steps", 14) + svgTitle(cap);
+  return o + pill(84, 196, "A stairway on each side", 12) + pill(340, 160, "365 steps", 14) + svgTitle(cap);
 }

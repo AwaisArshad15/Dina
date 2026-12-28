@@ -43,7 +43,7 @@ function idDholaviraSVG() {
   s += '<rect x="130" y="80" width="140" height="70" fill="#c9a06a" stroke="' + INK + '" stroke-width="2.2"/><path d="M130 80v-8h10v8h10v-8h10v8h10v-8h10v8h10v-8h10v8h10v-8" fill="none" stroke="' + INK + '" stroke-width="1.6"/>';
   [[34, 170], [300, 170]].forEach(function (p, i) { s += '<g data-seq="' + i + '/3" data-rise="0" data-ms="900" data-grow="0.1" data-bx="' + (p[0] + 36) + '" data-by="' + p[1] + '"><path d="M' + p[0] + " " + p[1] + "h72l-8 22h-56Z" + '" fill="#6bbbea" stroke="' + INK + '" stroke-width="2"/></g>'; });
   s += '<g data-seq="2/3" data-rise="0" data-ms="900"><path d="M40 112Q90 100 130 130M360 112Q310 100 270 130" fill="none" stroke="#2f7fc0" stroke-width="3" stroke-dasharray="5 6"/></g>';
-  return s + pill(200, 66, "Channels fed the reservoirs", 12) + pill(70, 206, "Reservoir", 12) + pill(334, 206, "Reservoir", 12) + kCap("A city that stored water in the dry land");
+  return s + pill(200, 66, "Channels fed the reservoirs", 12) + pill(70, 196, "Reservoir", 12) + pill(334, 196, "Reservoir", 12) + kCap("A city that stored water in the dry land");
 }
 
 function idFloodSVG() {

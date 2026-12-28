@@ -109,7 +109,7 @@ function indusMapSVG(cap) {
     river("M240 40Q200 70 232 100T196 150T214 196", 8) +
     '<g><rect x="244" y="74" width="12" height="10" fill="#c8895a" stroke="#1d2b3a" stroke-width="1.2"/><rect x="258" y="78" width="9" height="8" fill="#b97a4a" stroke="#1d2b3a" stroke-width="1.2"/></g>' +
     '<g><rect x="190" y="144" width="12" height="10" fill="#c8895a" stroke="#1d2b3a" stroke-width="1.2"/><rect x="204" y="148" width="9" height="8" fill="#b97a4a" stroke="#1d2b3a" stroke-width="1.2"/></g>' +
-    pill(296, 70, "Harappa", 12) + pill(266, 138, "Mohenjo-daro", 12) + pill(246, 112, "Indus River", 12) + pill(54, 78, "Desert", 12) + pill(330, 192, "Arabian Sea", 12) + pill(200, 22, "Mountains", 12) +
+    pill(296, 70, "Harappa", 12) + pill(266, 138, "Mohenjo-daro", 12) + pill(246, 112, "Indus River", 12) + pill(54, 78, "Desert", 12) + pill(330, 192, "Arabian Sea", 12) + pill(60, 50, "Mountains", 12) +
     '<text class="svgt" x="150" y="188" text-anchor="middle" style="font-size:11px;fill:#5a4a28">A simple sketch, not an exact map</text>';
   return o + kCap(cap);
 }

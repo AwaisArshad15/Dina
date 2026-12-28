@@ -7,7 +7,7 @@ function riverTradeSVG(cap) {
   [[20, 190], [64, 196], [330, 190]].forEach(function (p) { o += '<path d="M' + p[0] + " " + p[1] + 'V' + (p[1] - 22) + '" stroke="#4f9a3a" stroke-width="2.4"/><ellipse cx="' + p[0] + '" cy="' + (p[1] - 24) + '" rx="3.4" ry="8" fill="#e0b030" stroke="' + ink + '" stroke-width="1"/>'; });
   o += '<rect x="280" y="170" width="50" height="22" fill="#d98a58" stroke="' + ink + '" stroke-width="2"/><rect x="340" y="176" width="40" height="16" fill="#d98a58" stroke="' + ink + '" stroke-width="2"/>';
   o += kFigure(250, 190, 0.5, { robe: "#f2ead6", trim: "#2f5fd0", item: "basket", pose: "hold", skin: "#b8764a" }) + kFigure(110, 190, 0.5, { robe: "#e8d8b0", trim: "#c8761f", skin: "#b8764a" });
-  return o + pill(170, 70, "Goods go by boat", 12) + pill(60, 206, "Flood plain farms", 12) + kCap(cap);
+  return o + pill(170, 70, "Goods go by boat", 12) + pill(80, 196, "Flood plain farms", 12) + kCap(cap);
 }
 
 function brickWeightSVG(cap) {

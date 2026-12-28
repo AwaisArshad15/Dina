@@ -39,7 +39,7 @@ function olympiaSVG(cap) {
   [[100, 176, "#2f5fd0"], [160, 184, "#c8432f"], [230, 178, "#2f9a82"], [290, 186, "#c8761f"]].forEach(function (a) { o += kFigure(a[0], a[1], 0.5, { robe: a[2], trim: "#f2ead6", pose: "up", skin: "#9a6a42" }); });
   o += kTree(30, 122, 0.9, "olive") + kTree(372, 124, 0.9, "olive");
   o += '<rect x="170" y="70" width="60" height="6" fill="#e4dfd0" stroke="' + ink + '" stroke-width="1.6"/>' + [178, 192, 206, 220].map(function (x) { return '<rect x="' + (x - 3) + '" y="76" width="6" height="30" fill="#f2ead6" stroke="' + ink + '" stroke-width="1.2"/>'; }).join("") + '<path d="M164 70L200 54L236 70Z" fill="#e4dfd0" stroke="' + ink + '" stroke-width="1.6"/>';
-  return o + pill(200, 206, "Athletes ran at Olympia", 12) + kCap(cap);
+  return o + pill(200, 197, "Athletes ran at Olympia", 12) + kCap(cap);
 }
 
 function olympicDatesSVG(cap) {
