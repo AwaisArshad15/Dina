@@ -62,8 +62,10 @@ function renderHome() {
     '<div class="bubble"><h1>' + esc(greeting()) + "</h1><p>" + esc(guideLine()) + "</p></div></div>" +
     '<div class="side"><div class="stamps" role="img" aria-label="' + doneCount + ' of 3 stamps today">' + stampsHTML() + "</div>" +
     '<div class="stars" id="stars">' + starSVG() + "<span>" + S.stars + "</span></div></div></header>" +
-    '<main class="missions">' + cards + "</main>"
+    '<main class="missions">' + cards + "</main>" +
+    '<footer class="pzlink"><button class="pzopen" id="pzopen">Parent zone</button></footer>'
   );
+  document.getElementById("pzopen").addEventListener("click", pzGate);
   Array.prototype.forEach.call(document.querySelectorAll("[data-start]"), function (b) {
     b.addEventListener("click", function () { sfx.tap(); startSubject(b.getAttribute("data-start")); });
   });
