@@ -126,7 +126,7 @@ const { newApp, check, summary, drive } = require("./helpers");
     // Social studies opens with the time machine, then lands on the stop.
     const app = await newApp();
     const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-    ["his-deep", "his-early", "his-skara", "his-bronze-iron", "his-baghdad", "his-russia", "his-japan", "his-china", "his-vikings", "his-anglosaxon", "his-benin", "his-normans", "his-castles", "his-magna", "his-roses", "his-tudors", "his-stuarts", "his-victorians", "his-crime", "his-leisure", "his-battleofbritain", "his-greece", "his-rome", "his-inca", "his-aztec"].forEach((id) => { app.dl.S().topics[id] = { lvl: 13, verify: null, plays: 0, hist: [] }; });
+    ["his-deep", "his-early", "his-skara", "his-bronze-iron", "his-baghdad", "his-russia", "his-japan", "his-china", "his-vikings", "his-anglosaxon", "his-benin", "his-normans", "his-castles", "his-magna", "his-roses", "his-tudors", "his-stuarts", "his-victorians", "his-crime", "his-leisure", "his-battleofbritain", "his-greece", "his-rome", "his-inca", "his-aztec"].forEach((id) => { app.dl.S().topics[id] = { lvl: app.dl.TOPICS.filter((x) => x.id === id)[0].levels.length + 1, verify: null, plays: 0, hist: [] }; });
     app.d.querySelector('[data-start="social"]').click();
     check("social: opens the time machine pod with a lever", !!app.d.getElementById("pod") && !!app.d.getElementById("lever"));
     check("social: the pod shows the stop to travel to", /Ancient Egypt/.test(app.d.querySelector(".tm-guide").textContent));
